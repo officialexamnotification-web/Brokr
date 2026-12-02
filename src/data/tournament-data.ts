@@ -200,7 +200,7 @@ export const TOURNAMENT_EVENTS: TournamentEvent[] = [
     startDate: '2026-10-15', endDate: '2026-11-14', dateLabel: '15 Oct – 14 Nov 2026', region: 'Global', location: 'Los Angeles / Allen, Texas / Brooklyn, NY',
     prizePool: '$5,000,000', teams: 19, format: 'Play-In (4 teams), Swiss Stage (16 teams), Knockout Stage (8 teams)', status: 'live',
     sourceUrl: 'https://lolesports.com/en-US', sourceName: 'Riot Games LoL Esports', updatedAt: '2026-11-02',
-    summary: "The Worlds Swiss Stage concluded on 31 October. The Knockout Stage is scheduled for 3–8 November in Allen, Texas, and the Grand Final is set for 14 November at Barclays Center in Brooklyn. Nineteen teams entered the event; follow Riot’s live schedule for the current bracket.",
+    summary: "The announced 15 October–14 November event window has ended. This listing does not contain a verified final bracket or champion; those result fields remain unknown until confirmed from Riot’s completed event records.",
     participants: ['Gen.G', 'Hanwha Life Esports', 'T1', 'Dplus Kia', 'G2 Esports', 'Movistar KOI', 'Karmine Corp', 'Team Liquid', 'LYON', 'Cloud9', 'Anyone\'s Legend', 'Bilibili Gaming', 'TOP Esports', 'Shanghai Invictus Gaming', 'Team Secret Whales', 'CTBC Flying Oyster', 'MVK Esports', 'LOS', 'FURIA'],
     participantsLabel: 'Qualified teams',
     participantsNote: '19 teams qualified from regional leagues and MSI 2026.',
@@ -384,7 +384,7 @@ export const TOURNAMENT_EVENTS: TournamentEvent[] = [
     startDate: '2026-11-06', dateLabel: 'Begins 6 Nov 2026; runs across four weekends', region: 'Global', location: 'Bangkok, Thailand', teams: 24,
     format: 'Global Finals across four high-stakes weekends; detailed stage schedule not listed in the roadmap', status: 'upcoming',
     sourceUrl: 'https://ff.garena.com/en/article/1605/', sourceName: 'Garena Free Fire', updatedAt: '2026-11-02',
-    summary: 'Garena’s 2026 roadmap confirms the 24-team FFWS Global Finals will start on 6 November in Bangkok and unfold across four weekends. The cited roadmap does not state the exact final date, venue, prize pool or qualified roster.',
+    summary: 'Garena’s roadmap scheduled the 24-team FFWS Global Finals to begin on 6 November in Bangkok and run across four weekends. That event window has passed; the final date, venue, prize pool, qualified roster and results are not confirmed in this listing.',
     participantsLabel: 'Qualified teams', participantsNote: 'The cited Garena roadmap confirms a 24-team field but does not list the qualified teams.',
   },
   {
@@ -600,7 +600,7 @@ export const TOURNAMENT_EVENTS: TournamentEvent[] = [
     region: 'Global', location: 'Beijing, China', prizePool: '$1,250,000', teams: 16,
     format: 'Four stages: groups, playoffs and third-place playoff', status: "live",
     sourceUrl: 'https://blast.tv/cs/tournaments/iem-china-2026', sourceName: 'BLAST.tv Counter-Strike', updatedAt: '2026-11-02',
-    summary: "IEM Beijing 2026 is underway from 2–8 November in Beijing. The official event listing confirms 16 teams and a $1.25 million prize pool; follow the organizer bracket for match times and results.",
+    summary: "The 2–8 November IEM Beijing event window has ended. The listing confirms 16 teams and a $1.25 million prize pool; final standings and match results are not confirmed in this entry.",
   },
   {
     id: 'cs2-blast-rivals-hk-2026', slug: 'cs2-blast-rivals-hk-2026', gameId: 'cs2', gameName: 'Counter-Strike 2',
@@ -803,10 +803,10 @@ export const TOURNAMENT_EVENTS: TournamentEvent[] = [
   {
     id: 'marvel-rivals-ignite-grand-finals-2026', slug: 'marvel-rivals-ignite-grand-finals-2026', gameId: 'marvel_rivals', gameName: 'Marvel Rivals',
     name: 'Marvel Rivals Ignite 2026 Grand Finals', organizer: 'NetEase / Marvel Rivals Esports',
-    dateLabel: 'Late November 2026; exact dates and location pending', region: 'Global', location: 'Venue to be announced', teams: 12,
-    format: 'Twelve teams qualify from Ignite regional competitions; full finals format pending', status: 'upcoming',
     sourceUrl: 'https://www.marvelrivalsesports.com/20260908/42828_1313342.html', sourceName: 'Marvel Rivals Ignite', updatedAt: '2026-11-02',
-    summary: 'The official Stage 2 guide confirms 12 Grand Finals teams and says the finals location will be announced later. The official 2026 circuit overview places Stage 2 and its Grand Finals in late November; exact dates, venue and match schedule are not yet confirmed.',
+    dateLabel: 'Late November 2026 (event window passed; results unconfirmed)', region: 'Global', location: 'Venue and result details unconfirmed', teams: 12,
+    format: 'Twelve teams qualified from Ignite regional competitions; final bracket and results unconfirmed', status: 'unknown',
+    summary: 'The official circuit overview placed the 12-team Grand Finals in late November. That window has passed; exact dates, venue, bracket and champion are not confirmed in this listing.',
   },
   {
     id: 'aov-10fest-winter-finals-2026', slug: 'aov-10fest-winter-finals-2026', gameId: 'arena_of_valor', gameName: 'Arena of Valor',
@@ -814,7 +814,7 @@ export const TOURNAMENT_EVENTS: TournamentEvent[] = [
     region: 'Vietnam', location: 'My Dinh National Stadium, Hanoi',
     format: 'Đấu Trường Danh Vọng (Arena of Glory) Winter 2026 Grand Final; matchup details pending', status: 'upcoming',
     sourceUrl: 'https://lienquan.garena.vn/tag/dau-truong-danh-vong/', sourceName: 'Garena Liên Quân Mobile', updatedAt: '2026-11-02',
-    summary: 'Garena’s official 10Fest announcement schedules the Đấu Trường Danh Vọng Winter 2026 Grand Final for 7 November at My Dinh National Stadium in Hanoi, as part of AoV’s tenth-anniversary event. The opponent names and match start time were not specified in the announcement.',
+    summary: 'Garena’s 10Fest announcement scheduled the Đấu Trường Danh Vọng Winter 2026 Grand Final for 7 November at My Dinh National Stadium in Hanoi. That event date has passed; the final matchup and result are not confirmed in this listing.',
   },
   {
     id: 'aov-aic-2026', slug: 'aov-aic-2026', gameId: 'arena_of_valor', gameName: 'Arena of Valor',
@@ -829,7 +829,7 @@ export const TOURNAMENT_EVENTS: TournamentEvent[] = [
     region: 'AMER, EMEA and APAC', location: 'Online regional competition', teams: 96,
     format: '96 teams per region; four-player rosters; single-elimination BO3 bracket', status: 'upcoming',
     sourceUrl: 'https://teamfighttactics.leagueoflegends.com/en-us/news/esports/4v4-arrives-to-compete-tft/', sourceName: 'Riot Games TFT Esports', updatedAt: '2026-11-02',
-    summary: 'Riot’s official announcement schedules the open-to-all regional 4v4 team tournament for 6–8 November. Each region has 96 teams in a single-elimination best-of-three bracket. Ladder snapshots are 2 November; exact regional qualifiers and prize breakdown vary and are still to be published.',
+    summary: 'Riot scheduled the open-to-all regional 4v4 Tactician’s Superbrawl for 6–8 November, with 96 teams per region in a single-elimination best-of-three bracket. The event window has passed; regional winners and final results are not confirmed in this listing.',
   },
   {
     id: 'tft-vegas-open-2026', slug: 'tft-vegas-open-2026', gameId: 'teamfight_tactics', gameName: 'Teamfight Tactics',
@@ -880,7 +880,7 @@ export const TOURNAMENT_EVENTS: TournamentEvent[] = [
     region: 'Global', location: 'London, United Kingdom', prizePool: '$152,000', teams: 64,
     format: '64-player Swiss stage; top 32 enter knockout play; 16 qualify for FC Pro Open', status: 'upcoming',
     sourceUrl: 'https://www.ea.com/games/ea-sports-fc/fc-pro/news/fc-pro-open-global-qualifier', sourceName: 'EA SPORTS FC Pro', updatedAt: '2026-11-02',
-    summary: 'EA’s event-specific announcement sets the 64-player Global Qualifier for 6–7 November in London. Sixteen players advance to FC Pro Open, joining eight already qualified competitors.',
+    summary: 'EA scheduled the 64-player Global Qualifier for 6–7 November in London. The event window has passed; the advancing-player list and final results are not confirmed in this listing.',
   },
   {
     id: 'madden-mcs-27-most-feared-qualifier', slug: 'madden-mcs-27-most-feared-qualifier', gameId: 'ea_madden', gameName: 'Madden NFL',
@@ -888,7 +888,7 @@ export const TOURNAMENT_EVENTS: TournamentEvent[] = [
     region: 'Eligible online entrants', location: 'Online elimination stage; Open Qualifier Final on 11 Nov', prizePool: '$50,000',
     format: 'Open ladder, elimination bracket and Open Qualifier Final', status: 'live',
     sourceUrl: 'https://www.ea.com/games/madden-nfl/madden-nfl-27/news/mcs-27-announcement', sourceName: 'EA SPORTS Madden Championship Series', updatedAt: '2026-11-02',
-    summary: 'EA schedules the Most Feared ladder for 10–11 and 17–18 October, the elimination bracket for 24–25 October, and the Open Qualifier Final for 11 November. The qualifier winner earns a Madden Bowl place.',
+    summary: 'EA’s schedule placed the Most Feared ladder in October and the Open Qualifier Final on 11 November. These dates have passed; the qualifier winner and Madden Bowl place are not confirmed in this listing.',
   },
   {
     id: 'dota2-blast-slam-viii-2026', slug: 'dota2-blast-slam-viii-2026', gameId: 'dota2', gameName: 'Dota 2',
