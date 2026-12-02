@@ -1403,7 +1403,7 @@ export const OFFICIAL_TOURNAMENT_SOURCES: TournamentSource[] = [
 
 // This date records the local dataset review, not a fresh verification of every linked source.
 OFFICIAL_TOURNAMENT_SOURCES.forEach((source) => {
-  source.reviewedAt = '2026-11-02';
+  source.reviewedAt = '2026-12-02';
 });
 
 export function getTournamentGameName(gameId: string): string {
@@ -1464,7 +1464,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'BGMI game updates, patch notes, seasons and in-game content from official publisher sources.',
     heading: 'BGMI game news and player updates',
     intro: 'Publisher updates, patches, seasons and in-game content for BGMI. Tournament schedules and results are listed separately.',
-    updateHeading: 'BGMI V4.6.1 patch fixes Ocean Odyssey and Prize Path bugs', updateDate: '2 November 2026',
+    updateHeading: 'BGMI V4.6.1 patch fixes Ocean Odyssey and Prize Path bugs', updateDate: '2 December 2026',
     update: ["The latest BGMI patch listed in KRAFTON’s official news archive is V4.6.1.21594, released 13 October 2026. It restores the Manta Ray vehicle attack function on Ocean Odyssey, fixes Prize Path event screens and resolves control and UI bugs.","V4.6.0 introduced the Midnight Hunters vampire mode on Erangel in September. V4.6.1 adjusts vampire transformation timing, vehicle damage interaction and movement balance.","Tournament schedules and completed results are listed separately on the tournaments page."],
     detailSections: [{"title":"BMSD 2026 — official tournament details","description":"The organizer announcement confirms the event window and qualification route. It does not publish a full roster, player list or official live points table.","columns":["Field","Officially confirmed detail"],"rows":[["Tournament window","22 September–18 October 2026"],["Team field","48 invite-only Indian BGMI teams"],["Invitation route","KRAFTON India Esports leaderboard, BGIS and BMPS results"],["LAN Grand Finals","Hyderabad, 16–18 October"],["Official live points table","Not published in the cited KRAFTON announcement"],["Official player rosters","Not published in the cited KRAFTON announcement"],["Next international event","BMIC: Mumbai, 30 October–1 November; 16 teams from India, South Korea and Japan"]],"sourceUrl":"https://www.linkedin.com/posts/kraftoninc-india_kraftonforindia-gamingforindia-bgmi-activity-7485252349389643776-GtHg"},{"title":"BMSD — prizes, rosters and live scoreboard status","description":"This page uses the organizer announcement only. KRAFTON’s public announcement does not state a BMSD prize pool, team-by-team roster or official running points table.","columns":["Item","Official status as of 6 October"],"rows":[["Prize pool","Not stated in KRAFTON India’s public BMSD/BMIC announcement"],["Team roster","48 invitees confirmed, but a complete player roster is not published in that announcement"],["Live points table","Not published in that announcement"],["Grand Finals positions","Not yet decided; Finals are 16–18 October"],["BMIC field","16 teams from India, South Korea and Japan; full roster pending organizer release"]],"sourceUrl":"https://www.linkedin.com/posts/kraftoninc-india_kraftonforindia-gamingforindia-bgmi-activity-7485252349389643776-GtHg"}],
     playerFocusHeading: 'Royale Pass, ranked play and account checks',
@@ -1489,7 +1489,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'PUBG Mobile latest game news: official V4.7 Beta Test 2 announcement, current V4.6 live update and in-game event notices.',
     heading: 'PUBG Mobile News: V4.7 Beta Test 2',
     intro: 'PUBG MOBILE’s official news feed lists V4.7 Beta Test 2, dated 10 October, as its newest version announcement. It is a beta test announcement; the newest general version update listed is V4.6 from 7 September. Regional esports is covered on the separate tournaments page.',
-    updateHeading: 'Official feed lists V4.7 Beta Test 2; no Beta Test 3 post found', updateDate: '2 November 2026',
+    updateHeading: 'Official feed lists V4.7 Beta Test 2; no Beta Test 3 post found', updateDate: '2 December 2026',
     update: [
       'PUBG MOBILE’s official news feed lists V4.7 Beta Test 2, published 10 October 2026, as its newest version announcement. I found no official Beta Test 3 announcement in that feed. Beta content is not the same as a global release.',
       'The same official feed lists V4.6 as the latest global version announcement, published 7 September 2026. Check the in-game notice for region-specific rollout and hotfixes.',
@@ -1521,7 +1521,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     heading: 'PUBG: BATTLEGROUNDS News: Update 43.2 and PGC 2026',
     intro: 'This page covers the PC and console version of PUBG: BATTLEGROUNDS. It is separate from PUBG Mobile. Update 43.2 is the latest patch listed in PUBG’s official patch archive.',
     updateHeading: 'Update 43.2 adds controller, vehicle and UI improvements',
-    updateDate: '2 November 2026',
+    updateDate: '2 December 2026',
     update: [
       'PUBG’s official patch archive lists Update 43.2, published 13 October 2026, as newer than Update 43.1. PC maintenance was scheduled for 14 October and console maintenance for 22 October.',
       'Update 43.2 includes the Dawnbreakers of Rondo event, the PUBG x Bentley collaboration, message-radial improvements, vehicle-spawn balance changes, controller input improvements on console, and custom-match tools.',
@@ -1558,7 +1558,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Dota 2 update checked 16 October 2026: patch 7.41f, Team Yandex wins BLAST Slam VIII, and upcoming Slam IX and DreamLeague Season 30 dates.',
     heading: 'Dota 2 News: Patch 7.41f and the 2026 Tournament Calendar',
     intro: 'Dota 2’s Steam announcements and tournament organizers are the primary sources for this update. The calendar below separates the completed BLAST Slam VIII result from confirmed November and December events, and marks details that remain unpublished.',
-    updateHeading: 'Trove of Terror is Valve’s latest listed announcement', updateDate: '2 November 2026',
+    updateHeading: 'Trove of Terror is Valve’s latest listed announcement', updateDate: '2 December 2026',
     update: [
       'Valve’s Steam announcement feed lists Inside the Trove of Terror on 6 October 2026 as newer than gameplay patch 7.41f, published 15 September. The Trove announcement describes new and returning Arcana, Immortal sets, and Tormentor and Roshan appearances.',
       'The feed checked does not show the previously claimed 20 October Dawnbreaker hotfix. That claim has been removed because it is not supported by Valve’s announcement list.',
@@ -1594,7 +1594,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Free Fire OB55 guide for October 2026: Naruto Shippuden return, Nine Tails gameplay, weapon and device changes, current pass checks and FFWS Global Finals.',
     heading: 'Free Fire News: OB55 Patch, Booyah Pass and FFWS',
     intro: 'Garena’s OB55 update is the major player-facing change for October: it brings back Naruto Shippuden content and changes Battle Royale events, weapons and devices. FFWS Global Finals is a separate esports event scheduled for Bangkok in November.',
-    updateHeading: 'OB55 October 1 wave adds weapons and combat changes', updateDate: '2 November 2026',
+    updateHeading: 'OB55 October 1 wave adds weapons and combat changes', updateDate: '2 December 2026',
     update: [
       'Garena’s official news archive lists OB55, dated 10 September, as its newest patch note. The OB55 notes list a second content wave on 1 October, including four weapons (M7, Skorp, RPK and Hawk) and weapon-class balance changes.',
       'Character reworks include Kenta (tempest-based teleportation with damage reduction), Wukong (faster transformation), and nerfs to Morse (less stealth time) and Luna (lower rate-of-fire bonus).',
@@ -1624,7 +1624,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'VALORANT Patch 13.09 adds Agent Hush, Warden changes, UI improvements and bug fixes; past Champions results are listed separately.',
     heading: 'VALORANT News: Patch 13.09 and Current Updates',
     intro: 'Riot’s latest patch archive entry is Patch 13.09, dated 27 October 2026. It adds Agent Hush and makes competitive UI, weapon, agent and bug-fix changes. Completed tournament dates are covered separately.',
-    updateHeading: 'Patch 13.09 adds Hush, Warden buffs and bug fixes', updateDate: '2 November 2026',
+    updateHeading: 'Patch 13.09 adds Hush, Warden buffs and bug fixes', updateDate: '2 December 2026',
     update: [
       'Riot published Patch 13.09 on 27 October. It adds Agent Hush, updates ability descriptions and buff terms, adjusts Clove and Warden, and includes Competitive UI improvements and bug fixes.',
       'Champions Shanghai runs 24 September–18 October with 16 teams from Americas, China, EMEA and Pacific. The four-group stage continues through 4 October; eight teams advance to double-elimination playoffs from 7–18 October. Riot lists the Grand Final for 18 October.',
@@ -1654,7 +1654,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Call of Duty news for Black Ops 7, Warzone and COD Mobile: Season 06 patch notes, The Haunting content, separate title updates and esports calendars.',
     heading: 'Call of Duty News: Black Ops, Warzone and COD Mobile',
     intro: 'This Call of Duty profile covers several titles. Activision’s Black Ops 7 blog lists Season 06 Patch Notes as its newest BO7 feed entry; Season 06 began on 17 September. Warzone has separate patch notes, and COD Mobile follows its own Season 9 cycle. These titles do not share one CDL schedule.',
-    updateHeading: 'Activision lists Season 06 patch notes as the latest BO7 feed entry', updateDate: '2 November 2026',
+    updateHeading: 'Activision lists Season 06 patch notes as the latest BO7 feed entry', updateDate: '2 December 2026',
     update: [
       'Activision’s Black Ops 7 blog lists Season 06 Patch Notes as its newest BO7 feed item. The official Season 06 announcement says the season launched on 17 September with The Haunting content, including the Forbidden Summoning event.',
       'Use the linked Season 06 patch notes for the current gameplay changes; Activision publishes Black Ops 7 and Warzone notes separately.',
@@ -1685,7 +1685,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Counter-Strike 2 October 28 update, Rush mode and current tournament results and schedules from Valve and event organizers.',
     heading: 'Counter-Strike 2 News: October Update and CS2 Events',
     intro: 'Valve’s latest listed CS2 update is dated 28 October 2026. Rush remains a separate 3v3 queued mode; tournament schedules and completed results are tracked from their organizers.',
-    updateHeading: 'Valve’s October 28 update is the latest CS2 announcement checked', updateDate: '2 November 2026',
+    updateHeading: 'Valve’s October 28 update is the latest CS2 announcement checked', updateDate: '2 December 2026',
     update: [
       'Valve’s official Steam announcement archive lists a CS2 update dated 28 October 2026, later than the September Rush release and earlier October notes. See Valve’s update feed for the exact change list.',
       'The previous summary focused on the 14 October update and is now outdated. Rush remains a separate 3v3 queued mode; it did not replace Premier or Competitive.',
@@ -1715,7 +1715,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Fortnite Treasure Hunters launched November 1 with One Piece powers, a new island and Sprites; October FNCS dates are historical.',
     heading: 'Fortnite News: Treasure Hunters and Competitive Play',
     intro: 'Epic’s Fortnite feed announces that Treasure Hunters launched on 1 November with a new island, One Piece-inspired powers and Sprites. October FNCS Solos dates have passed and are presented as historical.',
-    updateHeading: 'Treasure Hunters island launched November 1', updateDate: '2 November 2026',
+    updateHeading: 'Treasure Hunters island launched November 1', updateDate: '2 December 2026',
     update: ["Epic’s Fortnite Battle Royale feed says Treasure Hunters launched on 1 November. The new island features treasure hunts, One Piece-inspired powers and Sprites.","Fortnitemares October coverage and the October 26–27 FNCS Solo Finals are now historical; the event windows have passed.","Fortnitemares introduced Nightmare Neighborhood, the Bonerattler SMG, returning weapons and temporary cartridge modifiers during October."],
     detailSections: [{"title":"Fortnite — Fortnitemares 2026 archive","description":"Fortnitemares affects several Fortnite modes. Competitive scoring remains separate and must be read from the official tournament rules for each event.","columns":["Area","Current verified detail"],"rows":[["Event","Fortnitemares 2026"],["Modes","Battle Royale, Horde Rush and Reload"],["Map changes","Freaky Fields and Nightmare Neighborhood"],["Items / encounters","Freddy Krueger encounter, Nightmare claws and Bonerattler SMG"],["Reload","Updated Nitemare Island scheduled for 8 October"],["FNCS Solo","Epic confirmed an October standalone event; official format and points were still pending"],["Teams / players","Solo event details are not team-roster data"]],"sourceUrl":"https://www.fortnite.com/news/the-corruption-spreads-in-fortnitemares-2026"},{"title":"FNCS Solos 2026 — completed event schedule and scoring","description":"Epic’s official FNCS Solos rules document the completed event structure. This is an individual competition, so it has player leaderboards rather than team rosters.","columns":["Item","Official detail"],"rows":[["Qualifier 2 Round 1","5–6 October"],["Qualifier 2 later rounds","Round 2: 10 October; Round 3: 11 October"],["Heats / LCQ","17–18 October / 19–20 October"],["Finals","26–27 October"],["Scoring","Victory Royale: 60 points; Finals eliminations: 4 points each"],["First-place cash prize","EU: US$60,000; NAC: US$50,000; Asia/OCE/ME: US$7,000"],["Eligibility","At least 13 years old or local minimum age; MFA required"],["Live leaderboard","In-game FNCS event leaderboard per region"]],"sourceUrl":"https://www.fortnite.com/competitive/rules-guidelines/rules-library/fortnite-championship-series-fncs-solos-2026-official-rules?region=NAC"}],
     playerFocusHeading: 'Season quests, cosmetics and ranked readiness',
@@ -1740,7 +1740,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Apex Legends Cipher season: Crypto rework, Akimbo Wingman, Strongholds, Legend Bans and recent ALGS results.',
     heading: 'Apex Legends News: Cipher and Current Updates',
     intro: 'Respawn’s October 29 Cipher update covers Crypto’s rework, Akimbo Wingman, Strongholds, ranked Legend Bans, and changes to Revenant and Lifeline. The October 29–November 1 ALGS Split 2 Playoffs have concluded.',
-    updateHeading: 'Cipher introduces Crypto changes and new Strongholds', updateDate: '2 November 2026',
+    updateHeading: 'Cipher introduces Crypto changes and new Strongholds', updateDate: '2 December 2026',
     update: [
       'EA’s latest checked Apex feed lists Cipher Designer’s Notes on 30 October and “New Updates Coming with Apex Legends: Cipher” on 29 October. The Cipher update features Crypto’s drone and EMP rework, Akimbo Wingman, Strongholds, ranked Legend Bans in Diamond and above, and Revenant and Lifeline changes.',
       'The earlier Blood Pact event runs 8 October–3 November, so it is still in progress on 2 November. Check the in-game event timer for the exact local end time.',
@@ -1770,7 +1770,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Minecraft October 2026 update: Minecraft Dungeons II launch, Wilderness Bound game drop, Aurora Cape promotion and official Java/Bedrock links.',
     heading: 'Minecraft News: Wilderness Bound and Minecraft Live',
     intro: 'Minecraft’s current official headline is the Wilderness Bound game drop, listed as out now. Minecraft Live is a developer presentation, not an esports tournament; community server events and creator competitions should be labelled separately.',
-    updateHeading: 'Minecraft Dungeons II is live; Wilderness Bound remains current', updateDate: '2 November 2026',
+    updateHeading: 'Minecraft Dungeons II is live; Wilderness Bound remains current', updateDate: '2 December 2026',
     update: [
       'Minecraft’s official Live page lists the Wilderness Bound drop as available now. Check the linked drop page for the exact Java and Bedrock feature list, version number and platform rollout before updating a server or modded client.',
       'Minecraft Live was scheduled for 26 September 2026 at 1 p.m. ET and has now passed. That livestream shares Minecraft news and creator updates; it is not itself an esports event. Back up a world and confirm a server’s supported version before switching a long-running save.',
@@ -1799,7 +1799,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Roblox October 2026 player guide: The Hunt Roblox 20 ended September 28, Showdown Cup is experience-level, and new Roblox games are arriving.',
     heading: 'Roblox News: The Hunt Roblox 20 and Showdown Cup',
     intro: 'Roblox is a platform of creator-made experiences, so an event inside one game is not automatically a platform-wide tournament. This update separates Roblox’s anniversary event, Showdown’s in-experience cup and the fall game release slate.',
-    updateHeading: 'October creator games and platform updates', updateDate: '2 November 2026',
+    updateHeading: 'October creator games and platform updates', updateDate: '2 December 2026',
     update: [
       'Roblox’s official newsroom scheduled The Hunt: Roblox 20 for 17–28 September. The platform-wide anniversary event sent players through games representing Roblox history, with quests, UGC rewards and a leaderboard. It has ended as of this update date.',
       'Roblox also spotlighted Showdown’s first in-game Showdown Cup, hosted inside SuperGaming’s experience and its Esports Arena. Roblox’s fall preview listed Prime Heroes, Octane, Starforged and other experiences for October; availability can vary by release and region, so open each experience listing for its live status.',
@@ -1829,7 +1829,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'League of Legends October 2026 update: Worlds 2026 stage locations, revised broadcast start times, LoL esports news and official Riot sources.',
     heading: 'League of Legends News: Worlds 2026 Player and Fan Guide',
     intro: 'Worlds 2026 begins in October, and Riot has published venue policies plus updated broadcast start times. This page covers where each stage is played and what fans should verify before travelling or planning a watch party.',
-    updateHeading: 'Patch 26.21 adds True Damage skins and replay download limits', updateDate: '2 November 2026',
+    updateHeading: 'Patch 26.21 adds True Damage skins and replay download limits', updateDate: '2 December 2026',
     update: ["Riot’s Patch 26.21, released 20 October, added True Damage Know My Name skins for Ekko, Akali, Qiyana, Senna and Yasuo and limited replay downloads to 10 per hour.","Patch 26.20 (6 October) was the Worlds patch, with pro-play tuning including changes to Ambessa, K’Sante, Kennen and Kindred.","Worlds’ Swiss Stage concluded on 31 October. The Knockout Stage runs 3–8 November in Allen, Texas; the Grand Final is scheduled for 14 November in Brooklyn."],
     detailSections: [{"title":"League of Legends Worlds 2026 — current event tracker","description":"Worlds is between its completed Swiss Stage and the upcoming Knockout Stage. Riot’s live schedule carries current matchups and standings.","columns":["Stage","Official schedule"],"rows":[["Tournament window","15 October–14 November"],["Play-Ins","15–18 October, Los Angeles; completed"],["Swiss Stage","23–31 October, Allen, Texas; completed"],["Knockout Stage","3–8 November, Allen, Texas"],["Final","14 November at Barclays Center, Brooklyn"],["Live standings","Use Riot’s LoL Esports schedule and bracket"]],"sourceUrl":"https://lolesports.com/en-GB/news/worlds-2026-primer"}],
     playerFocusHeading: 'Patch, ranked season and Worlds watch planning',
@@ -1851,7 +1851,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Rocket League Season 24 is live: Rocket Pass cars, Honor Duels, Black Market trade-ins, Bullet Ball dates, ranked rewards and RLCS updates.',
     heading: 'Rocket League News: Season 24 and Rocket Pass',
     intro: 'Season 24 launched on 23 September with player-facing changes to duels, item trade-ins, controls and ranked rewards. The official season post also gives exact dates for the current limited-time modes and Rocket Pass content.',
-    updateHeading: 'Bullet Ball has ended; Season 24 content continues', updateDate: '2 November 2026',
+    updateHeading: 'Bullet Ball has ended; Season 24 content continues', updateDate: '2 December 2026',
     update: ["Psyonix’s Season 24 introduced Honor Duels, Black Market trade-ins, control updates and new ranked titles. Bullet Ball ran through 6 October and the Persona 5 event through 12 October; both windows have ended.","Season 24 also included a custom scoreboard, free-look camera options and Rocket Pass cars. The Run It Up challenge track is listed through 9 December; check the client for the active challenge and claim timer.","The limited-time October modes are historical. Use Rocket League’s in-game event panel for current Season 24 content and the official competitive schedule for RLCS dates."],
     detailSections: [{"title":"Rocket League — Season 24 tracker","description":"Season content and official esports are separate. Current player items have clear expiry dates, while RLCS standings are published on the competitive schedule.","columns":["Area","Current verified detail"],"rows":[["Season","Season 24"],["Limited-time mode","Bullet Ball: 23 September–6 October"],["Crossover event","Persona 5: 25 September–12 October"],["Player content","Honor Duels, Black Market trade-ins, updated controls and ranked rewards"],["Team standings","Use the Rocket League competitive schedule for the active RLCS region"],["Player rosters","Published by teams and RLCS event pages"]],"sourceUrl":"https://www.rocketleague.com/news/rocket-league-heads-to-the-streets-in-season-24"},{"title":"RLCS — prize, rewards and standings status","description":"Rocket League’s official competitive hub gives the 2026 global prize amount and the Club Championship figure; individual tournament standings live on the competitive pages.","columns":["Item","Official detail"],"rows":[["2026 RLCS global prize pool","More than US$6,000,000"],["Club Championship prize pool","US$2,500,000"],["Season 24 event reward","Bullet Ball available through 6 October"],["Crossover reward window","Persona 5 event through 12 October"],["Team / player standings","Official Rocket League Competitive schedule and regional event pages"],["Roster status","Use the listed team/event page before each RLCS match"]],"sourceUrl":"https://www.rocketleague.com/competitive"}],
     playerFocusHeading: 'Rocket Pass, ranked rewards and limited-time events',
@@ -1876,7 +1876,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Overwatch October 20 bug-fix update addresses Sombra challenge completion and DualSense controller support on PC.',
     heading: 'Overwatch 2 News: October 20 Bug Fix Update',
     intro: 'Blizzard’s latest listed Overwatch retail patch is the October 20 bug-fix update. It fixes a Sombra challenge issue and DualSense controller support on PC. OWCS schedules vary by region.',
-    updateHeading: 'October 20 update fixes challenge and DualSense issues', updateDate: '2 November 2026',
+    updateHeading: 'October 20 update fixes challenge and DualSense issues', updateDate: '2 December 2026',
     update: [
       'Blizzard’s 20 October retail patch is a bug-fix update. It fixes an issue preventing the “Not so Thankless” challenge from completing by thanking Sombra, and fixes DualSense controllers not working properly on PC.',
       'The October 13 hotfix contains hero balance adjustments; the October 6 Season 5 patch introduced Doctrine and the Grímsvötn map. Those are earlier updates, not the latest patch.',
@@ -1906,7 +1906,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: "Rainbow Six Siege Operation Split Fire mid-season update: Legend Division, Noor balance changes, anti-cheat improvements and Osaka Major schedule.",
     heading: "Rainbow Six Siege News: Split Fire Mid-Season Update",
     intro: "Ubisoft’s 15 October mid-season update for Operation Split Fire adds the solo-queue Legend Division through 1 December, Noor balance changes, a Ranked map rotation and stronger PC anti-cheat requirements. The R6 Osaka Major is scheduled for 7–15 November.",
-    updateHeading: "Split Fire mid-season update adds Legend Division", updateDate: '2 November 2026',
+    updateHeading: "Split Fire mid-season update adds Legend Division", updateDate: '2 December 2026',
     update: ["Ubisoft’s 15 October mid-season update makes the Y11S3 Legend Division available through 1 December. It is a solo-queue playlist for eligible Champion players and uses the Pro League map pool.","The same update includes Noor balance changes, a final Ranked map rotation and Secure Boot requirements for eligible PC players entering Legend Division. Read Ubisoft’s full notes for eligibility and platform details.","The BLAST R6 Major Osaka is scheduled for 7–15 November 2026. Its event page is the source for the latest match schedule, qualified teams and results."],
     detailSections: [{"title":"Rainbow Six Siege — Operation Split Fire mid-season update","description":"Ubisoft’s 15 October article lists the mid-season features and eligibility. Check the official patch notes for any later hotfixes.","columns":["Area","Verified detail"],"rows":[["Season","Year 11 Season 3: Operation Split Fire"],["Mid-season update","15 October 2026"],["Legend Division","Solo queue; runs through 1 December; Champion and account-security requirements apply"],["Other changes","Noor balancing, Ranked map rotation and PC anti-cheat measures"],["R6 Osaka Major","7–15 November 2026; consult the official event page for schedule and teams"]],"sourceUrl":"https://news.ubisoft.com/en-us/article/1yzD1EJhuk6vXsTt8eP1hf/rainbow-six-siege-operation-split-fire-midseason-update-legend-division-arrives-noor-buffs-and-a-final-ranked-map-rotation"}],
     playerFocusHeading: "Legend Division eligibility and seasonal rewards",
@@ -1921,8 +1921,8 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: "Destiny 2 Update 9.7.0.5 from October 7 and Bungie’s final-major-update guidance; smaller maintenance fixes may follow.",
     heading: 'Destiny 2 News: Update 9.7 and Guardian Checklist',
     intro: 'Bungie’s 9.7.0 release was identified as the final major patch for Destiny 2, with smaller maintenance updates still possible. The 9.7.0.3 notes include Crucible and Trials fixes; licensed community competitions follow separate organizer schedules.',
-    updateHeading: "Update 9.7.0.5 addresses backend abuse and cheat reports", updateDate: '2 November 2026',
-    update: ["Bungie’s October 7 Update 9.7.0.5 addressed backend abuse involving unearned rewards and XP and explains how to report suspected cheating.","Bungie’s 9.7.0 release was described as the final planned live-service content update. Smaller maintenance patches and hotfixes may still be released.","This game-news page was reviewed on 2 November 2026. Check Bungie’s news feed and patch notes for any newer maintenance post."],
+    updateHeading: "Update 9.7.0.5 addresses backend abuse and cheat reports", updateDate: '2 December 2026',
+    update: ["Bungie’s October 7 Update 9.7.0.5 addressed backend abuse involving unearned rewards and XP and explains how to report suspected cheating.","Bungie’s 9.7.0 release was described as the final planned live-service content update. Smaller maintenance patches and hotfixes may still be released.","This game-news page was reviewed on 2 December 2026. Check Bungie’s news feed and patch notes for any newer maintenance post."],
     detailSections: [{"title":"Destiny 2 — latest game update and competition status","description":"Bungie’s 9.7.0 update ended planned live-service content updates; maintenance fixes may follow. Destiny competitions are licensed event-by-event rather than one publisher league.","columns":["Area","Confirmed detail"],"rows":[["Latest patch listed here","Update 9.7.0.5, 7 October 2026"],["Patch focus","Backend protections and reporting guidance related to unearned rewards and XP"],["Planned content status","No planned live-service content updates after 9.7.0; smaller maintenance fixes may still occur"],["Competition format","Community organizers operate under Bungie’s competition license"],["Live points table","No publisher-wide Destiny 2 esports standings"]],"sourceUrl":"https://www.bungie.net/7/en-us/News/Article/destiny_2_update_9_7_0_5"}],
     playerFocusHeading: 'Activities, power progression and community events',
     playerFocus: [
@@ -1939,7 +1939,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'EA SPORTS FC 27 launch guide: Ones to Watch Season 1 pass runs through October 22, player item upgrades, Ultimate Team and FC Pro details.',
     heading: 'EA SPORTS FC 27 News: Season 1 and FC Pro',
     intro: 'EA SPORTS FC 27 launched in September, and Football Ultimate Team Season 1 is active through 22 October. This page separates Ultimate Team’s player-facing campaign from the FC Pro esports ladder and the new Grounds/Clubs modes.',
-    updateHeading: 'EA posts FC 27 Title Update 1.1 and October gameplay notes', updateDate: '2 November 2026',
+    updateHeading: 'EA posts FC 27 Title Update 1.1 and October gameplay notes', updateDate: '2 December 2026',
     update: [
       'EA’s launch update sets Season 1: Ones to Watch for 17 September–22 October. The campaign links Ones to Watch, Destined for Glory and Future Stars; eligible Ones to Watch items can receive upgrades for Team of the Week, Star Performer or Player of the Month recognition, plus a club-results boost described in EA’s rules.',
       'EA’s 30 September Gameplay Developer Launch Update and 29 September Career Mode update are the newest title-specific news posts. The Grounds, including Clubs, is available only on PlayStation 5, Xbox Series X|S, PC and Nintendo Switch 2 according to EA’s platform note; older consoles do not get that mode.',
@@ -1963,7 +1963,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Mobile Legends: Bang Bang news: Aurora Gaming PH wins MPL Philippines Season 18, with Team Falcons joining the M8 path.',
     heading: 'Mobile Legends: Bang Bang News: MPL Philippines Results',
     intro: 'MOONTON reports Aurora Gaming PH defeated Team Falcons 4–2 to win MPL Philippines Season 18. Both finalists advance to M8 in Istanbul in January 2027.',
-    updateHeading: 'Aurora Gaming PH wins MPL Philippines Season 18', updateDate: '2 November 2026',
+    updateHeading: 'Aurora Gaming PH wins MPL Philippines Season 18', updateDate: '2 December 2026',
     update: [
       'MOONTON’s 28 October report says Aurora Gaming PH defeated Team Falcons 4–2 in the MPL Philippines Season 18 Grand Final at PhilSports Arena in Pasig City.',
       'Aurora Gaming PH and Team Falcons will both represent the Philippines at the M8 World Championship in Istanbul in January 2027.',
@@ -1991,7 +1991,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Honor of Kings October 2026 guide: Season 16 Flow As One patch, iOS minimum-version notice, anti-cheat update and official esports events.',
     heading: 'Honor of Kings News: Season 16 and Global Esports',
     intro: 'Honor of Kings entered Season 16: Flow As One with a September patch and published an iOS minimum-version notice. Its esports calendar has regional and global events; the current official page should be used for event stages and regional qualifiers.',
-    updateHeading: 'Season 16 Flow As One patch and device compatibility notice', updateDate: '2 November 2026',
+    updateHeading: 'Season 16 Flow As One patch and device compatibility notice', updateDate: '2 December 2026',
     update: [
       'The official Honor of Kings site lists Season 16: Flow As One patch notes dated 22 September, an anti-cheat measures update and a minimum iOS system version adjustment dated 17 September. Players on older devices should confirm compatibility before updating, especially if they rely on an older operating system.',
       'The official esports hub separates global events, regional pro leagues and grassroots competitions. Event windows and team counts vary by region, so a single headline date should not be treated as a universal HoK schedule.',
@@ -2020,7 +2020,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Brawl Stars October 2026 update: Brawl-O-Ween and Royal Academy pass skins, September balance changes and November World Finals format.',
     heading: 'Brawl Stars News: Brawl Pass, Balance and World Finals',
     intro: 'Supercell’s September release notes list two themed pass seasons, balance changes and a 16 September maintenance patch. The World Finals are scheduled for November, with a published 12-team format and prize pool.',
-    updateHeading: 'Brawl Stars confirms its BSC 2027 qualification path', updateDate: '2 November 2026',
+    updateHeading: 'Brawl Stars confirms its BSC 2027 qualification path', updateDate: '2 December 2026',
     update: [
       'Supercell’s 1 October esports announcement outlines the road to Brawl Stars Championship 2027: four regions, six direct invitations per region based on 2026 results, and two more places per region decided through the BSC Invitational. Supercell’s current timeline lists team invitations on 23 November, roster responses by 20 December, invitation processing on 21–23 December, and the Invitational on 16–17 January 2027; dates may change.',
       'The 19 September Brawl Stars x Duolingo event ran through 30 September. Its community tasks and reward window are over by this update date; check the in-game news panel for the currently active season event rather than expecting expired collaboration rewards.',
@@ -2047,7 +2047,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Clash of Clans November 2026 events: Hammer Jam, Clan War League, new season content and Town Hall 19 news.',
     heading: 'Clash of Clans News: November Events and Town Hall 19',
     intro: 'Supercell’s November schedule begins with Hammer Jam and a new Gold Pass. The November event calendar lists Clan War League, medal events and Town Hall 19 arriving mid-month.',
-    updateHeading: 'November season starts with Hammer Jam and Town Hall 19 ahead', updateDate: '2 November 2026',
+    updateHeading: 'November season starts with Hammer Jam and Town Hall 19 ahead', updateDate: '2 December 2026',
     update: [
       'Supercell’s 1 November Clash of Titans announcement lists November Gold Pass content and the Hammer Jam event running 1–15 November, with upgrade timers and costs reduced by 50%.',
       'The November schedule includes Clan War League from 1–10 November, Titan Foundry and Hero skin releases through the month, and a Super Yeti Troop Spotlight event from 10–16 November.',
@@ -2072,7 +2072,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Clash Royale November season: Giant and Mirror Evolutions, Daily Puzzles, new competitive features and CRL World Finals.',
     heading: 'Clash Royale News: King vs. King November Season',
     intro: 'Supercell’s King vs. King season announcement is dated 27 October. The November season adds Giant and Mirror Evolutions, Daily Puzzles, and the CRL World Finals from 6–8 November. Merge Tactics remains a separate mode.',
-    updateHeading: 'King vs. King season brings CRL World Finals on November 6–8', updateDate: '2 November 2026',
+    updateHeading: 'King vs. King season brings CRL World Finals on November 6–8', updateDate: '2 December 2026',
     update: [
       'Supercell’s 27 October announcement introduces the November King vs. King season, including Giant and Mirror Evolutions, a Win Condition Mastery event, Daily Puzzles and the Royal Market.',
       'Daily Puzzles are scheduled for 2–8 November. Clash Royale League World Finals run 6–8 November in Shanghai with 16 players in a double-elimination bracket; matches start at 03:00 UTC each day.',
@@ -2102,7 +2102,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Genshin Impact Version 7.2 launches November 4 with new Snezhnaya areas, story content and updated event banners.',
     heading: 'Genshin Impact News: Version 7.2 and New Areas',
     intro: 'HoYoverse’s latest official notices cover Version 7.2, scheduled for November 4, 2026. The update opens Novokitezhgrad and Wingspan Peak; check the game client for server-specific event and banner timers.',
-    updateHeading: 'Version 7.2 arrives November 4 with two new Snezhnaya areas', updateDate: '2 November 2026',
+    updateHeading: 'Version 7.2 arrives November 4 with two new Snezhnaya areas', updateDate: '2 December 2026',
     update: [
       'HoYoverse’s November 1 notice says Version 7.2 opens the new Snezhnaya areas Novokitezhgrad and Wingspan Peak. The Version 7.2 update is scheduled for November 4.',
       'HoYoverse’s official news feed also lists the Version 7.2 special program and character notices. Banner availability and event windows use server time; check the in-game Wish and Events screens for your region.',
@@ -2121,8 +2121,8 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Stumble Guys October 2026 player guide: v0.103 Cursed Fair update, Ranked Season 27, Clubs Season 16, Stumbleween and upcoming Avatar items.',
     heading: 'Stumble Guys News: Cursed Fair and Ranked Seasons',
     intro: 'The official Stumble Guys news feed now lists version 0.103.0, the Cursed Fair season, after the September 0.102.0 Live, Laugh, Lava Land update. Ranked Season 26 ended on 1 October, while Clubs Season 15 continues through 15 October.',
-    updateHeading: 'Stumble Guys v0.103.0 adds Ranked Season 27 and October events', updateDate: '2 November 2026',
-    update: ["Scopely’s 0.103.0 Cursed Fair update adds the Pollo Stick ability. The Avatar: The Last Airbender shop items ran 15–22 October and that offer window has passed.","Ranked Season 27 is scheduled through 5 November and Clubs Season 16 through 19 November. Stumbleween’s community challenge ran through 2 November. These timers are separate; check the client for exact reward claim status.","The game page update is reviewed 2 November 2026. This is a live game-season update, not a publisher-run professional esports tournament calendar."],
+    updateHeading: 'Stumble Guys v0.103.0 adds Ranked Season 27 and October events', updateDate: '2 December 2026',
+    update: ["Scopely’s 0.103.0 Cursed Fair update adds the Pollo Stick ability. The Avatar: The Last Airbender shop items ran 15–22 October and that offer window has passed.","Ranked Season 27 is scheduled through 5 November and Clubs Season 16 through 19 November. Stumbleween’s community challenge ran through 2 November. These timers are separate; check the client for exact reward claim status.","The game page update is reviewed 2 December 2026. This is a live game-season update, not a publisher-run professional esports tournament calendar."],
     detailSections: [{"title":"Stumble Guys — current season and events","description":"The 0.103.0 notes assign separate dates to Ranked, Clubs, shop items and Stumbleween.","columns":["Area","Official detail"],"rows":[["Latest update","Version 0.103.0 — Cursed Fair"],["New ability","Pollo Stick"],["Ranked Season 27","1 October–5 November 2026"],["Clubs Season 16","15 October–19 November 2026"],["Stumbleween","22 October–2 November 2026"],["Avatar: The Last Airbender shop items","15–22 October 2026"],["Professional esports","No publisher-run esports calendar confirmed"]],"sourceUrl":"https://communityhub.stumbleguys.com/news/update103"}],
     playerFocusHeading: 'Ranked reward, Clubs season and Stumble Pass',
     playerFocus: [
@@ -2146,7 +2146,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: "Among Us v19.0.0 added the Influencer ghost role in September. Innersloth’s October Impostor Month event has ended; check the game for current tasks and updates.",
     heading: "Among Us News: Influencer Role and Impostor Month Recap",
     intro: "Innersloth shipped v19.0.0 with the Influencer ghost role, then ran Impostor Month during October. The October event window has passed; this page separates its historical event announcement from current in-game tasks.",
-    updateHeading: "October Impostor Month has ended", updateDate: '2 November 2026',
+    updateHeading: "October Impostor Month has ended", updateDate: '2 December 2026',
     update: ["Innersloth announced Impostor Month on 1 October as a month-long celebration. October has ended, so its limited-time event copy should be treated as historical rather than currently live.","Among Us v19.0.0 added the Influencer, a new Ghost Crewmate role. Consult Innersloth’s dev log for role mechanics and the game client for the current build and live tasks.","Innersloth’s news feed also posted about Among Us Story on 19 October; that is a separate single-player project in the Among Us universe, not an Among Us live-game patch."],
     detailSections: [{"title":"Among Us — update and event tracker","description":"Among Us is a social-deduction game with platform rollouts and community events, not a permanent professional league.","columns":["Area","Current verified detail"],"rows":[["Latest update","v19.0.0, released 29 September"],["New role","Influencer ghost Crewmate role"],["Current event","Impostor Month announced 30 September"],["Reward timing","Check the live game/news panel for platform availability"],["Team standings","No official global esports points table"],["Player rosters","Only apply to separate community-organized tournaments"]],"sourceUrl":"https://www.innersloth.com/news/"},{"title":"Among Us — rewards and competition status","description":"Among Us content is delivered as a game update and limited-time events. It does not have a permanent publisher-run professional league.","columns":["Item","Official status"],"rows":[["Latest update","v19.0.0"],["Current event","Impostor Month"],["Reward source","Live game/news panel; timing can vary by platform rollout"],["Global prize pool","Not announced"],["Teams / player points","No official global esports leaderboard"],["Community tournaments","Rosters, rules and prize money belong to their own organizer"]],"sourceUrl":"https://www.innersloth.com/news/"}],
     playerFocusHeading: 'Role settings, lobby compatibility and event rewards',
@@ -2164,7 +2164,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'GTA Online Halloween content runs through November 4; current weekly challenges and rewards from Rockstar.',
     heading: "GTA Online News: November Weekly Challenge and Halloween",
     intro: "Rockstar’s October 29–November 4 weekly challenge is active, and Halloween content is scheduled through November 4. GTA Online changes weekly, so exact rewards and GTA+ offers are tied to their own claim windows.",
-    updateHeading: 'October 29–November 4 weekly challenge is live', updateDate: '2 November 2026',
+    updateHeading: 'October 29–November 4 weekly challenge is live', updateDate: '2 December 2026',
     update: [
       'Rockstar’s current weekly challenge runs October 29–November 4. Complete 10 waves in a Survival without dying to earn the Slasher Clown Outfit and GTA$250,000.',
       'Halloween content is scheduled through November 4. Rockstar’s October 27 title-update notes also include a PC Enhanced launch-crash fix and details about Halloween activities and Ghosts Exposed.',
@@ -2191,7 +2191,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Marvel Rivals Season 10.5 game patch, Halloween event, cosmetics, bug fixes and official NetEase source links.',
     heading: 'Marvel Rivals News: Season 10.5 and Halloween Update',
     intro: 'Current Marvel Rivals game patch and in-game event details from NetEase. Competitive tournament schedules and results are listed separately.',
-    updateHeading: 'Version 20261029 adds Night of Illusions through December 31', updateDate: '2 November 2026',
+    updateHeading: 'Version 20261029 adds Night of Illusions through December 31', updateDate: '2 December 2026',
     update: [
       'NetEase published Version 20261029 Patch Notes for the October 29 update. New content includes the Night of Illusions puzzle event, scheduled through December 31, 2026 at 09:00 UTC.',
       'The patch also adds shop bundles and fixes for Gorr, Rogue, Black Cat, Invisible Woman, Times Square, the Store navigation bar, and Blood Hunt mode.',
@@ -2218,7 +2218,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Arena of Valor (AoV) news and esports schedule: Garena 10Fest Winter Grand Final in Hanoi on 7 November, AIC 2026 in Thailand and official patch sources.',
     heading: 'Arena of Valor News and Esports Schedule',
     intro: 'Follow Arena of Valor, also known regionally as Liên Quân Mobile and RoV, with separate official tournament details for its regional leagues and international AIC championship. Arena of Valor is covered separately from Honor of Kings.',
-    updateHeading: '10Fest Winter Grand Final set for Hanoi on 7 November', updateDate: '2 November 2026',
+    updateHeading: '10Fest Winter Grand Final set for Hanoi on 7 November', updateDate: '2 December 2026',
     update: ["Garena’s English Arena of Valor patch hub lists 18 September 2026 as the latest English patch entry found in the linked archive. Regional clients may publish localized notices.","Garena schedules the Đấu Trường Danh Vọng Winter 2026 Grand Final for 7 November at My Dinh National Stadium in Hanoi. The announcement does not name finalists or a match start time.","Garena also confirms AIC 2026 as a year-end Arena of Valor championship in Thailand. The linked announcement does not provide exact dates, teams, format, prize pool or match schedule."],
     detailSections: [
       { title: 'Arena of Valor esports — confirmed 2026 events', description: 'Garena’s official sources confirm the November Vietnam final and a year-end international championship in Thailand.', columns: ['Event', 'Confirmed detail'], rows: [['Đấu Trường Danh Vọng Winter Grand Final', '7 November 2026 at My Dinh National Stadium, Hanoi'], ['10Fest day 2', '8 November 2026 is the AoV tenth-anniversary music festival, not an esports match day'], ['Winter final matchup and start time', 'Not stated in the official event announcement'], ['AIC 2026', 'Year-end 2026 in Thailand; exact dates and format pending'], ['AIC team list / prize pool', 'Not yet published in the cited Garena announcement'], ['Official AoV patch hub', 'Latest English patch entry visible: 18 September 2026'], ['Last checked', '16 October 2026']], sourceUrl: 'https://lienquan.garena.vn/tag/dau-truong-danh-vong/' },
@@ -2245,7 +2245,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Teamfight Tactics (TFT) esports news and tournament calendar: Tactician’s Superbrawl 6–8 November, TFT Vegas Open 11–13 December, format and prize details.',
     heading: 'Teamfight Tactics News and TFT Esports Calendar',
     intro: 'Find Teamfight Tactics Set updates, TFT Pro Circuit coverage and official esports dates. The calendar separates individual auto-battler competitions from TFT’s newer 4v4 team format and marks unannounced regional details clearly.',
-    updateHeading: 'TFT esports: November Superbrawl and December Vegas Open confirmed', updateDate: '2 November 2026',
+    updateHeading: 'TFT esports: November Superbrawl and December Vegas Open confirmed', updateDate: '2 December 2026',
     update: ["Riot’s Enchanted Wilds Pro Circuit Blossom Cup took place 2–4 October. Tactician’s Superbrawl is the next announced open-format event: a regional 4v4 competition scheduled for 6–8 November.","Tactician’s Superbrawl is open across AMER, EMEA and APAC. Riot specifies 96 teams per region, single-elimination best-of-three matches and a 2 November ladder snapshot.","The TFT Vegas Open is a 1,024-player LAN in Las Vegas from 11–13 December. Riot lists a US$311,300 prize pool, with US$100,000 for the champion; the top 128 receive a share. The tournament is planned for Set 19."],
     detailSections: [
       { title: 'TFT Tactician’s Superbrawl — 4v4 tournament', description: 'Riot has officially added a team competition alongside its usual solo TFT circuit.', columns: ['Detail', 'Official announcement'], rows: [['Dates', '6–8 November 2026'], ['Regions', 'AMER, EMEA and APAC'], ['Teams', '96 teams per region; four players per team'], ['Bracket', 'Single elimination, best-of-three'], ['Ladder snapshot', '2 November 2026'], ['Qualification', 'Ladder captain slots and sub-regional 4v4 qualifiers; region-specific details vary'], ['Trials pathway', 'Top two teams in each region can earn non-TPC player places in Set 19 Tactician’s Trials'], ['Prize breakdown', 'Not yet published']], sourceUrl: 'https://teamfighttactics.leagueoflegends.com/en-us/news/esports/4v4-arrives-to-compete-tft/' },
