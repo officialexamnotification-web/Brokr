@@ -26,7 +26,7 @@ export const RenameSimulatorModal: React.FC<RenameSimulatorModalProps> = ({
   const charCount = countCharacters(testedName);
   const isOverCharLimit = selectedGame.maxChars !== null && charCount > selectedGame.maxChars;
 
-  // Estimate UTF-8 byte length (Unreal Engine & Unity limit)
+  // Informational UTF-8 byte count; no publisher byte limit is checked here.
   const byteCount = new TextEncoder().encode(testedName).length;
 
   const handleTestInGame = () => {
@@ -35,7 +35,7 @@ export const RenameSimulatorModal: React.FC<RenameSimulatorModalProps> = ({
     } else if (charCount < 3) {
       setStatusMessage('Error: Name must be at least 3 characters.');
     } else {
-      setStatusMessage(`Fits this tool's ${selectedGame.shortName} working limit. Test it in the live client before applying.`);
+      setStatusMessage(`Within this tool's ${selectedGame.shortName} character guidance. This local check cannot confirm acceptance or availability in the game.`);
     }
   };
 
@@ -58,10 +58,10 @@ export const RenameSimulatorModal: React.FC<RenameSimulatorModalProps> = ({
             </div>
             <div>
               <h3 className="font-gaming font-bold text-white text-base sm:text-lg">
-                In-Game Rename Card Simulator
+                Name Length & Fit Check
               </h3>
               <p className="text-xs text-slate-400">
-                Test if your name passes {selectedGame.shortName} game engine validation
+                Compare this name with the tool's {selectedGame.shortName} character guidance
               </p>
             </div>
           </div>
@@ -76,7 +76,7 @@ export const RenameSimulatorModal: React.FC<RenameSimulatorModalProps> = ({
         {/* Simulated Game Rename Dialog Box */}
         <div className="p-5 rounded-2xl bg-[#060a14] border border-slate-800 space-y-4">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-slate-400 font-mono">Engine: {selectedGame.engine}</span>
+            <span className="text-slate-400 font-mono">Tool guidance: {selectedGame.shortName}</span>
             <span
               className={`font-mono font-bold px-2 py-0.5 rounded ${
                 isOverCharLimit
@@ -108,12 +108,12 @@ export const RenameSimulatorModal: React.FC<RenameSimulatorModalProps> = ({
           {statusMessage && (
             <div
               className={`p-3 rounded-xl text-xs font-semibold flex items-center gap-2 ${
-                statusMessage.startsWith('Fits')
+                statusMessage.startsWith('Within')
                   ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-700'
                   : 'bg-red-950/80 text-red-300 border border-red-700'
               }`}
             >
-              {statusMessage.startsWith('Fits') ? (
+              {statusMessage.startsWith('Within') ? (
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
               ) : (
                 <AlertTriangle className="w-4 h-4 shrink-0" />
@@ -122,11 +122,7 @@ export const RenameSimulatorModal: React.FC<RenameSimulatorModalProps> = ({
             </div>
           )}
 
-          {/* In-Game Cost Note */}
-          <div className="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-800/80">
-            <span>Item: <strong>Rename Card (ID Card)</strong></span>
-            <span>Est. Cost: <strong className="text-amber-400">180 UC / 390 💎</strong></span>
-          </div>
+          <p className="border-t border-slate-800/80 pt-3 text-[11px] text-slate-500">Preview only. Confirm name rules and any rename item or currency requirement in the current game client.</p>
         </div>
 
         {/* Actions */}
@@ -135,7 +131,7 @@ export const RenameSimulatorModal: React.FC<RenameSimulatorModalProps> = ({
             onClick={handleTestInGame}
             className="flex-1 py-3 rounded-xl font-bold text-xs uppercase tracking-wider bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 cursor-pointer transition-colors"
           >
-            Verify Name Engine
+            Check Name Length
           </button>
 
           <button
@@ -143,7 +139,7 @@ export const RenameSimulatorModal: React.FC<RenameSimulatorModalProps> = ({
             className="flex-1 py-3 rounded-xl font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black shadow-lg shadow-amber-500/20 cursor-pointer flex items-center justify-center gap-2 transition-all"
           >
             <Copy className="w-4 h-4" />
-            <span>Copy & Use In-Game</span>
+            <span>Copy for In-Game Check</span>
           </button>
         </div>
       </div>
