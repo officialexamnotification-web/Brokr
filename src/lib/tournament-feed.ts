@@ -13,12 +13,12 @@ export function getTournamentNews(): TournamentNews[] {
     .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
 }
 
-export function filterTournamentEvents(filters: { gameId?: string; status?: TournamentStatus; query?: string } = {}) {
+export function filterTournamentEvents(filters: { gameId?: string; status?: TournamentStatus; query?: string } = {}, events = getTournamentEvents()) {
   const query = filters.query?.trim().toLowerCase();
-  return getTournamentEvents().filter((event) => {
+  return events.filter((event) => {
     if (filters.gameId && event.gameId !== filters.gameId) return false;
     if (filters.status && event.status !== filters.status) return false;
-    if (query && !`${event.name} ${event.gameName} ${event.organizer} ${event.region}`.toLowerCase().includes(query)) return false;
+    if (query && !`${event.name} ${event.gameName} ${event.organizer} ${event.region} ${event.location} ${event.participants?.join(' ') ?? ''} ${event.matchSchedule?.flatMap(match => match.teams).join(' ') ?? ''}`.toLowerCase().includes(query)) return false;
     return true;
   });
 }

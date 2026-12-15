@@ -248,7 +248,7 @@ export const FontResultsList: React.FC<FontResultsListProps> = ({
                     <button
                       onClick={() => onTestInGame(transformedName)}
                       className="shrink-0 whitespace-nowrap text-xs text-slate-400 hover:text-cyan-400 px-2 py-1 rounded-md hover:bg-slate-800/50 flex items-center gap-1 transition-colors cursor-pointer"
-                      title="Test in Game Rename Card Simulator"
+                      title="Check name length"
                     >
                       <CreditCard className="w-3 h-3 text-cyan-400" />
                       <span>Test</span>
