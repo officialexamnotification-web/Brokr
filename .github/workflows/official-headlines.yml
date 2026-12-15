@@ -1,0 +1,31 @@
+name: Refresh official gaming headlines
+on:
+  schedule:
+    - cron: '27 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: official-headlines
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node scripts/refresh-headlines.mjs
+      - run: npm run lint && npm run build && node scripts/check-indexing.mjs
+      - name: Publish changed headlines
+        run: |
+          git add src/data/headlines.json public/sitemap.xml
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh official gaming headlines"
+          git push origin HEAD:main

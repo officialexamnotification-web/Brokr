@@ -1,3 +1,4 @@
+import { OfficialUpdates } from './components/OfficialUpdates';
 import { HandleVariants } from './components/HandleVariants';
 import { NAME_EXAMPLES } from './data/name-examples';
 import React, { lazy, Suspense, useState, useEffect } from 'react';
@@ -415,6 +416,7 @@ export default function App() {
             </div>
           </section>
         )}
+        {routeGameId && <OfficialUpdates game={selectedGame.id} />}
         <GameSeoSection
           game={selectedGame}
           seo={routeGameId ? getGameSeo(selectedGame) : HOME_SEO}

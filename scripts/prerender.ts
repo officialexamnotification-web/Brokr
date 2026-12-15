@@ -1,3 +1,4 @@
+import { officialUpdates } from '../src/data/official-updates';
 import { NAME_EXAMPLES } from '../src/data/name-examples';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -106,7 +107,7 @@ function landingMarkup(route: { slug: string; title: string; description: string
   const gameGuide = route.gameName && route.guide
     ? `<section><h2>${escapeHtml(route.guide.heading)}</h2><ul>${route.guide.directions.map((direction) => `<li>${escapeHtml(direction)}</li>`).join('')}</ul><p><strong>Naming tip:</strong> ${escapeHtml(route.guide.tip)}</p></section>`
     : '';
-  return `<main id="seo-content"><nav aria-label="Breadcrumb"><a href="/">Home</a>${route.gameName ? ` / <span>${escapeHtml(route.heading)}</span>` : ''}</nav><article><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.intro)}</p>${samples}<ul>${featureList}</ul>${route.gameName ? '' : howTo}${gameGuide}${trustNote}${faqList}<nav aria-label="Related game generators"><h2>Explore more game name generators</h2>${links}</nav></article></main>`;
+  return `<main id="seo-content"><nav aria-label="Breadcrumb"><a href="/">Home</a>${route.gameName ? ` / <span>${escapeHtml(route.heading)}</span>` : ''}</nav><article><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.intro)}</p>${samples}<ul>${featureList}</ul>${route.gameName ? '' : howTo}${gameGuide}${game ? headlineMarkup(game.id) : ''}${trustNote}${faqList}<nav aria-label="Related game generators"><h2>Explore more game name generators</h2>${links}</nav></article></main>`;
 }
 
 function staticPageMarkup(page: typeof SITE_PAGES[number]) {
@@ -169,6 +170,14 @@ function tournamentJsonLd(route: { slug: string; title: string; description: str
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 
+function headlineMarkup(game = 'all', tournaments = false) {
+  const items = officialUpdates(game, tournaments);
+  if (!items.length) return '';
+  return `<section><h2>${tournaments ? 'Tournament' : 'Publisher'} headlines</h2><ul>${items.map(item =>
+    `<li>${escapeHtml(item.source)} · ${item.date.slice(0, 10)} <a href="${escapeHtml(item.url)}" rel="noreferrer">${escapeHtml(item.title)}</a></li>`
+  ).join('')}</ul></section>`;
+}
+
 function tournamentMarkup(route: { slug: string; title: string; description: string; heading: string; intro: string; news?: typeof TOURNAMENT_NEWS[number]; event?: typeof TOURNAMENT_EVENTS[number] }) {
   if (route.news) {
     const event = TOURNAMENT_EVENTS.find(item => item.id === route.news?.eventId);
@@ -180,7 +189,7 @@ function tournamentMarkup(route: { slug: string; title: string; description: str
   }
   const isNews = route.slug === 'esports-news';
   const items = isNews ? getTournamentNews().map((item) => `<li><a href="/esports-news/${escapeHtml(item.slug)}">${escapeHtml(item.title)}</a><p>${escapeHtml(item.excerpt)}</p></li>`).join('') : getTournamentEvents().map((item) => `<li><a href="/tournaments/${escapeHtml(item.slug)}">${escapeHtml(item.name)}</a><p>${escapeHtml(item.summary)}</p></li>`).join('');
-  return `<main id="seo-content"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <span>${escapeHtml(route.heading)}</span></nav><article><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.intro)}</p><h2>${isNews ? 'Latest tournament updates' : 'Verified game tournament events'}</h2><ul>${items}</ul></article></main>`;
+  return `<main id="seo-content"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <span>${escapeHtml(route.heading)}</span></nav><article><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.intro)}</p>${headlineMarkup('all', !isNews)}<h2>${isNews ? 'Latest tournament updates' : 'Verified game tournament events'}</h2><ul>${items}</ul></article></main>`;
 }
 
 function gameNewsMarkup(page: GameNewsPage, game: typeof POPULAR_GAMES[number]) {
@@ -225,7 +234,7 @@ function renderGameNewsHtml(page: GameNewsPage, game: typeof POPULAR_GAMES[numbe
     .replace(/<meta property="og:type"[^>]*>/i, '<meta property="og:type" content="article" />')
     .replace(/<meta property="og:site_name"[^>]*>/i, `<meta property="og:site_name" content="${escapeHtml(SITE_DISPLAY_NAME)}" />`)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, `<script id="gamingnamehub-seo-jsonld" type="application/ld+json">${escapeJson(graph)}</script>`)
-    .replace('<div id="root"></div>', `<div id="root">${gameNewsMarkup(page, game)}</div>`)
+    .replace('<div id="root"></div>', `<div id="root">${gameNewsMarkup(page, game).replace('</h1>', () => '</h1>' + headlineMarkup(game.id))}</div>`)
     .replace('</head>', `${head}</head>`);
 }
 
@@ -325,6 +334,15 @@ const latestTournamentNewsDate = allTournamentNews.map((article) => article.upda
   .sort()
   .at(-1);
 if (latestTournamentNewsDate) sitemapLastmod.set('esports-news', latestTournamentNewsDate);
+for (const [slug, stories] of [
+  ['esports-news', officialUpdates()],
+  ...POPULAR_GAMES.map(game => [game.slug, officialUpdates(game.id)] as const),
+  ['tournaments', officialUpdates('all', true)],
+  ...GAME_NEWS_INDEX.map(game => [`game-news/${game.id}`, officialUpdates(game.id)] as const),
+] as const) {
+  const date = stories[0]?.date.slice(0, 10);
+  if (date && date > (sitemapLastmod.get(slug) || '')) sitemapLastmod.set(slug, date);
+}
 const sitemapUrls = allSlugs.map((slug) => {
   const lastmod = sitemapLastmod.get(slug);
   return `  <url><loc>${escapeHtml(urlFor(slug))}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
