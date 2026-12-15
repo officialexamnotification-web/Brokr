@@ -194,6 +194,10 @@ app.get('/robots.txt', (req, res) => {
 });
 
 app.get('/sitemap.xml', (_req, res) => {
+  if (process.env.NODE_ENV === 'production') {
+    res.sendFile(path.resolve('dist', 'sitemap.xml'));
+    return;
+  }
   const allTournamentNews = getTournamentNews();
   const allTournamentEvents = getTournamentEvents();
   const slugs = [
@@ -205,7 +209,7 @@ app.get('/sitemap.xml', (_req, res) => {
     'game-news',
     ...GAME_NEWS_INDEX.map((game) => `game-news/${game.id}`),
     ...allTournamentNews.map((article) => `esports-news/${article.slug}`),
-    ...TOURNAMENT_EVENTS.map((event) => `tournaments/${event.slug}`),
+    ...allTournamentEvents.map((event) => `tournaments/${event.slug}`),
   ];
   const lastmod = new Map<string, string>();
   for (const article of allTournamentNews) {
@@ -345,9 +349,11 @@ async function startServer() {
   } else {
     const distPath = path.join(process.cwd(), "dist");
     const indexPath = path.join(distPath, "index.html");
-    app.get("/", (req, res) => {
-      const indexHtml = fs.readFileSync(indexPath, 'utf8');
-      res.type('html').send(injectSeo(indexHtml, req));
+    // Serve the generated HTML at its canonical URL without a directory redirect.
+    app.get(/^\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)*$/, (req, res, next) => {
+      const page = path.join(distPath, req.path, 'index.html');
+      if (fs.existsSync(page)) res.sendFile(page);
+      else next();
     });
     app.use(express.static(distPath));
     app.use("/api", (_req, res) => {

@@ -11,7 +11,7 @@ interface GameSeoSectionProps {
 }
 
 export const GameSeoSection: React.FC<GameSeoSectionProps> = ({ game, seo, isHome = false }) => {
-  const relatedGames = POPULAR_GAMES.filter((item) => item.id !== game.id).slice(0, 8);
+  const relatedGames = isHome ? POPULAR_GAMES : POPULAR_GAMES.filter((item) => item.id !== game.id).slice(0, 8);
 
   return (
     <section className="space-y-5 rounded-2xl border border-slate-800/80 bg-[#080d1a] p-5 shadow-lg sm:p-6">
@@ -20,7 +20,6 @@ export const GameSeoSection: React.FC<GameSeoSectionProps> = ({ game, seo, isHom
           <FileText className="h-3.5 w-3.5" />
           {isHome ? 'Game-aware nickname tools' : `${game.shortName} name tool`}
         </div>
-        <h1 className="font-gaming text-2xl font-black tracking-tight text-white sm:text-3xl">{seo.h1}</h1>
         <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-300">{seo.intro}</p>
       </div>
 
@@ -43,7 +42,6 @@ export const GameSeoSection: React.FC<GameSeoSectionProps> = ({ game, seo, isHom
       {!isHome && seo.guide && (
         <section className="rounded-xl border border-slate-800 bg-[#050811] p-4 sm:p-5" aria-labelledby="game-naming-guide">
           <h2 id="game-naming-guide" className="text-base font-bold text-white">{seo.guide.heading}</h2>
-          <p className="mt-2 max-w-4xl text-sm leading-6 text-slate-300">{seo.guide.intro}</p>
           <ul className="mt-4 grid gap-2 sm:grid-cols-3">
             {seo.guide.directions.map((direction) => <li key={direction} className="rounded-lg border border-slate-800 bg-[#080d1a] p-3 text-xs leading-5 text-slate-300">{direction}</li>)}
           </ul>
@@ -63,7 +61,6 @@ export const GameSeoSection: React.FC<GameSeoSectionProps> = ({ game, seo, isHom
       <div className="border-t border-slate-800/80 pt-4">
         <div className="mb-2 flex items-center justify-between gap-3">
           <h2 className="text-sm font-bold text-white">Explore more game name generators</h2>
-          <span className="text-[10px] uppercase tracking-wider text-slate-500">Crawlable game pages</span>
         </div>
         <nav aria-label="Related game name generators" className="flex flex-wrap gap-2">
           {relatedGames.map((related) => (
