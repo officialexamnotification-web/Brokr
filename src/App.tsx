@@ -1,4 +1,5 @@
-import { OfficialUpdates } from './components/OfficialUpdates';
+import { recipeFor } from './data/name-recipes';
+import { reviewName } from './lib/paste-safe';
 import { HandleVariants } from './components/HandleVariants';
 import { NAME_EXAMPLES } from './data/name-examples';
 import React, { lazy, Suspense, useState, useEffect } from 'react';
@@ -129,6 +130,17 @@ export default function App() {
     return copied;
   };
 
+  const [review, setReview] = useState<{text:string; game:GameProfile} | null>(null);
+  const check = review && reviewName(review.text, review.game);
+  const copyName = async (text: string) => {
+    if (!reviewName(text, selectedGame).reason) return handleCopyText(text);
+    setReview({ text, game: selectedGame });
+    return false;
+  };
+  const confirmCopy = async (text:string) => {
+    if (await handleCopyText(text)) setReview(null);
+  };
+
   const handleSaveName = (name: string) => {
     if (!name.trim()) return;
     setSavedNames((prev) => {
@@ -155,7 +167,7 @@ export default function App() {
     });
   };
 
-  const invalidCleanName = onlyWorkingInGame && getGameNameMode(selectedGame.id) === 'clean' &&
+  const invalidCleanName = onlyWorkingInGame &&
     Boolean(nameInput.trim()) && !/[\p{L}\p{N}]/u.test(nameInput.normalize('NFKC'));
   const savedNamesForSelectedGame = savedNames.filter(
     (item) => item.game === selectedGame.id || item.game === selectedGame.shortName.toLowerCase(),
@@ -283,7 +295,7 @@ export default function App() {
                 <span>Try a {selectedGame.shortName} name</span>
                 {NAME_EXAMPLES[selectedGame.id].map((name) => (
                   <button key={name} type="button"
-                    className="rounded-lg border border-cyan-800 px-3 py-2 text-cyan-200 hover:bg-cyan-950"
+                    className="min-h-11 rounded-lg border border-cyan-800 px-3 py-2 text-cyan-200 hover:bg-cyan-950"
                     onClick={() => {
                       replaceNameInput(name);
                       document.getElementById('nickname-input')?.focus();
@@ -293,11 +305,13 @@ export default function App() {
                 ))}
             </div>
 
+            {routeGameId && <p className="text-sm leading-6 text-slate-300">{recipeFor(selectedGame.id).advice}</p>}
+            <p className="text-xs leading-5 text-slate-400">Check availability in the game before confirming a rename. A character count alone cannot confirm acceptance.</p>
             {routeGameId === 'bgmi' && selectedGame.id === 'bgmi' && (
               <BgmiNameStudio
                 nameInput={nameInput}
                 onInsertSymbol={handleInsertSymbol}
-                onCopyText={handleCopyText}
+                onCopyText={copyName}
                 onSaveName={handleSaveName}
                 onOpenRenameCard={handleOpenRenameCard}
               />
@@ -307,7 +321,7 @@ export default function App() {
             <FontResultsList
               inputText={nameInput}
               selectedGame={selectedGame}
-              onCopyText={handleCopyText}
+              onCopyText={copyName}
               onSaveName={handleSaveName}
               onPreviewCard={(name) => setCardPreviewName(name)}
               onTestInGame={(name) => handleOpenRenameCard(name)}
@@ -326,7 +340,7 @@ export default function App() {
                 language={language}
                 setLanguage={setLanguage}
                 conservative={onlyWorkingInGame}
-                onCopyText={handleCopyText}
+                onCopyText={copyName}
                 onSaveName={handleSaveName}
               />
             )}
@@ -335,7 +349,7 @@ export default function App() {
             <KillFeedSimulator
               playerName={invalidCleanName ? '' : nameInput}
               selectedGame={selectedGame}
-              onCopyText={handleCopyText}
+              onCopyText={copyName}
             />
 
             {/* Quick Links to Studio */}
@@ -386,7 +400,7 @@ export default function App() {
               <KillFeedSimulator
                 playerName={nameInput}
                 selectedGame={selectedGame}
-                onCopyText={handleCopyText}
+                onCopyText={copyName}
               />
             </div>
           </Suspense>
@@ -396,7 +410,7 @@ export default function App() {
         {activeTab === 'trending' && (
           <Suspense fallback={<div className="min-h-48 rounded-2xl border border-slate-800 bg-[#080d1a]" aria-label="Loading trending names" />}>
             <TrendingNames
-              onCopyText={handleCopyText}
+              onCopyText={copyName}
               onSaveName={handleSaveName}
               selectedGame={selectedGame}
             />
@@ -416,7 +430,7 @@ export default function App() {
             </div>
           </section>
         )}
-        {routeGameId && <OfficialUpdates game={selectedGame.id} />}
+
         <GameSeoSection
           game={selectedGame}
           seo={routeGameId ? getGameSeo(selectedGame) : HOME_SEO}
@@ -458,7 +472,7 @@ export default function App() {
         savedNames={savedNames}
         onRemoveName={handleRemoveSavedName}
         onClearAll={handleClearSavedNames}
-        onCopyText={handleCopyText}
+        onCopyText={copyName}
         selectedGame={selectedGame}
       /></Suspense>}
 
@@ -467,7 +481,7 @@ export default function App() {
         name={cardPreviewName}
         onClose={() => setCardPreviewName(null)}
         defaultGame={selectedGame}
-        onCopyText={handleCopyText}
+        onCopyText={copyName}
       /></Suspense>}
 
       {/* In-Game Rename Card Simulator Modal */}
@@ -476,10 +490,18 @@ export default function App() {
         onClose={() => setIsRenameSimulatorOpen(false)}
         initialName={renameTestName}
         selectedGame={selectedGame}
-        onCopyText={handleCopyText}
+        onCopyText={copyName}
       /></Suspense>}
 
-      {/* Tactile Copy Toast */}
+      {review && check && <dialog aria-labelledby="review-title" ref={el => { if (el && !el.open) el.showModal(); }} onCancel={() => setReview(null)}
+        className="m-auto w-[min(92vw,26rem)] rounded-2xl border border-slate-700 bg-slate-950 p-5 text-white backdrop:bg-black/80">
+        <h2 id="review-title" className="font-bold">{review.game.shortName} name check</h2>
+        <p className="my-3 break-all text-lg" dir="auto">{review.text}</p>
+        <p className="text-sm text-amber-200">{check.reason}</p>
+        {check.plain && check.plain !== review.text && <button className="mt-4 min-h-12 w-full rounded-xl bg-amber-400 p-3 font-bold text-black break-all" onClick={() => confirmCopy(check.plain)}>Copy simpler name · {check.plain}</button>}
+        {!check.block && <button className="mt-3 min-h-12 w-full rounded-xl border border-slate-600" onClick={() => confirmCopy(review.text)}>Copy original for testing</button>}
+        <button className="mt-2 min-h-11 w-full text-cyan-200" onClick={() => setReview(null)}>Go back</button>
+      </dialog>}
       <Toast message={toastMessage} />
     </div>
   );

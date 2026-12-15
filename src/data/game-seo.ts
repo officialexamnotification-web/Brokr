@@ -209,18 +209,12 @@ export function getGameSeo(game: GameProfile): GameSeoContent {
     title,
     description,
     h1: pageTitle,
-    intro: `${guide.intro} Use the generator to shape ${intent} for ${label.audience}; test your final choice in the current client.`,
+    intro: guide.intro,
     guide,
-    features: [
-      intent.charAt(0).toUpperCase() + intent.slice(1),
-      `Copy-ready ${label.identity} results`,
-      game.maxChars ? `Working ${game.maxChars}-character guidance` : 'Platform-aware rule notes',
-      'Copy, save and preview without an account',
-    ],
+    features: [],
     faqs: [
       ...guide.faqs,
       { question: `Will every symbol work in ${game.shortName}?`, answer: `${game.compatibilityNote} Test the copied result in the current client.` },
-      { question: `Does this check ${game.shortName} name availability?`, answer: 'No. This tool suggests names and local character guidance; it does not check account availability or reserve a name.' },
     ],
   };
 }

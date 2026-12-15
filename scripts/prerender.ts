@@ -1,3 +1,4 @@
+import { recipeFor } from '../src/data/name-recipes';
 import { createHash } from 'node:crypto';
 import checks from '../src/data/result-checks.json';
 import { officialUpdates } from '../src/data/official-updates';
@@ -102,14 +103,14 @@ function landingMarkup(route: { slug: string; title: string; description: string
   const samples = game
     ? `<p>Try a ${escapeHtml(game.shortName)} name: ${NAME_EXAMPLES[game.id].map(escapeHtml).join(', ')}</p>`
     : '';
-  const links = (route.gameName ? GAME_DIRECTORY.filter((game) => game.name !== route.gameName).slice(0, 8) : GAME_DIRECTORY)
+  const links = (game ? recipeFor(game.id).related : GAME_DIRECTORY)
     .map((game) => `<a href="/${game.slug}">${escapeHtml(game.shortName)} name generator</a>`).join('');
   const howTo = `<section><h2>How to create a name</h2><ol><li>Enter a word, nickname or clan handle.</li><li>Choose a language and style that match your identity.</li><li>Copy the result and test it in the current game or platform client.</li></ol></section>`;
   const trustNote = route.gameName ? '' : `<section><h2>Built for real gaming profiles</h2><p>Tradivex GamingNameHub is a local name-idea tool. It does not check live username availability, access game accounts or claim affiliation with game publishers.</p></section>`;
   const gameGuide = route.gameName && route.guide
     ? `<section><h2>${escapeHtml(route.guide.heading)}</h2><ul>${route.guide.directions.map((direction) => `<li>${escapeHtml(direction)}</li>`).join('')}</ul><p><strong>Naming tip:</strong> ${escapeHtml(route.guide.tip)}</p></section>`
     : '';
-  return `<main id="seo-content"><nav aria-label="Breadcrumb"><a href="/">Home</a>${route.gameName ? ` / <span>${escapeHtml(route.heading)}</span>` : ''}</nav><article><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.intro)}</p>${samples}<ul>${featureList}</ul>${route.gameName ? '' : howTo}${gameGuide}${game ? headlineMarkup(game.id) : ''}${trustNote}${faqList}<nav aria-label="Related game generators"><h2>Explore more game name generators</h2>${links}</nav></article></main>`;
+  return `<main id="seo-content"><nav aria-label="Breadcrumb"><a href="/">Home</a>${route.gameName ? ` / <span>${escapeHtml(route.heading)}</span>` : ''}</nav><article><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.intro)}</p>${samples}${game ? `<p>${escapeHtml(recipeFor(game.id).advice)}</p><p>Check availability in the game before confirming a rename. A character count alone cannot confirm acceptance.</p>` : `<ul>${featureList}</ul>`}${route.gameName ? '' : howTo}${gameGuide}${trustNote}${faqList}<nav aria-label="Related game generators"><h2>Explore more game name generators</h2>${links}</nav></article></main>`;
 }
 
 function staticPageMarkup(page: typeof SITE_PAGES[number]) {

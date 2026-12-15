@@ -1,3 +1,4 @@
+import { copyTextToClipboard } from '../lib/clipboard';
 import React, { useState } from 'react';
 import { GameProfile, SavedNameItem } from '../types';
 import { X, Copy, Check, Trash2, Heart } from 'lucide-react';
@@ -40,7 +41,7 @@ export const SavedNamesDrawer: React.FC<SavedNamesDrawerProps> = ({
   const handleCopyAll = async () => {
     const all = gameSavedNames.map((s) => s.name).join('\n');
     setCopiedAll(false);
-    if (!await onCopyText(all)) return;
+    if (!await copyTextToClipboard(all)) return;
     setCopiedAll(true);
     setTimeout(() => setCopiedAll(false), 2000);
   };

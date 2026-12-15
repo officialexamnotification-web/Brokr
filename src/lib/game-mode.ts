@@ -6,6 +6,7 @@ const CLEAN_GAMERTAG_GAMES = new Set([
   'minecraft',
   'valorant',
   'league',
+  'teamfight_tactics',
   'cs2',
   'apex',
   'rocket_league',

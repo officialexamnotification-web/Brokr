@@ -2,7 +2,6 @@ import React, { useRef } from 'react';
 import { GameProfile } from '../types';
 import { Shuffle, X, Wand2, AlertTriangle, CheckCircle2, ShieldCheck, Copy, Check, Undo2 } from 'lucide-react';
 import { countCharacters } from '../lib/character-count';
-import { isCleanGamertagGame } from '../lib/game-mode';
 import { NAME_LANGUAGES } from '../data/languages';
 import { getLanguageUi } from '../data/language-ui';
 import { copyTextToClipboard } from '../lib/clipboard';
@@ -51,7 +50,7 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
   const charCount = countCharacters(nameInput);
   const isOverLimit = selectedGame.maxChars !== null && charCount > selectedGame.maxChars;
   const isCloseToLimit = selectedGame.maxChars !== null && charCount >= selectedGame.maxChars - 2 && !isOverLimit;
-  const cleanMode = isCleanGamertagGame(selectedGame.id) && onlyWorkingInGame;
+  const cleanMode = onlyWorkingInGame;
   const languageUi = getLanguageUi(language);
 
   const handleRandomize = () => {
@@ -148,7 +147,7 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
           value={nameInput}
           onChange={(e) => setNameInput(e.target.value)}
           placeholder={languageUi.placeholder}
-          className="w-full h-14 sm:h-16 bg-[#050914] text-white text-lg sm:text-2xl font-subgaming font-bold tracking-wider px-5 rounded-xl border border-slate-700/80 focus:border-amber-400 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all placeholder:text-slate-600 shadow-inner leading-normal"
+          className="w-full h-14 sm:h-16 bg-[#050914] text-white text-lg sm:text-2xl font-subgaming font-bold tracking-wider pl-4 pr-14 rounded-xl border border-slate-700/80 focus:border-amber-400 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all placeholder:text-slate-600 shadow-inner leading-normal"
         />
 
         {nameInput && (

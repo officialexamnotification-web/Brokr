@@ -1,5 +1,6 @@
+import { recipeFor } from '../data/name-recipes';
 import React from 'react';
-import { ArrowUpRight, CheckCircle2, FileText, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, FileText } from 'lucide-react';
 import { GameProfile } from '../types';
 import { GameSeoContent } from '../data/game-seo';
 import { GAME_DIRECTORY } from '../data/games';
@@ -11,7 +12,7 @@ interface GameSeoSectionProps {
 }
 
 export const GameSeoSection: React.FC<GameSeoSectionProps> = ({ game, seo, isHome = false }) => {
-  const relatedGames = isHome ? GAME_DIRECTORY : GAME_DIRECTORY.filter((item) => item.id !== game.id).slice(0, 8);
+  const relatedGames = isHome ? GAME_DIRECTORY : recipeFor(game.id).related;
 
   return (
     <section className="space-y-5 rounded-2xl border border-slate-800/80 bg-[#080d1a] p-5 shadow-lg sm:p-6">
@@ -23,21 +24,14 @@ export const GameSeoSection: React.FC<GameSeoSectionProps> = ({ game, seo, isHom
         <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-300">{seo.intro}</p>
       </div>
 
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+      {isHome && <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {seo.features.map((feature) => (
           <div key={feature} className="flex items-start gap-2 rounded-xl border border-slate-800 bg-[#050811] p-3 text-xs font-semibold text-slate-300">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
             <span>{feature}</span>
           </div>
         ))}
-      </div>
-
-      {!isHome && (
-        <div className="flex items-start gap-3 rounded-xl border border-cyan-500/20 bg-cyan-950/20 p-3 text-xs leading-5 text-slate-300">
-          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" />
-          <span><strong className="text-cyan-200">Compatibility note:</strong> {game.compatibilityNote} This page generates ideas; it does not claim live availability.</span>
-        </div>
-      )}
+      </div>}
 
       {!isHome && seo.guide && (
         <section className="rounded-xl border border-slate-800 bg-[#050811] p-4 sm:p-5" aria-labelledby="game-naming-guide">
@@ -64,8 +58,8 @@ export const GameSeoSection: React.FC<GameSeoSectionProps> = ({ game, seo, isHom
         </div>
         <nav aria-label="Related game name generators" className="flex flex-wrap gap-2">
           {relatedGames.map((related) => (
-            <a key={related.id} href={`/${related.slug}`} className="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-[#050811] px-2.5 py-2 text-[11px] font-semibold text-slate-300 transition hover:border-amber-500/50 hover:text-amber-300">
-              {related.shortName}
+            <a key={related.id} href={`/${related.slug}`} className="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-[#050811] min-h-11 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:border-amber-500/50 hover:text-amber-300">
+              {related.shortName} name generator
               <ArrowUpRight className="h-3 w-3" />
             </a>
           ))}

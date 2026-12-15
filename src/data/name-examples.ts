@@ -1,3 +1,4 @@
+import { recipeFor } from './name-recipes.js';
 // Short editable starting points. Availability is checked in the game.
 export const NAME_EXAMPLES: Record<string, string[]> = {
   bgmi: ['RidgeRai', 'ZoneYash', 'SquadNeel'],
@@ -34,3 +35,4 @@ export const NAME_EXAMPLES: Record<string, string[]> = {
   arena_of_valor: ['ArenaAsh', 'DrakeLane', 'ValorVox'],
   teamfight_tactics: ['BenchBard', 'RollGold', 'HexHoney'],
 };
+for (const [id, names] of Object.entries(NAME_EXAMPLES)) names.push(recipeFor(id).example);

@@ -3,15 +3,14 @@ import { FONT_TRANSFORMATIONS } from '../data/fonts';
 import { FontTransformation, GameProfile, SavedNameItem } from '../types';
 import { Copy, Check, Heart, ExternalLink, ShieldCheck, AlertCircle, Sparkles, CreditCard, Search } from 'lucide-react';
 import { countCharacters } from '../lib/character-count';
-import { isCleanGamertagGame } from '../lib/game-mode';
-import { toPasteReadyName } from '../lib/paste-safe';
+import { reviewName } from '../lib/paste-safe';
 
 const CLEAN_NAME_CARD: FontTransformation = {
   id: 'clean-name',
   name: 'Clean text',
   category: 'minimal',
   transform: (text) => text,
-  badge: 'Platform-safe candidate',
+  badge: 'Plain style',
   gameCompatibility: { bgmi: true, freeFire: true, valorant: true, cod: true },
 };
 
@@ -54,24 +53,12 @@ export const FontResultsList: React.FC<FontResultsListProps> = ({
     { id: 'funky', label: 'Glitch / Matrix' },
   ];
 
-  // Map selected game to compatibility key
-  const getGameKey = (gameId: string): 'bgmi' | 'freeFire' | 'valorant' | 'cod' => {
-    if (gameId === 'bgmi' || gameId === 'pubg') return 'bgmi';
-    if (gameId === 'freefire') return 'freeFire';
-    if (gameId === 'valorant' || gameId === 'cs2') return 'valorant';
-    return 'cod';
-  };
-
-  const gameKey = getGameKey(selectedGame.id);
-  const cleanMode = isCleanGamertagGame(selectedGame.id) && onlyWorkingInGame;
-  const cleanDisplayText = displayText.normalize('NFKC').replace(/[^\p{L}\p{N} _-]/gu, '').trim();
+  const cleanMode = onlyWorkingInGame;
+  const cleanDisplayText = displayText.normalize('NFKC').replace(/[^\p{L}\p{N}\p{M}]/gu, '');
 
   const filteredFonts = useMemo(() => {
     if (cleanMode) return [CLEAN_NAME_CARD];
     return FONT_TRANSFORMATIONS.filter((font) => {
-      if (onlyWorkingInGame && font.gameCompatibility) {
-        if (font.gameCompatibility[gameKey] === false) return false;
-      }
       if (selectedCategory !== 'all' && font.category !== selectedCategory) {
         return false;
       }
@@ -84,7 +71,7 @@ export const FontResultsList: React.FC<FontResultsListProps> = ({
       }
       return true;
     });
-  }, [cleanMode, onlyWorkingInGame, gameKey, selectedCategory, searchQuery]);
+  }, [cleanMode, selectedCategory, searchQuery]);
 
   const handleCopy = async (id: string, text: string) => {
     setCopiedId(null);
@@ -160,8 +147,9 @@ export const FontResultsList: React.FC<FontResultsListProps> = ({
           const saved = isSaved(transformedName);
           const charLength = countCharacters(transformedName);
           const exceedsLimit = selectedGame.maxChars !== null && charLength > selectedGame.maxChars;
-          const isGameCompatible = font.gameCompatibility ? font.gameCompatibility[gameKey] : true;
-          const pasteReadyName = toPasteReadyName(transformedName, selectedGame.maxChars);
+          const {reason} = reviewName(transformedName, selectedGame);
+          const pasteReadyName = reviewName(displayText, selectedGame).plain;
+          const isGameCompatible = !reason;
 
           return (
             <div
@@ -190,10 +178,10 @@ export const FontResultsList: React.FC<FontResultsListProps> = ({
                         ? 'text-emerald-300 bg-emerald-950/30 border border-emerald-800/50'
                         : 'text-amber-300 bg-amber-950/40 border border-amber-800/60'
                     }`}
-                    title="Candidate based on the local matrix; test in the current game client"
+                    title="Check the final name in the game client"
                   >
                     {isGameCompatible ? <ShieldCheck className="w-3 h-3" /> : <AlertCircle className="w-3 h-3" />}
-                    {isGameCompatible ? 'Candidate' : 'Test'}
+                    {reason ? 'Check before paste' : 'Plain text'}
                   </span>
                 </div>
 
@@ -228,11 +216,11 @@ export const FontResultsList: React.FC<FontResultsListProps> = ({
                   {pasteReadyName.trim() && pasteReadyName !== transformedName && (
                     <button
                       onClick={() => handleCopy(`safe-${font.id}`, pasteReadyName)}
-                      className={`shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-[10px] font-bold flex items-center gap-1 transition-all cursor-pointer border ${copiedId === `safe-${font.id}` ? 'bg-emerald-500 text-black border-emerald-400' : 'bg-emerald-950/30 text-emerald-300 border-emerald-800/60 hover:bg-emerald-500 hover:text-black'}`}
+                      className={`max-w-full break-all min-h-11 px-2.5 py-1.5 rounded-lg text-[10px] font-bold flex items-center gap-1 transition-all cursor-pointer border ${copiedId === `safe-${font.id}` ? 'bg-emerald-500 text-black border-emerald-400' : 'bg-emerald-950/30 text-emerald-300 border-emerald-800/60 hover:bg-emerald-500 hover:text-black'}`}
                       title="Copy a clean letters-and-numbers version for easier in-game paste"
                     >
                       <ShieldCheck className="w-3 h-3" />
-                      <span>{copiedId === `safe-${font.id}` ? 'Safe Copied' : 'Safe Copy'}</span>
+                      <span>{copiedId === `safe-${font.id}` ? 'Copied' : 'Copy ' + pasteReadyName}</span>
                     </button>
                   )}
                   <button
@@ -273,7 +261,7 @@ export const FontResultsList: React.FC<FontResultsListProps> = ({
 
                   <button
                     onClick={() => handleCopy(font.id, transformedName)}
-                    className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                    className={`min-h-11 shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                       isCopied
                         ? 'bg-emerald-500 text-black font-black'
                         : 'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-black shadow-sm'

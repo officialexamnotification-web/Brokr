@@ -1,3 +1,4 @@
+import { reviewName } from '../lib/paste-safe';
 import React, { useState } from 'react';
 import { GameProfile } from '../types';
 import { X, Check, AlertTriangle, Sparkles, Copy, CheckCircle2 } from 'lucide-react';
@@ -30,10 +31,9 @@ export const RenameSimulatorModal: React.FC<RenameSimulatorModalProps> = ({
   const byteCount = new TextEncoder().encode(testedName).length;
 
   const handleTestInGame = () => {
-    if (isOverCharLimit) {
-      setStatusMessage(`Error: Exceeds ${selectedGame.shortName} working limit of ${selectedGame.maxChars} characters!`);
-    } else if (charCount < 3) {
-      setStatusMessage('Error: Name must be at least 3 characters.');
+    const {reason} = reviewName(testedName, selectedGame);
+    if (reason) {
+      setStatusMessage(reason);
     } else {
       setStatusMessage(`Within this tool's ${selectedGame.shortName} character guidance. This local check cannot confirm acceptance or availability in the game.`);
     }
@@ -46,7 +46,7 @@ export const RenameSimulatorModal: React.FC<RenameSimulatorModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-      <div className="w-full max-w-lg bg-[#0c1222] rounded-3xl border border-amber-500/50 shadow-2xl p-6 sm:p-8 space-y-6 relative overflow-hidden">
+      <div className="w-full max-w-lg bg-[#0c1222] rounded-3xl border border-amber-500/50 shadow-2xl p-6 sm:p-8 space-y-6 relative max-h-[90dvh] overflow-y-auto">
         {/* Glow */}
         <div className="absolute top-0 right-0 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 

@@ -445,7 +445,7 @@ export function generateNames(options: {
   const gameId = options.gameId || "bgmi";
   const language = options.language && WORDS[options.language] ? options.language : "global";
   const style = options.style && MEANINGS[options.style] ? options.style : "pro";
-  const keyword = cleanText(options.keyword, "Phantom").replace(/[^\p{L}\p{N} _-]/gu, "").slice(0, 18) || "Phantom";
+  const keyword = cleanText(options.keyword, "Phantom").normalize("NFKC").replace(/[^\p{L}\p{N}\p{M} _-]/gu, "").slice(0, 18) || "Phantom";
   const count = Math.min(Math.max(Number(options.count) || 12, 4), 24);
   const rule = getRule(gameId);
   const result: GeneratedName[] = [];
@@ -468,7 +468,7 @@ export function generateNames(options: {
           `${word}${keyword.slice(0, Math.max(2, Math.min(5, keyword.length)))}${i % 2 ? "X" : ""}`,
         ];
     const rawBase = baseOptions[i % baseOptions.length].replace(/\s+/g, "");
-    const base = rawBase.slice(0, 22);
+    const base = (options.conservative ? rawBase.replace(/[_-]/g, "") : rawBase).slice(0, 22);
     const requestedDecoration = pickDecoration(options.decorationId, i, Boolean(options.conservative));
     const fitted = fitNameToRule(base, requestedDecoration, rule);
     const decoration = fitted.decoration;
