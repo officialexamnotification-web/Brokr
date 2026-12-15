@@ -1,7 +1,9 @@
 import { TOURNAMENT_EVENTS, TOURNAMENT_NEWS, type TournamentEvent, type TournamentNews, type TournamentStatus, statusForEvent } from '../data/tournament-data.js';
 
 export function getTournamentEvents(): TournamentEvent[] {
-  return TOURNAMENT_EVENTS.map((event) => ({ ...event, status: statusForEvent(event) }));
+  return TOURNAMENT_EVENTS.map((event) => ({ ...event, status: statusForEvent(event) }))
+    .filter(event => event.status === 'live' || event.status === 'upcoming')
+    .sort((a,b) => a.startDate!.localeCompare(b.startDate!));
 }
 
 export function getTournamentNews(): TournamentNews[] {

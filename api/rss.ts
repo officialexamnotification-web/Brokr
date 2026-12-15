@@ -1,5 +1,5 @@
 import { officialUpdates } from '../src/data/official-updates.js';
-import { TOURNAMENT_EVENTS, TOURNAMENT_NEWS } from '../src/data/tournament-data.js';
+import { getTournamentEvents } from '../src/lib/tournament-feed.js';
 import { SITE_DISPLAY_NAME, SITE_URL } from '../src/data/game-seo.js';
 
 interface RSSItem {
@@ -57,8 +57,7 @@ export default function handler(req: any, res: any) {
 
   try {
     // Combine tournament events and news
-    const tournamentItems: RSSItem[] = TOURNAMENT_EVENTS
-      .filter(event => event.status === 'upcoming' || event.status === 'live')
+    const tournamentItems: RSSItem[] = getTournamentEvents()
       .slice(0, 20)
       .map(event => ({
         title: `${event.gameName}: ${event.name}`,

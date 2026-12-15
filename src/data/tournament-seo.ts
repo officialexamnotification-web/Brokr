@@ -10,8 +10,8 @@ export const TOURNAMENT_NEWS_SEO = {
 
 export const TOURNAMENTS_SEO = {
   title: `Game Tournament Schedule | ${SITE_DISPLAY_NAME}`,
-  description: 'Browse upcoming, live and completed game tournaments with dates, regions, organizers and official source links.',
-  heading: 'Upcoming and completed game tournaments',
+  description: 'Browse live and upcoming game tournaments with dates, regions, organizers and official source links.',
+  heading: 'Live and upcoming tournaments',
   intro: 'Filter official tournament information by game, status and region. Dates and results are summaries; the linked organizer remains the source of truth.',
 };
 

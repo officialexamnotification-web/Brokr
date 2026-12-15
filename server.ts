@@ -28,7 +28,6 @@ const PORT = Number(process.env.PORT || 3000);
 
 app.get(['/game-news', '/game-news/:slug', '/esports-news/:slug'], (_req, res) => res.redirect(308, '/esports-news'));
 app.get('/tournaments/:slug', (req, res, next) => {
-  if (!req.params.slug.startsWith('news-')) return next();
   const rule = redirects.find(entry => entry.source === '/tournaments/' + req.params.slug);
   if (!rule) return next();
   res.redirect(308, rule.destination);

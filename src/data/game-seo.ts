@@ -1,5 +1,5 @@
 import { GameProfile } from '../types';
-import { POPULAR_GAMES } from './games';
+import { POPULAR_GAMES } from './games.js';
 
 export const SITE_NAME = 'Tradivex';
 export const SITE_SUFFIX = 'GamingNameHub';
