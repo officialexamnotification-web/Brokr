@@ -8,8 +8,8 @@ import { ThemeToggle } from './ThemeToggle';
 import { TournamentDashboard } from './TournamentDashboard';
 import { POPULAR_GAMES } from '../data/games';
 import { SITE_DISPLAY_NAME, SITE_NAME, SITE_SUFFIX } from '../data/game-seo';
-import { GAME_NEWS_PAGES, OFFICIAL_TOURNAMENT_SOURCES, type GameNewsPage, type TournamentEvent, type TournamentNews, type TournamentStatus } from '../data/tournament-data';
-import { getTournamentNews, filterTournamentEvents, getTournamentEventBySlug, getTournamentEvents, getTournamentNewsBySlug } from '../lib/tournament-feed';
+import { OFFICIAL_TOURNAMENT_SOURCES, type TournamentEvent, type TournamentNews, type TournamentStatus } from '../data/tournament-data';
+import { filterTournamentEvents, getTournamentEventBySlug, getTournamentEvents, getTournamentNewsBySlug } from '../lib/tournament-feed';
 import { applyTournamentSeo } from '../lib/seo';
 import { ContentLanguagePicker } from './ContentLanguagePicker';
 
@@ -131,21 +131,6 @@ const EventCard: React.FC<{ event: TournamentEvent; isFavorite?: boolean; onTogg
   );
 };
 
-const LatestGameNewsCard: React.FC<{ page: GameNewsPage }> = ({ page }) => {
-  const game = POPULAR_GAMES.find((item) => item.id === page.gameId);
-  if (!game) return null;
-  const tournamentContentPattern = /\b(tournament|esports?|world cup|world championship|championship|competition|qualif(?:y|ies|ication|ier)|playoffs?|grand finals?|bracket|roster|standings|prize pool|pro league|fncs|algs|ignite|bmsd|bmic|pmps|vct|worlds|rlcs|mpl)\b/i;
-  const latestGameUpdate = page.update.find((paragraph) => !tournamentContentPattern.test(paragraph));
-  return (
-    <article className="flex h-full flex-col rounded-2xl border border-cyan-400/20 bg-[#080d1a]/95 p-5 transition hover:-translate-y-0.5 hover:border-cyan-400/45">
-      <div className="flex items-center justify-between gap-3"><span className="rounded-full border border-cyan-400/20 bg-cyan-500/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-cyan-300">{game.shortName}</span><span className="text-[10px] text-slate-500">Page updated {page.updateDate}</span></div>
-      <h3 className="mt-4 font-gaming text-sm font-bold leading-snug text-white">{tournamentContentPattern.test(page.updateHeading) ? `Latest ${game.shortName} game news` : page.updateHeading}</h3>
-      <p className="mt-2 text-xs leading-6 text-slate-400">{latestGameUpdate || `No separate game update is confirmed for ${game.shortName} in this entry.`}</p>
-      <a href={`/game-news/${page.gameId}`} className="mt-auto inline-flex pt-4 text-xs font-black text-cyan-300 hover:text-white">Open current details →</a>
-    </article>
-  );
-};
-
 function ArticleView({ article, event }: { article?: TournamentNews; event?: TournamentEvent }) {
   if (!article && !event) return <div className="rounded-2xl border border-red-500/30 bg-red-950/20 p-6 text-sm text-red-200">This tournament update is not available. Return to the esports hub for the latest updates.</div>;
   const linkedEvent = article?.eventId ? getTournamentEvents().find(item => item.id === article.eventId) : undefined;
@@ -244,12 +229,6 @@ export function EsportsHub({ mode, slug }: EsportsHubProps) {
     }
   };
 
-  const latestGameUpdates = useMemo(() => GAME_NEWS_PAGES.filter((page) => {
-    if (!POPULAR_GAMES.some((game) => game.id === page.gameId)) return false;
-    if (gameId !== 'all' && page.gameId !== gameId) return false;
-    if (query && !`${page.heading} ${page.updateHeading} ${page.intro} ${page.update.join(' ')}`.toLowerCase().includes(query.trim().toLowerCase())) return false;
-    return true;
-  }), [gameId, query]);
   const filteredEvents = useMemo(() => {
     let eventsToFilter = filterTournamentEvents({ gameId: gameId === 'all' || gameId === 'favorites' ? undefined : gameId, status: status === 'all' ? undefined : status, query });
     
@@ -260,10 +239,6 @@ export function EsportsHub({ mode, slug }: EsportsHubProps) {
     return eventsToFilter.filter((item) => events.some((candidate) => candidate.id === item.id));
   }, [events, gameId, query, status, favorites]);
   const selectedArticle = mode === 'news' && slug ? getTournamentNewsBySlug(slug) : undefined;
-  const articles = mode === 'news' && !slug ? getTournamentNews().filter(item =>
-    (gameId === 'all' || gameId === item.gameId) &&
-    [item.title, item.gameName, item.excerpt].join(' ').toLowerCase().includes(query.trim().toLowerCase())
-  ) : [];
   const selectedEvent = mode === 'tournaments' && slug ? events.find((event) => event.slug === slug) || getTournamentEventBySlug(slug) : undefined;
   const isDetail = Boolean(slug);
   const availableGames = mode === 'news'
@@ -278,22 +253,7 @@ export function EsportsHub({ mode, slug }: EsportsHubProps) {
           <section className="overflow-hidden rounded-3xl border border-slate-800 bg-[#080d1a]/95 px-6 py-9 shadow-2xl shadow-black/30 sm:px-10 sm:py-12"><div className="max-w-4xl"><div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-500/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-cyan-300"><Newspaper className="h-3.5 w-3.5" /> Tradivex esports desk</div><h1 className="font-gaming text-2xl font-black leading-tight text-white sm:text-5xl">{mode === 'news' ? 'Latest game news and updates' : 'Upcoming and completed game tournaments'}</h1><p className="mt-4 max-w-3xl text-sm leading-7 text-slate-300 sm:text-base">{mode === 'news' ? 'Browse publisher posts and iOS release dates by game. Open a source to read the full update.' : 'Browse tournament information by game, status and region. Each card names its linked organizer or reporting source; open it for the original record.'}</p></div>{mode === 'tournaments' && <div className="mt-7 grid gap-3 sm:grid-cols-3"><div className="rounded-2xl border border-slate-800 bg-slate-950/50 p-4"><Radio className="h-4 w-4 text-red-300" /><p className="mt-3 text-sm font-bold text-white">Live and upcoming</p><p className="mt-1 text-xs leading-5 text-slate-500">Clear status labels instead of fake live scores.</p></div><div className="rounded-2xl border border-slate-800 bg-slate-950/50 p-4"><ShieldCheck className="h-4 w-4 text-emerald-300" /><p className="mt-3 text-sm font-bold text-white">Sources named per event</p><p className="mt-1 text-xs leading-5 text-slate-500">Organizer and reporting sources are labeled on each event.</p></div><div className="rounded-2xl border border-slate-800 bg-slate-950/50 p-4"><Gamepad2 className="h-4 w-4 text-amber-300" /><p className="mt-3 text-sm font-bold text-white">Connected to names</p><p className="mt-1 text-xs leading-5 text-slate-500">Jump from tournament news to a game name generator.</p></div></div>}</section>
           <section className="mt-8 flex flex-col gap-3 rounded-2xl border border-slate-800 bg-[#080d1a]/95 p-4 sm:flex-row sm:items-center"><label className="relative min-w-0 flex-1"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" /><input value={query} onChange={(event) => handleSearch(event.target.value)} placeholder={mode === 'news' ? 'Search games or current updates' : 'Search tournaments, games or teams'} className="h-11 w-full rounded-xl border border-slate-800 bg-slate-950/70 pl-10 pr-3 text-sm text-white outline-none focus:border-cyan-400/60" />{searchHistory.length > 0 && query && <div className="absolute top-full left-0 right-0 mt-2 rounded-xl border border-slate-700 bg-slate-950/90 p-2 z-10"><div className="text-[10px] text-slate-500 mb-2">Recent searches</div>{searchHistory.slice(0, 5).map((item, idx) => <button key={idx} onClick={() => handleSearch(item)} className="block w-full text-left px-2 py-1 text-xs text-slate-300 hover:text-white hover:bg-slate-800 rounded">{item}</button>)}</div>}</label><select value={gameId} onChange={(event) => setGameId(event.target.value)} className="h-11 rounded-xl border border-slate-800 bg-slate-950/70 px-3 text-sm text-slate-200 outline-none focus:border-cyan-400/60"><option value="all">All games</option>{mode === 'tournaments' && <option value="favorites">★ Favorites ({favorites.length})</option>}{availableGames.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select>{mode === 'tournaments' && <select value={status} onChange={(event) => setStatus(event.target.value as TournamentStatus | 'all')} className="h-11 rounded-xl border border-slate-800 bg-slate-950/70 px-3 text-sm text-slate-200 outline-none focus:border-cyan-400/60"><option value="all">All statuses</option><option value="live">Live / ongoing</option><option value="upcoming">Upcoming</option><option value="completed">Completed</option></select>}</section>
           {(mode === 'news' || status === 'all') && <OfficialUpdates game={gameId} tournaments={mode === 'tournaments'} query={query} />}
-          {articles.length > 0 && (
-            <section className="mt-8" aria-label="Tournament news">
-              <h2 className="text-xl font-bold text-white">Tournament news archive</h2>
-              <ul className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-                {articles.map(item => (
-                  <li key={item.slug}>
-                    <a href={`/esports-news/${item.slug}`} className="block h-full rounded-xl border border-slate-800 bg-slate-900 p-4 hover:border-cyan-500">
-                      <span className="block text-xs text-slate-400">{item.gameName} · {formatDate(item.updatedAt)}</span>
-                      <span className="mt-2 block font-semibold text-cyan-200">{item.title}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-          {mode === 'news' ? <section className="mt-8"><div className="mb-4"><p className="text-[10px] font-black uppercase tracking-[0.16em] text-cyan-300">Latest game news</p><h2 className="mt-1 font-gaming text-xl font-black text-white">{latestGameUpdates.length} game update pages</h2></div>{latestGameUpdates.length ? <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{latestGameUpdates.map((page) => <LatestGameNewsCard key={page.gameId} page={page} />)}</div> : <div className="rounded-2xl border border-dashed border-slate-700 p-8 text-center text-sm text-slate-400">No current game updates match this search.</div>}</section> : <><section className="mt-8"><div className="mb-4 flex items-end justify-between gap-4"><div><p className="text-[10px] font-black uppercase tracking-[0.16em] text-cyan-300">Event calendar</p><h2 className="mt-1 font-gaming text-xl font-black text-white">{filteredEvents.length} listed events</h2></div><a href="/esports-news" className="text-xs font-bold text-amber-300 hover:text-white">Read game news →</a></div><div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{filteredEvents.map((event) => <EventCard key={event.id} event={event} />)}</div>{filteredEvents.length === 0 && <div className="rounded-2xl border border-dashed border-slate-700 p-8 text-center text-sm text-slate-400">No updates match these filters yet.</div>}</section>
+          {mode === 'tournaments' && <><section className="mt-8"><div className="mb-4 flex items-end justify-between gap-4"><div><p className="text-[10px] font-black uppercase tracking-[0.16em] text-cyan-300">Event calendar</p><h2 className="mt-1 font-gaming text-xl font-black text-white">{filteredEvents.length} listed events</h2></div><a href="/esports-news" className="text-xs font-bold text-amber-300 hover:text-white">Read game news →</a></div><div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{filteredEvents.map((event) => <EventCard key={event.id} event={event} />)}</div>{filteredEvents.length === 0 && <div className="rounded-2xl border border-dashed border-slate-700 p-8 text-center text-sm text-slate-400">No updates match these filters yet.</div>}</section>
           <section className="mt-10 rounded-2xl border border-slate-800 bg-[#080d1a]/95 p-6"><div className="flex items-start gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" /><div><h2 className="font-gaming text-base font-bold text-white">How Tradivex keeps tournament news reliable</h2><p className="mt-2 max-w-3xl text-sm leading-7 text-slate-400">Updates are built from official organizer or publisher sources. Automated Gemini drafts are designed to summarize supplied source text; they should never invent match results, registration links or prize pools. Always open the official source for the latest change.</p></div></div></section>
           <section className="mt-6 rounded-2xl border border-slate-800 bg-[#080d1a]/95 p-6"><div className="mb-4 flex items-end justify-between gap-4"><div><p className="text-[10px] font-black uppercase tracking-[0.16em] text-amber-300">Official source directory</p><h2 className="mt-1 font-gaming text-xl font-black text-white">Follow tournaments by game and platform</h2></div><span className="text-xs text-slate-500">{OFFICIAL_TOURNAMENT_SOURCES.length} official sources · latest site review {formatDate(LATEST_DATA_REVIEW)}</span></div><p className="mb-4 max-w-4xl text-xs leading-6 text-slate-400">The directory links publisher, league and organizer calendars. Regional leagues have separate dates and qualification paths; platform pages are marked as references. An empty tournament calendar means no dated event has been verified here, not that community competitions do not exist.</p><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{OFFICIAL_TOURNAMENT_SOURCES.map((source) => <a key={source.gameId} href={source.url} target="_blank" rel="noreferrer" className="group rounded-xl border border-slate-800 bg-slate-950/45 p-4 transition hover:border-amber-400/45 hover:bg-slate-900/60"><div className="flex items-start justify-between gap-3"><span className="text-sm font-bold text-slate-200 group-hover:text-white">{source.gameName}</span><ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-600 group-hover:text-amber-300" /></div><p className="mt-2 text-xs font-semibold text-slate-400">{source.sourceName}</p>{source.note !== 'Publisher or organizer source for event calendars, schedules and results; open it for the latest published changes.' && <p className="mt-1 text-xs leading-5 text-slate-500">{source.note}</p>}</a>)}</div></section></>}
         </> : <><a href={mode === 'news' ? '/esports-news' : '/tournaments'} className="mb-5 inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-[#080d1a] px-4 py-2.5 text-sm font-bold text-cyan-300 transition hover:border-cyan-400/50 hover:text-white"><ArrowLeft className="h-4 w-4" /> Back to {mode === 'news' ? 'all game news' : 'tournament schedule'}</a><ArticleView article={selectedArticle} event={selectedEvent} /></>}

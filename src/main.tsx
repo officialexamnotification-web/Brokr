@@ -19,9 +19,8 @@ const esportsNewsMatch = window.location.pathname.match(/^\/esports-news(?:\/(.*
 const tournamentsMatch = window.location.pathname.match(/^\/tournaments(?:\/(.*))?\/?$/);
 const gameNewsMatch = window.location.pathname.match(/^\/game-news(?:\/(.*))?\/?$/);
 const teamMatch = window.location.pathname.match(/^\/team\/(.+)\/?$/);
-const esportsPage = esportsNewsMatch ? <EsportsHub mode="news" slug={esportsNewsMatch[1]} /> : tournamentsMatch ? <EsportsHub mode="tournaments" slug={tournamentsMatch[1]} /> : null;
-const GameNewsPage = lazy(() => import('./components/GameNewsPage.tsx').then((module) => ({ default: module.GameNewsPage })));
-const gameNewsPage = gameNewsMatch ? <GameNewsPage gameId={gameNewsMatch[1]} /> : null;
+const esportsPage = esportsNewsMatch ? <EsportsHub mode="news" /> : tournamentsMatch ? <EsportsHub mode="tournaments" slug={tournamentsMatch[1]} /> : null;
+const gameNewsPage = gameNewsMatch ? <EsportsHub mode="news" /> : null;
 const teamSlug = teamMatch ? teamMatch[1] : null;
 const team = teamSlug ? getTeamBySlug(teamSlug) : null;
 const teamPage = team ? <TeamProfile team={team} /> : null;

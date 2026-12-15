@@ -1,3 +1,5 @@
+import { redirects } from './vercel.json';
+import newsHandler from './api/news';
 import express from "express";
 import fs from "fs";
 import path from "path";
@@ -14,7 +16,7 @@ import {
 import { HOME_SEO, SITE_DISPLAY_NAME, SITE_NAME, SITE_URL, getGameBySlug, getGameSeo } from "./src/data/game-seo";
 import { POPULAR_GAMES } from "./src/data/games";
 import { getSitePageBySlug } from "./src/data/site-pages";
-import { feedPayload, filterTournamentEvents, filterTournamentNews, getTournamentEvents, getTournamentNews } from "./src/lib/tournament-feed";
+import { feedPayload, filterTournamentEvents, getTournamentEvents } from "./src/lib/tournament-feed";
 import { getTeamBySlug } from "./src/data/teams";
 import { syncTournamentNews } from "./server/tournament-sync";
 
@@ -24,12 +26,12 @@ dotenv.config();
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
 
+app.get(['/game-news', '/game-news/:slug', '/esports-news/:slug'], (_req, res) => res.redirect(308, '/esports-news'));
 app.get('/tournaments/:slug', (req, res, next) => {
   if (!req.params.slug.startsWith('news-')) return next();
-  const article = getTournamentNews().find(item => item.slug === req.params.slug);
-  const event = article?.eventId && getTournamentEvents().find(item => item.id === article.eventId);
-  if (!event) return next();
-  res.redirect(308, '/tournaments/' + event.slug);
+  const rule = redirects.find(entry => entry.source === '/tournaments/' + req.params.slug);
+  if (!rule) return next();
+  res.redirect(308, rule.destination);
 });
 
 app.use(express.json({ limit: "20kb" }));
@@ -215,13 +217,7 @@ app.get("/api/tournaments", (req, res) => {
   res.json(feedPayload(filterTournamentEvents({ gameId: gameId || undefined, status: status || undefined, query: query || undefined })));
 });
 
-app.get("/api/news", (req, res) => {
-  res.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=900');
-  const gameId = asString(req.query.game);
-  const status = asString(req.query.status) as any;
-  const query = asString(req.query.q);
-  res.json(feedPayload(filterTournamentNews({ gameId: gameId || undefined, status: status || undefined, query: query || undefined })));
-});
+app.get("/api/news", newsHandler);
 
 // RSS Feed endpoint
 app.get("/rss.xml", (req, res) => {

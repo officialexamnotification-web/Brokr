@@ -2,10 +2,10 @@ import { SITE_DISPLAY_NAME } from './game-seo';
 import type { TournamentEvent, TournamentNews } from './tournament-data';
 
 export const TOURNAMENT_NEWS_SEO = {
-  title: `Game News and Updates by Title | ${SITE_DISPLAY_NAME}`,
+  title: `Worldwide Game News | ${SITE_DISPLAY_NAME}`,
   description: 'Read game updates, patches, seasons and publisher announcements across supported games, with links to their sources.',
   heading: 'Latest game news and updates',
-  intro: 'Current updates for the games listed on Tradivex. Each game appears once; open its page for full details and publisher sources.',
+  intro: 'Read recent publisher announcements and app releases from around the world.',
 };
 
 export const TOURNAMENTS_SEO = {

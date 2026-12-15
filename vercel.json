@@ -2,6 +2,8 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "redirects": [
+    {"source":"/game-news/:path*","destination":"/esports-news","permanent":true},
+    {"source":"/esports-news/:slug","destination":"/esports-news","permanent":true},
     {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "tradivex.com" }],

@@ -10,7 +10,6 @@ import { SITE_PAGES } from '../src/data/site-pages';
 import { TOURNAMENT_EVENTS, TOURNAMENT_NEWS } from '../src/data/tournament-data';
 import { TOURNAMENT_NEWS_SEO, TOURNAMENTS_SEO, getTournamentArticleSeo } from '../src/data/tournament-seo';
 import { getTournamentEvents, getTournamentNews } from '../src/lib/tournament-feed';
-import { GAME_NEWS_BY_ID, GAME_NEWS_INDEX, type GameNewsPage } from '../src/data/tournament-data';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const ORIGIN = (process.env.PUBLIC_SITE_URL || 'https://www.tradivex.com').replace(/\/$/, '');
@@ -191,63 +190,10 @@ function tournamentMarkup(route: { slug: string; title: string; description: str
     const status = route.event.status === 'unknown' ? 'Pending verification' : route.event.status;
     return `<main id="seo-content"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tournaments">Tournaments</a> / <span>${escapeHtml(route.heading)}</span></nav><article><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.intro)}</p><dl><dt>Status</dt><dd>${escapeHtml(status)}</dd><dt>Date</dt><dd>${escapeHtml(route.event.dateLabel)}</dd><dt>Organizer</dt><dd>${escapeHtml(route.event.organizer)}</dd><dt>Region</dt><dd>${escapeHtml(route.event.region)}</dd><dt>Location</dt><dd>${escapeHtml(route.event.location)}</dd></dl><p>${result ? `<a href="${escapeHtml(result.url)}">Winner: ${escapeHtml(result.winner)} · Source checked ${result.checked}</a>` : route.event.status === 'completed' ? 'Winner not automatically verified' : ''}</p><p><strong>Source:</strong> <a href="${escapeHtml(route.event.sourceUrl)}">${escapeHtml(route.event.sourceName)}</a></p></article></main>`;
   }
+  if (route.slug === 'esports-news') return `<main id="seo-content"><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.intro)}</p>${headlineMarkup()}</main>`;
   const isNews = route.slug === 'esports-news';
   const items = isNews ? getTournamentNews().map((item) => `<li><a href="/esports-news/${escapeHtml(item.slug)}">${escapeHtml(item.title)}</a><p>${escapeHtml(item.excerpt)}</p></li>`).join('') : getTournamentEvents().map((item) => `<li><a href="/tournaments/${escapeHtml(item.slug)}">${escapeHtml(item.name)}</a><p>${escapeHtml(item.summary)}</p></li>`).join('');
   return `<main id="seo-content"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <span>${escapeHtml(route.heading)}</span></nav><article><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.intro)}</p>${headlineMarkup('all', !isNews)}<h2>${isNews ? 'Latest tournament updates' : 'Verified game tournament events'}</h2><ul>${items}</ul></article></main>`;
-}
-
-function gameNewsMarkup(page: GameNewsPage, game: typeof POPULAR_GAMES[number]) {
-  const sources = page.sources.map((source) => `<li><a href="${escapeHtml(source.url)}">${escapeHtml(source.name)}</a></li>`).join('');
-  const paragraphs = page.update.map((text) => `<p>${escapeHtml(text)}</p>`).join('');
-  const playerItems = page.playerFocus.map((text) => `<li>${escapeHtml(text)}</li>`).join('');
-  const competitionItems = page.competition.map((text) => `<li>${escapeHtml(text)}</li>`).join('');
-  const detailTables = (page.detailSections || []).map((section) => {
-    const header = section.columns.map((column) => `<th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-300">${escapeHtml(column)}</th>`).join('');
-    const rows = section.rows.map((row) => `<tr class="border-t border-slate-800">${row.map((cell, index) => index === 0 ? `<th scope="row" class="px-4 py-3 font-medium text-white">${escapeHtml(cell)}</th>` : `<td class="px-4 py-3 text-slate-300">${escapeHtml(cell)}</td>`).join('')}</tr>`).join('');
-    const source = section.sourceUrl ? `<p class="mt-3 text-xs text-slate-400">Data source: <a class="text-cyan-300 underline" href="${escapeHtml(section.sourceUrl)}">official publisher or organizer page</a></p>` : '';
-    return `<section class="mt-8 rounded-2xl border border-slate-800 bg-slate-900/40 p-5"><h2 class="text-xl font-semibold text-white">${escapeHtml(section.title)}</h2>${section.description ? `<p class="mt-2 text-sm leading-6 text-slate-300">${escapeHtml(section.description)}</p>` : ''}<div class="mt-4 overflow-x-auto"><table class="w-full min-w-[34rem] text-left text-sm"><thead class="bg-slate-950/60"><tr>${header}</tr></thead><tbody>${rows}</tbody></table></div>${source}</section>`;
-  }).join('');
-  const faqs = page.faqs.map((faq) => `<section><h2>${escapeHtml(faq.question)}</h2><p>${escapeHtml(faq.answer)}</p></section>`).join('');
-  return `<main id="seo-content"><a href="/game-news" class="mb-5 inline-flex items-center gap-2 rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-bold text-cyan-200">← Back to Game News</a><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/game-news">Game News</a> / <span>${escapeHtml(game.shortName)}</span></nav><article><h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.intro)}</p><p><time datetime="${isoDate(page.updateDate)}">Page updated ${escapeHtml(page.updateDate)}</time></p><section><h2>${escapeHtml(page.updateHeading)}</h2>${paragraphs}</section>${detailTables}<section><h2>${escapeHtml(page.playerFocusHeading)}</h2><ul>${playerItems}</ul></section><section><h2>${escapeHtml(page.competitionHeading)}</h2><ul>${competitionItems}</ul></section><section><h2>Official sources</h2><ul>${sources}</ul></section>${faqs}<nav aria-label="Related pages"><a href="/${escapeHtml(game.slug)}">${escapeHtml(game.shortName)} name generator</a> · <a href="/tournaments">Tournament calendar</a> · <a href="/game-news">All game news</a></nav></article></main>`;
-}
-
-function renderGameNewsHtml(page: GameNewsPage, game: typeof POPULAR_GAMES[number]) {
-  const slug = `game-news/${game.id}`;
-  const canonical = urlFor(slug);
-  const graph = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      { '@type': 'NewsArticle', headline: page.heading, description: page.description, ...(page.publishedDate ? { datePublished: isoDate(page.publishedDate) } : {}), dateModified: isoDate(page.updateDate), articleSection: 'Game News', keywords: [game.shortName, `${game.name} news`, `${game.name} update`, page.updateHeading, page.competitionHeading], author: { '@type': 'Organization', name: SITE_DISPLAY_NAME, url: `${ORIGIN}/about` }, publisher: { '@type': 'Organization', name: SITE_DISPLAY_NAME, url: ORIGIN }, about: { '@type': 'Thing', name: game.name }, mainEntityOfPage: canonical, isBasedOn: page.sources.map((source) => source.url) },
-      { '@type': 'BreadcrumbList', itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
-        { '@type': 'ListItem', position: 2, name: 'Game News', item: `${ORIGIN}/game-news` },
-        { '@type': 'ListItem', position: 3, name: game.shortName, item: canonical },
-      ] },
-      { '@type': 'FAQPage', mainEntity: page.faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
-    ],
-  };
-  const head = `<link rel="canonical" href="${escapeHtml(canonical)}" /><meta property="og:url" content="${escapeHtml(canonical)}" />`;
-  return baseHtml
-    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(page.title)}</title>`)
-    .replace(/<meta name="description"[^>]*>/i, `<meta name="description" content="${escapeHtml(page.description)}" />`)
-    .replace(/<meta property="og:title"[^>]*>/i, `<meta property="og:title" content="${escapeHtml(page.title)}" />`)
-    .replace(/<meta property="og:description"[^>]*>/i, `<meta property="og:description" content="${escapeHtml(page.description)}" />`)
-    .replace(/<meta name="twitter:title"[^>]*>/i, `<meta name="twitter:title" content="${escapeHtml(page.title)}" />`)
-    .replace(/<meta name="twitter:description"[^>]*>/i, `<meta name="twitter:description" content="${escapeHtml(page.description)}" />`)
-    .replace(/<meta name="robots"[^>]*>/i, '<meta name="robots" content="index,follow,max-image-preview:large" />')
-    .replace(/<meta property="og:type"[^>]*>/i, '<meta property="og:type" content="article" />')
-    .replace(/<meta property="og:site_name"[^>]*>/i, `<meta property="og:site_name" content="${escapeHtml(SITE_DISPLAY_NAME)}" />`)
-    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, `<script id="gamingnamehub-seo-jsonld" type="application/ld+json">${escapeJson(graph)}</script>`)
-    .replace('<div id="root"></div>', `<div id="root">${gameNewsMarkup(page, game).replace('</h1>', () => '</h1>' + headlineMarkup(game.id))}</div>`)
-    .replace('</head>', `${head}</head>`);
-}
-
-function gameNewsIndexMarkup() {
-  const cards = GAME_NEWS_INDEX.map((game) => {
-    const page = GAME_NEWS_BY_ID.get(game.id)!;
-    return `<li><a href="/game-news/${escapeHtml(game.id)}"><strong>${escapeHtml(page.updateHeading)}</strong></a><p>${escapeHtml(page.intro)}</p></li>`;
-  }).join('');
-  return `<main id="seo-content"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <span>Game News</span></nav><article><h1>Game news, seasons and tournament updates</h1><p>Read separate, official-source update pages for each supported game. Find current patches, passes, live-service events and tournament schedules, with pending details clearly identified.</p><h2>Updates by game</h2><ul>${cards}</ul></article></main>`;
 }
 
 function renderTournamentHtml(route: { slug: string; title: string; description: string; heading: string; intro: string; news?: typeof TOURNAMENT_NEWS[number]; event?: typeof TOURNAMENT_EVENTS[number] }) {
@@ -282,7 +228,6 @@ function writeRoute(slug: string, html: string) {
   if (!slug || slug === 'supported-games') {
     const links = !slug
       ? [
-          '<a href="/game-news">Game news by title</a>',
           '<a href="/esports-news">Esports news</a>',
           '<a href="/tournaments">Tournament calendar</a>',
           ...SITE_PAGES.map(page => `<a href="/${page.slug}">${escapeHtml(page.heading)}</a>`),
@@ -316,20 +261,10 @@ for (const page of SITE_PAGES) {
   writeRoute(page.slug, renderHtml(route, staticPageMarkup(page)));
 }
 
-const allTournamentNews = getTournamentNews();
+
 const allTournamentEvents = getTournamentEvents();
 writeRoute('esports-news', renderTournamentHtml({ slug: 'esports-news', ...TOURNAMENT_NEWS_SEO }));
 writeRoute('tournaments', renderTournamentHtml({ slug: 'tournaments', ...TOURNAMENTS_SEO }));
-const gameNewsIndexRoute = { slug: 'game-news', title: `Game News, Updates and Esports by Title | ${SITE_DISPLAY_NAME}`, description: `Official-source gaming news for ${GAME_NEWS_INDEX.length} titles: patches, seasonal events and esports schedules, with separate game details and publisher links.`, heading: 'Game news, seasons and tournament updates', intro: `Read separate, official-source update pages for ${GAME_NEWS_INDEX.length} supported games. Find current patches, passes, live-service events and upcoming tournament schedules, with unconfirmed details clearly identified.` };
-writeRoute('game-news', renderTournamentHtml(gameNewsIndexRoute).replace(/<div id="root">[\s\S]*?<\/div>/i, `<div id="root">${gameNewsIndexMarkup()}</div>`));
-for (const game of GAME_NEWS_INDEX) {
-  const page = GAME_NEWS_BY_ID.get(game.id);
-  if (page) writeRoute(`game-news/${game.id}`, renderGameNewsHtml(page, game));
-}
-for (const article of allTournamentNews) {
-  const seo = getTournamentArticleSeo(article);
-  writeRoute(`esports-news/${article.slug}`, renderTournamentHtml({ slug: `esports-news/${article.slug}`, ...seo, news: article }));
-}
 for (const event of allTournamentEvents) {
   const seo = getTournamentArticleSeo(event);
   writeRoute(`tournaments/${event.slug}`, renderTournamentHtml({ slug: `tournaments/${event.slug}`, ...seo, event }));

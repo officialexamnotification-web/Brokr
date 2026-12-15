@@ -1,3 +1,4 @@
+import { officialUpdates } from '../src/data/official-updates.js';
 import { TOURNAMENT_EVENTS, TOURNAMENT_NEWS } from '../src/data/tournament-data.js';
 import { SITE_DISPLAY_NAME, SITE_URL } from '../src/data/game-seo.js';
 
@@ -68,16 +69,10 @@ export default function handler(req: any, res: any) {
         category: event.gameName
       }));
 
-    const newsItems: RSSItem[] = TOURNAMENT_NEWS
-      .slice(0, 20)
-      .map((article: any) => ({
-        title: article.title,
-        link: `${SITE_URL}/esports-news/${article.slug}`,
-        description: article.excerpt,
-        pubDate: formatDate(article.publishedAt),
-        guid: `${SITE_URL}/esports-news/${article.slug}`,
-        category: article.gameName
-      }));
+    const newsItems: RSSItem[] = officialUpdates().map(item => ({
+      title: item.title, link: item.url, description: item.source,
+      pubDate: formatDate(item.date), guid: item.url, category: item.gameId
+    }));
 
     // Combine and sort by date
     const allItems = [...tournamentItems, ...newsItems]

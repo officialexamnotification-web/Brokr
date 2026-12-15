@@ -2,7 +2,7 @@ import { officialUpdates } from '../data/official-updates';
 
 export function OfficialUpdates({ game, tournaments, query }: {game: string; tournaments?: boolean; query?: string}) {
   const items = officialUpdates(game, tournaments, query);
-  if (!items.length) return null;
+  if (!items.length) return tournaments ? null : <p className="mt-6 text-slate-300">No recent updates match these filters.</p>;
   return (
     <section className="mt-6 rounded-2xl border border-slate-800 bg-slate-950 p-5">
       <h2 className="text-lg font-bold text-white">{tournaments ? 'Tournament headlines' : 'Publisher news and app releases'}</h2>
