@@ -1,3 +1,4 @@
+import { HandleVariants } from './components/HandleVariants';
 import { NAME_EXAMPLES } from './data/name-examples';
 import React, { lazy, Suspense, useState, useEffect } from 'react';
 import { GameProfile, SavedNameItem } from './types';
@@ -52,7 +53,12 @@ export default function App() {
   const [savedNames, setSavedNames] = useState<SavedNameItem[]>(() => {
     try {
       const saved = localStorage.getItem('nickzone_saved_names');
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const items = JSON.parse(saved);
+        if (Array.isArray(items)) return items.filter(item =>
+          typeof item?.game === 'string' && typeof item.id === 'string' &&
+          typeof item.name === 'string' && item.name.trim().length > 0);
+      }
     } catch {
       // ignore
     }
@@ -115,13 +121,15 @@ export default function App() {
     }, 2500);
   };
 
-  const handleCopyText = (text: string) => {
-    void copyTextToClipboard(text).then((copied) => {
-      showToast(copied ? `Copied "${text}"` : 'Copy was blocked. Long-press the name and choose Copy.');
-    });
+  const handleCopyText = async (text: string) => {
+    if (!text.trim()) return false;
+    const copied = await copyTextToClipboard(text);
+    showToast(copied ? `Copied "${text}"` : 'Copy was blocked. Long-press the name and choose Copy.');
+    return copied;
   };
 
   const handleSaveName = (name: string) => {
+    if (!name.trim()) return;
     setSavedNames((prev) => {
       const exists = prev.find(
         (item) =>
@@ -146,6 +154,8 @@ export default function App() {
     });
   };
 
+  const invalidCleanName = onlyWorkingInGame && getGameNameMode(selectedGame.id) === 'clean' &&
+    Boolean(nameInput.trim()) && !/[\p{L}\p{N}]/u.test(nameInput.normalize('NFKC'));
   const savedNamesForSelectedGame = savedNames.filter(
     (item) => item.game === selectedGame.id || item.game === selectedGame.shortName.toLowerCase(),
   );
@@ -236,7 +246,7 @@ export default function App() {
 
       {/* Main Container */}
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
-        <ContentLanguagePicker onLanguageChange={setLanguage} />
+        <ContentLanguagePicker value={language} onLanguageChange={setLanguage} />
         {/* Game Selector Bar */}
         <section>
           <GameSelector
@@ -304,8 +314,11 @@ export default function App() {
               onlyWorkingInGame={onlyWorkingInGame}
             />
 
+            {!invalidCleanName && FEATURED_GAMES.some(game => game.id === selectedGame.id) &&
+              <HandleVariants name={nameInput} onUse={replaceNameInput} />}
+
             {/* Shared backend generator: language pools, decorations and game rules */}
-            {selectedGame.id !== 'pubg' && (
+            {!invalidCleanName && selectedGame.id !== 'pubg' && (
               <BackendNameIdeas
                 keyword={nameInput}
                 selectedGame={selectedGame}
@@ -319,7 +332,7 @@ export default function App() {
 
             {/* 3. Game-inspired kill feed simulator */}
             <KillFeedSimulator
-              playerName={nameInput}
+              playerName={invalidCleanName ? '' : nameInput}
               selectedGame={selectedGame}
               onCopyText={handleCopyText}
             />

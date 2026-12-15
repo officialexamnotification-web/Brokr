@@ -76,15 +76,15 @@ export const SITE_PAGES: SitePageContent[] = [
   {
     slug: 'privacy-policy',
     title: 'Privacy Policy | Tradivex GamingNameHub',
-    description: 'Read how Tradivex GamingNameHub handles browser-local favourites, generator requests, future advertising cookies and support contact information.',
+    description: 'How Tradivex handles name ideas, favorites, translations and optional analytics.',
     heading: 'Privacy Policy',
-    intro: 'This policy explains the information the current Tradivex GamingNameHub website processes and what will change if advertising or analytics are enabled.',
+    intro: 'You can use our generators without signing in. Please use a gaming nickname instead of private information.',
     sections: [
-      { heading: 'Information processed by the generator', paragraphs: ['When you generate names, the site sends the keyword, selected game, language, style and decoration choices to its own name-generation endpoint. The site does not currently require accounts, passwords or payment details. Hosting infrastructure may process normal technical request data such as IP address, browser information and request time for security and operations.'] },
-      { heading: 'Browser storage and copy actions', paragraphs: ['Saved name favourites are stored in your browser local storage under this site. The clipboard is used only when you choose a copy action. Removing site data in your browser can remove saved favourites.'] },
-      { heading: 'Cookies, advertising and analytics', paragraphs: ['The current application does not state that Google AdSense or analytics are active. If advertising or analytics are enabled in the future, Google and other third-party vendors may use cookies or similar technologies to show and measure ads. This policy must be updated before launch, and consent controls must be used where required by law.'] },
-      { heading: 'Your choices', paragraphs: ['You can clear browser storage, use browser privacy controls, and manage advertising preferences through Google Ads Settings or industry opt-out tools where available.'] },
-      { heading: 'Changes and contact', paragraphs: ['Update this policy whenever data practices, advertising partners or contact details change. Contact Tradivex GamingNameHub through the email listed on the Contact page.'] },
+      { heading: 'Generating names', paragraphs: ['Style previews run in your browser. For additional ideas the site may send your keyword, game, language, style and decoration preferences to our generator. Our hosting provider may process request details such as your IP address, browser and request time.'] },
+      { heading: 'Your browser', paragraphs: ['Favorites, preferences and tournament search history stay in this browser. Copy buttons request clipboard access when you use them. Clearing site data removes saved preferences and favorites.'] },
+      { heading: 'Third-party services', paragraphs: ['Google Fonts serves fonts. Selecting a translated language can load Google Translate and share page content with Google. Embedded videos can connect to their providers. These services may receive your IP address and browser details.'] },
+      { heading: 'Optional analytics', paragraphs: ['Where available, Google Analytics starts only after you allow it. It helps us understand page visits and device categories. We do not send the names you enter as analytics events. You can turn analytics off in Analytics settings and remove existing cookies in your browser.'] },
+      { heading: 'Contact', paragraphs: ['For privacy questions, email officialtradivexnamegenerator@gmail.com.'] },
     ],
   },
   {
@@ -115,13 +115,13 @@ export const SITE_PAGES: SitePageContent[] = [
   {
     slug: 'cookie-policy',
     title: 'Cookie Policy | Tradivex GamingNameHub',
-    description: 'Learn about local storage, browser data and future advertising or analytics cookies on Tradivex GamingNameHub.',
+    description: 'Manage browser storage, translation cookies and optional analytics on Tradivex.',
     heading: 'Cookie Policy',
-    intro: 'This page explains the browser technologies used by the current site and the controls needed before advertising is enabled.',
+    intro: 'Here is what your browser may store when you use Tradivex.',
     sections: [
-      { heading: 'Current browser storage', paragraphs: ['Tradivex GamingNameHub uses browser local storage for saved favourite names. Local storage is not the same as an account database and stays in the browser unless you clear it.'] },
-      { heading: 'Future advertising and analytics', paragraphs: ['If Google AdSense, analytics or other third-party services are added, they may use cookies, device identifiers or similar technologies. Before enabling them, publish accurate vendor details, update this policy and obtain consent where legally required.'] },
-      { heading: 'Managing controls', paragraphs: ['You can manage cookies through browser settings. Google advertising preferences can be managed through Google Ads Settings, and industry opt-out choices may be available through YourAdChoices or similar local services.'] },
+      { heading: 'Preferences and favorites', paragraphs: ['Local storage keeps saved names, favorite tournaments, recent tournament searches, theme, language and privacy choices on this device. Clear site data to reset them.'] },
+      { heading: 'Translation and media', paragraphs: ['Changing the display language may set a googtrans cookie. Google Translate and embedded video providers can use their own cookies when loaded.'] },
+      { heading: 'Optional analytics', paragraphs: ['If you allow Google Analytics, Google may use cookies such as _ga to distinguish visits. Where available, use Analytics settings to change your choice. You can also delete cookies in browser settings. The generators work without analytics.'] },
     ],
   },
   {

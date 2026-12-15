@@ -6,7 +6,7 @@ import { SYMBOL_CATEGORIES } from '../data/symbols';
 interface BgmiNameStudioProps {
   nameInput: string;
   onInsertSymbol: (symbol: string) => void;
-  onCopyText: (text: string) => void;
+  onCopyText: (text: string) => Promise<boolean>;
   onSaveName: (name: string) => void;
   onOpenRenameCard: (name?: string) => void;
 }
@@ -81,8 +81,9 @@ export const BgmiNameStudio: React.FC<BgmiNameStudioProps> = ({
   const visibleSymbols = showSymbolLibrary ? activeSymbols : activeSymbols.slice(0, 12);
   const totalSymbolCount = BGMI_SYMBOL_GROUPS.reduce((total, group) => total + group.symbols.length, 0);
 
-  const copyCandidate = (name: string) => {
-    onCopyText(name);
+  const copyCandidate = async (name: string) => {
+    setCopiedName(null);
+    if (!await onCopyText(name)) return;
     setCopiedName(name);
     window.setTimeout(() => setCopiedName((current) => (current === name ? null : current)), 1600);
   };

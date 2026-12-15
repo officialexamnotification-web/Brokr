@@ -171,7 +171,8 @@ function tournamentJsonLd(route: { slug: string; title: string; description: str
 
 function tournamentMarkup(route: { slug: string; title: string; description: string; heading: string; intro: string; news?: typeof TOURNAMENT_NEWS[number]; event?: typeof TOURNAMENT_EVENTS[number] }) {
   if (route.news) {
-    return `<main id="seo-content"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/esports-news">Esports News</a> / <span>${escapeHtml(route.heading)}</span></nav><article><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.intro)}</p>${route.news.content.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}<p><strong>Source:</strong> <a href="${escapeHtml(route.news.sourceUrl)}">${escapeHtml(route.news.sourceName)}</a></p><p><a href="/tournaments/${escapeHtml(route.news.slug)}">View tournament details</a></p></article></main>`;
+    const event = TOURNAMENT_EVENTS.find(item => item.id === route.news?.eventId);
+    return `<main id="seo-content"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/esports-news">Esports News</a> / <span>${escapeHtml(route.heading)}</span></nav><article><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.intro)}</p>${route.news.content.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}<p><strong>Source:</strong> <a href="${escapeHtml(route.news.sourceUrl)}">${escapeHtml(route.news.sourceName)}</a></p><p><a href="${event ? `/tournaments/${escapeHtml(event.slug)}` : '/tournaments'}">View tournament details</a></p></article></main>`;
   }
   if (route.event) {
     const status = route.event.status === 'unknown' ? 'Pending verification' : route.event.status;

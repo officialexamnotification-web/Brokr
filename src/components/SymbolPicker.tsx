@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 
 interface SymbolPickerProps {
-  onCopySymbol: (symbol: string) => void;
+  onCopySymbol: (symbol: string) => Promise<boolean>;
   onInsertSymbol: (symbol: string) => void;
 }
 
@@ -36,9 +36,10 @@ export const SymbolPicker: React.FC<SymbolPickerProps> = ({
     }
   };
 
-  const handleSymbolClick = (sym: string) => {
+  const handleSymbolClick = async (sym: string) => {
     if (clickAction === 'copy') {
-      onCopySymbol(sym);
+      setCopiedSymbol(null);
+      if (!await onCopySymbol(sym)) return;
       setCopiedSymbol(sym);
       setTimeout(() => setCopiedSymbol(null), 1500);
     } else {

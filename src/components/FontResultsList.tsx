@@ -18,7 +18,7 @@ const CLEAN_NAME_CARD: FontTransformation = {
 interface FontResultsListProps {
   inputText: string;
   selectedGame: GameProfile;
-  onCopyText: (text: string) => void;
+  onCopyText: (text: string) => Promise<boolean>;
   onSaveName: (name: string) => void;
   onPreviewCard: (name: string) => void;
   onTestInGame?: (name: string) => void;
@@ -40,6 +40,7 @@ export const FontResultsList: React.FC<FontResultsListProps> = ({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
+  React.useEffect(() => setCopiedId(null), [inputText, selectedGame.id]);
   const displayText = inputText.trim();
   const hasInput = displayText.length > 0;
 
@@ -85,8 +86,9 @@ export const FontResultsList: React.FC<FontResultsListProps> = ({
     });
   }, [cleanMode, onlyWorkingInGame, gameKey, selectedCategory, searchQuery]);
 
-  const handleCopy = (id: string, text: string) => {
-    onCopyText(text);
+  const handleCopy = async (id: string, text: string) => {
+    setCopiedId(null);
+    if (!await onCopyText(text)) return;
     setCopiedId(id);
     setTimeout(() => {
       setCopiedId(null);
@@ -142,13 +144,18 @@ export const FontResultsList: React.FC<FontResultsListProps> = ({
 
       {/* Grid of Generated Font Names */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
-        {!hasInput ? (
+        {hasInput && cleanMode && !/[\p{L}\p{N}]/u.test(cleanDisplayText) ? (
+          <p role="alert" className="col-span-full rounded-xl border border-amber-500/40 p-4 text-sm text-amber-200">
+            Enter at least one letter or number. Symbols alone cannot make a clean username.
+          </p>
+        ) : !hasInput ? (
           <div className="md:col-span-2 lg:col-span-3 xl:col-span-4 rounded-2xl border border-dashed border-slate-700 bg-[#090d1a] px-5 py-10 text-center">
             <p className="font-gaming text-sm font-bold text-slate-200">Enter your nickname to generate styles</p>
             <p className="mt-1 text-xs text-slate-500">Your own name will be used in every preview, copy and save action.</p>
           </div>
         ) : filteredFonts.map((font) => {
           const transformedName = cleanMode ? cleanDisplayText : font.transform(displayText);
+          if (!transformedName.trim()) return null;
           const isCopied = copiedId === font.id;
           const saved = isSaved(transformedName);
           const charLength = countCharacters(transformedName);
@@ -218,7 +225,7 @@ export const FontResultsList: React.FC<FontResultsListProps> = ({
               {/* Action Buttons: Copy, Save, Card Preview, Test In-Game */}
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/60">
                 <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-                  {pasteReadyName !== transformedName && (
+                  {pasteReadyName.trim() && pasteReadyName !== transformedName && (
                     <button
                       onClick={() => handleCopy(`safe-${font.id}`, pasteReadyName)}
                       className={`shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-[10px] font-bold flex items-center gap-1 transition-all cursor-pointer border ${copiedId === `safe-${font.id}` ? 'bg-emerald-500 text-black border-emerald-400' : 'bg-emerald-950/30 text-emerald-300 border-emerald-800/60 hover:bg-emerald-500 hover:text-black'}`}

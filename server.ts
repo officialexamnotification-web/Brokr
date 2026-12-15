@@ -25,6 +25,14 @@ dotenv.config();
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
 
+app.get('/tournaments/:slug', (req, res, next) => {
+  if (!req.params.slug.startsWith('news-')) return next();
+  const article = getTournamentNews().find(item => item.slug === req.params.slug);
+  const event = article?.eventId && getTournamentEvents().find(item => item.id === article.eventId);
+  if (!event) return next();
+  res.redirect(308, '/tournaments/' + event.slug);
+});
+
 app.use(express.json({ limit: "20kb" }));
 
 function asString(value: unknown, fallback = ""): string {

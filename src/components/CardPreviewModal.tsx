@@ -11,7 +11,7 @@ interface CardPreviewModalProps {
   name: string | null;
   onClose: () => void;
   defaultGame: GameProfile;
-  onCopyText: (text: string) => void;
+  onCopyText: (text: string) => Promise<boolean>;
 }
 
 export const CardPreviewModal: React.FC<CardPreviewModalProps> = ({
@@ -25,8 +25,9 @@ export const CardPreviewModal: React.FC<CardPreviewModalProps> = ({
 
   if (!name) return null;
 
-  const handleCopyName = () => {
-    onCopyText(name);
+  const handleCopyName = async () => {
+    setCopied(false);
+    if (!await onCopyText(name)) return;
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };

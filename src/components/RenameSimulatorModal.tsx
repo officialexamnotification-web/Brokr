@@ -8,7 +8,7 @@ interface RenameSimulatorModalProps {
   onClose: () => void;
   initialName: string;
   selectedGame: GameProfile;
-  onCopyText: (text: string) => void;
+  onCopyText: (text: string) => Promise<boolean>;
 }
 
 export const RenameSimulatorModal: React.FC<RenameSimulatorModalProps> = ({
@@ -39,8 +39,8 @@ export const RenameSimulatorModal: React.FC<RenameSimulatorModalProps> = ({
     }
   };
 
-  const handleCopyAndClose = () => {
-    onCopyText(testedName);
+  const handleCopyAndClose = async () => {
+    if (!await onCopyText(testedName)) return;
     onClose();
   };
 

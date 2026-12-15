@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+import { AnalyticsSettings } from './components/AnalyticsSettings';
 import { lazy, StrictMode, Suspense } from 'react';
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
@@ -30,6 +32,7 @@ createRoot(document.getElementById('root')!).render(
       <ErrorBoundary>
         <Suspense fallback={<div className="min-h-screen bg-[#050811]" />}>{teamPage || gameNewsPage || esportsPage || (staticPage ? <SitePage page={staticPage} /> : <App />)}</Suspense>
       </ErrorBoundary>
+      <AnalyticsSettings />
     </ThemeProvider>
   </StrictMode>,
 );

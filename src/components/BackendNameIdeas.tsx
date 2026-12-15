@@ -13,7 +13,7 @@ interface BackendNameIdeasProps {
   language: string;
   setLanguage: (val: string) => void;
   conservative: boolean;
-  onCopyText: (text: string) => void;
+  onCopyText: (text: string) => Promise<boolean>;
   onSaveName: (name: string) => void;
 }
 
@@ -65,7 +65,9 @@ export const BackendNameIdeas: React.FC<BackendNameIdeasProps> = ({
   const languageUi = getLanguageUi(language);
   const ui = getGlobalUi(language);
 
+  const requestId = React.useRef(0);
   const loadNames = async () => {
+    const id = ++requestId.current;
     if (!keyword.trim()) {
       setNames([]);
       setMeta(null);
@@ -84,35 +86,41 @@ export const BackendNameIdeas: React.FC<BackendNameIdeasProps> = ({
         conservative,
         count: 12,
       });
+      if (id !== requestId.current) return;
       setNames(response.names);
       setMeta(response.meta);
     } catch {
+      if (id !== requestId.current) return;
       const fallback = generateLocalNames({ keyword, game: selectedGame, language, style, decorationId, conservative, count: 12 });
       setNames(fallback.names);
       setMeta(fallback.meta);
       setError(null);
     } finally {
-      setIsLoading(false);
+      if (id === requestId.current) setIsLoading(false);
     }
   };
 
+  // Invalidate pending requests without sending every keystroke to the API.
   useEffect(() => {
-    void loadNames();
-    // Regenerate when the selected game or language changes; style and decoration
-    // remain manual controls so a user can combine them before regenerating.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedGame.id, conservative, language]);
+    requestId.current++;
+    setIsLoading(false);
+    setNames([]);
+    setMeta(null);
+    setError(null);
+    if (!keyword.trim()) return;
+    const current = requestId.current;
+    const timer = window.setTimeout(() => {
+      if (current !== requestId.current) return;
+      const result = generateLocalNames({ keyword, game: selectedGame, language, style, decorationId, conservative, count: 12 });
+      setNames(result.names);
+      setMeta(result.meta);
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [keyword, selectedGame, language, style, decorationId, conservative]);
 
-  useEffect(() => {
-    if (!keyword.trim()) {
-      setNames([]);
-      setMeta(null);
-      setError(null);
-    }
-  }, [keyword]);
-
-  const copyName = (item: BackendName) => {
-    onCopyText(item.name);
+  const copyName = async (item: BackendName) => {
+    setCopiedId(null);
+    if (!await onCopyText(item.name)) return;
     setCopiedId(item.id);
     window.setTimeout(() => setCopiedId((current) => (current === item.id ? null : current)), 1600);
   };

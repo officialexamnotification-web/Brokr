@@ -6,7 +6,7 @@ import { GLOBAL_PRO_PLAYER_INSPIRATION } from '../data/proPlayers';
 import { Flame, Copy, Check, Heart, Search, Users } from 'lucide-react';
 
 interface TrendingNamesProps {
-  onCopyText: (text: string) => void;
+  onCopyText: (text: string) => Promise<boolean>;
   onSaveName: (name: string) => void;
   selectedGame: GameProfile;
 }
@@ -41,8 +41,9 @@ export const TrendingNames: React.FC<TrendingNamesProps> = ({
     { id: 'troll', label: 'Troll & Funny' },
   ];
 
-  const handleCopy = (id: string, name: string) => {
-    onCopyText(name);
+  const handleCopy = async (id: string, name: string) => {
+    setCopiedId(null);
+    if (!await onCopyText(name)) return;
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2000);
   };

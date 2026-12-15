@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Copy, Check, Sparkles, HelpCircle } from 'lucide-react';
 
 interface InvisibleSpaceGeneratorProps {
-  onCopyText: (text: string) => void;
+  onCopyText: (text: string) => Promise<boolean>;
 }
 
 export const InvisibleSpaceGenerator: React.FC<InvisibleSpaceGeneratorProps> = ({
@@ -17,8 +17,9 @@ export const InvisibleSpaceGenerator: React.FC<InvisibleSpaceGeneratorProps> = (
   // Triple Invisible (for purely invisible name profile)
   const TRIPLE_INVISIBLE = 'ㅤㅤㅤ';
 
-  const handleCopy = (type: string, text: string) => {
-    onCopyText(text);
+  const handleCopy = async (type: string, text: string) => {
+    setCopiedType(null);
+    if (!await onCopyText(text)) return;
     setCopiedType(type);
     setTimeout(() => setCopiedType(null), 2000);
   };

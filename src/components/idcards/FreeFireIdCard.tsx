@@ -17,7 +17,7 @@ export interface FreeFireCardData {
 
 interface FreeFireIdCardProps {
   data: FreeFireCardData;
-  onCopyText: (text: string) => void;
+  onCopyText: (text: string) => Promise<boolean>;
 }
 
 export const FreeFireIdCard: React.FC<FreeFireIdCardProps> = ({ data, onCopyText }) => {
@@ -25,20 +25,23 @@ export const FreeFireIdCard: React.FC<FreeFireIdCardProps> = ({ data, onCopyText
   const [copiedIgn, setCopiedIgn] = useState(false);
   const [copiedSig, setCopiedSig] = useState(false);
 
-  const handleCopyUid = () => {
-    onCopyText(data.uid);
+  const handleCopyUid = async () => {
+    setCopiedUid(false);
+    if (!await onCopyText(data.uid)) return;
     setCopiedUid(true);
     setTimeout(() => setCopiedUid(false), 2000);
   };
 
-  const handleCopyIgn = () => {
-    onCopyText(data.ign);
+  const handleCopyIgn = async () => {
+    setCopiedIgn(false);
+    if (!await onCopyText(data.ign)) return;
     setCopiedIgn(true);
     setTimeout(() => setCopiedIgn(false), 2000);
   };
 
-  const handleCopySig = () => {
-    onCopyText(data.rawSignature);
+  const handleCopySig = async () => {
+    setCopiedSig(false);
+    if (!await onCopyText(data.rawSignature)) return;
     setCopiedSig(true);
     setTimeout(() => setCopiedSig(false), 2000);
   };

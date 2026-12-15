@@ -21,21 +21,23 @@ export interface BgmiCardData {
 
 interface BgmiIdCardProps {
   data: BgmiCardData;
-  onCopyText: (text: string) => void;
+  onCopyText: (text: string) => Promise<boolean>;
 }
 
 export const BgmiIdCard: React.FC<BgmiIdCardProps> = ({ data, onCopyText }) => {
   const [copiedUid, setCopiedUid] = useState(false);
   const [copiedIgn, setCopiedIgn] = useState(false);
 
-  const handleCopyUid = () => {
-    onCopyText(data.uid);
+  const handleCopyUid = async () => {
+    setCopiedUid(false);
+    if (!await onCopyText(data.uid)) return;
     setCopiedUid(true);
     setTimeout(() => setCopiedUid(false), 2000);
   };
 
-  const handleCopyIgn = () => {
-    onCopyText(data.ign);
+  const handleCopyIgn = async () => {
+    setCopiedIgn(false);
+    if (!await onCopyText(data.ign)) return;
     setCopiedIgn(true);
     setTimeout(() => setCopiedIgn(false), 2000);
   };

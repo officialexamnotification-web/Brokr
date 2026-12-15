@@ -11,8 +11,15 @@ declare global {
   interface Window { google?: { translate?: { TranslateElement: new (options: Record<string, string>, element: string) => unknown } } }
 }
 
-export function ContentLanguagePicker({ onLanguageChange }: { onLanguageChange?: (language: string) => void }) {
-  const [language, setLanguage] = useState('english');
+export function ContentLanguagePicker({ value, onLanguageChange }: { value?: string; onLanguageChange?: (language: string) => void }) {
+  const [localLanguage, setLocalLanguage] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && NAME_LANGUAGES.some(item => item.id === saved)) return saved;
+    } catch { /* Storage may be unavailable. */ }
+    return 'english';
+  });
+  const language = value ?? localLanguage;
 
   useEffect(() => {
     const init = () => {
@@ -21,10 +28,20 @@ export function ContentLanguagePicker({ onLanguageChange }: { onLanguageChange?:
       }
     };
     (window as Window & { tradivexGoogleTranslateInit?: () => void }).tradivexGoogleTranslateInit = init;
-    let savedLanguage = 'english';
-    try { savedLanguage = localStorage.getItem(STORAGE_KEY) || 'english'; } catch { /* private browsing */ }
-    const target = GOOGLE_LANGUAGES[savedLanguage] || 'en';
-    if (target === 'en') return;
+    const target = GOOGLE_LANGUAGES[language] || 'en';
+    const update = () => {
+      init();
+      const combo = document.querySelector<HTMLSelectElement>('.goog-te-combo');
+      if (combo && combo.value !== target) {
+        combo.value = target;
+        combo.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    };
+    if (target === 'en') {
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+      if (document.querySelector('.goog-te-combo')) update();
+      return;
+    }
     document.cookie = `googtrans=/en/${target}; path=/`;
     const existing = document.querySelector('script[data-tradivex-translate]');
     if (!existing) {
@@ -34,40 +51,15 @@ export function ContentLanguagePicker({ onLanguageChange }: { onLanguageChange?:
       script.dataset.tradivexTranslate = 'true';
       document.head.appendChild(script);
     }
-    const timer = window.setTimeout(() => (window as Window & { tradivexGoogleTranslateInit?: () => void }).tradivexGoogleTranslateInit?.(), 900);
+    const timer = window.setTimeout(update, 900);
     return () => window.clearTimeout(timer);
-  }, []);
-
-  const applyPageLanguage = (next: string, reload = false) => {
-    const target = GOOGLE_LANGUAGES[next] || 'en';
-    if (target === 'en') {
-      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
-    } else {
-      document.cookie = `googtrans=/en/${target}; path=/`;
-    }
-    if (reload) {
-      window.location.reload();
-      return;
-    }
-    const combo = document.querySelector('.goog-te-combo') as HTMLSelectElement | null;
-    if (combo) {
-      combo.value = target;
-      combo.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-  };
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved && NAME_LANGUAGES.some((item) => item.id === saved)) setLanguage(saved);
-    } catch { /* Private browsing */ }
-  }, []);
+  }, [language]);
 
   const changeLanguage = (next: string) => {
-    setLanguage(next);
+    setLocalLanguage(next);
     onLanguageChange?.(next);
     try { localStorage.setItem(STORAGE_KEY, next); } catch { /* private browsing */ }
-    window.setTimeout(() => applyPageLanguage(next, true), 250);
+
   };
 
   return <>

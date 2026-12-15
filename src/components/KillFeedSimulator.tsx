@@ -65,7 +65,7 @@ const DEFAULT_FEED_CONFIG: FeedConfig = {
 interface KillFeedSimulatorProps {
   playerName: string;
   selectedGame: GameProfile;
-  onCopyText: (text: string) => void;
+  onCopyText: (text: string) => Promise<boolean>;
 }
 
 export const KillFeedSimulator: React.FC<KillFeedSimulatorProps> = ({
@@ -87,9 +87,10 @@ export const KillFeedSimulator: React.FC<KillFeedSimulatorProps> = ({
     setVictim(feedConfig.targetName);
   }, [selectedGame.id]);
 
-  const handleCopyTag = () => {
+  const handleCopyTag = async () => {
     if (!hasPlayerName) return;
-    onCopyText(displayName);
+    setCopied(false);
+    if (!await onCopyText(displayName)) return;
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };

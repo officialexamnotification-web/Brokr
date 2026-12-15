@@ -19,7 +19,7 @@ export interface ValorantCardData {
 
 interface ValorantIdCardProps {
   data: ValorantCardData;
-  onCopyText: (text: string) => void;
+  onCopyText: (text: string) => Promise<boolean>;
 }
 
 export const ValorantIdCard: React.FC<ValorantIdCardProps> = ({ data, onCopyText }) => {
@@ -27,8 +27,9 @@ export const ValorantIdCard: React.FC<ValorantIdCardProps> = ({ data, onCopyText
 
   const fullRiotId = `${data.ign}#${data.tagline}`;
 
-  const handleCopy = () => {
-    onCopyText(fullRiotId);
+  const handleCopy = async () => {
+    setCopiedId(false);
+    if (!await onCopyText(fullRiotId)) return;
     setCopiedId(true);
     setTimeout(() => setCopiedId(false), 2000);
   };

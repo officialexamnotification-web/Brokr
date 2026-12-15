@@ -16,21 +16,23 @@ export interface CodmCardData {
 
 interface CodmIdCardProps {
   data: CodmCardData;
-  onCopyText: (text: string) => void;
+  onCopyText: (text: string) => Promise<boolean>;
 }
 
 export const CodmIdCard: React.FC<CodmIdCardProps> = ({ data, onCopyText }) => {
   const [copiedUid, setCopiedUid] = useState(false);
   const [copiedIgn, setCopiedIgn] = useState(false);
 
-  const handleCopyUid = () => {
-    onCopyText(data.uid);
+  const handleCopyUid = async () => {
+    setCopiedUid(false);
+    if (!await onCopyText(data.uid)) return;
     setCopiedUid(true);
     setTimeout(() => setCopiedUid(false), 2000);
   };
 
-  const handleCopyIgn = () => {
-    onCopyText(data.ign);
+  const handleCopyIgn = async () => {
+    setCopiedIgn(false);
+    if (!await onCopyText(data.ign)) return;
     setCopiedIgn(true);
     setTimeout(() => setCopiedIgn(false), 2000);
   };

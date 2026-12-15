@@ -8,7 +8,7 @@ interface SavedNamesDrawerProps {
   savedNames: SavedNameItem[];
   onRemoveName: (id: string) => void;
   onClearAll: () => void;
-  onCopyText: (text: string) => void;
+  onCopyText: (text: string) => Promise<boolean>;
   selectedGame: GameProfile;
 }
 
@@ -30,15 +30,17 @@ export const SavedNamesDrawer: React.FC<SavedNamesDrawerProps> = ({
     (item) => item.game === selectedGame.id || item.game === selectedGame.shortName.toLowerCase(),
   );
 
-  const handleCopyOne = (id: string, name: string) => {
-    onCopyText(name);
+  const handleCopyOne = async (id: string, name: string) => {
+    setCopiedId(null);
+    if (!await onCopyText(name)) return;
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 1500);
   };
 
-  const handleCopyAll = () => {
+  const handleCopyAll = async () => {
     const all = gameSavedNames.map((s) => s.name).join('\n');
-    onCopyText(all);
+    setCopiedAll(false);
+    if (!await onCopyText(all)) return;
     setCopiedAll(true);
     setTimeout(() => setCopiedAll(false), 2000);
   };

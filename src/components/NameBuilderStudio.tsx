@@ -13,7 +13,7 @@ import {
 interface NameBuilderStudioProps {
   initialName: string;
   selectedGame: GameProfile;
-  onCopyText: (text: string) => void;
+  onCopyText: (text: string) => Promise<boolean>;
 }
 
 export const NameBuilderStudio: React.FC<NameBuilderStudioProps> = ({
