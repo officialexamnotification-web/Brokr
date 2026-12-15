@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import checks from '../src/data/result-checks.json';
 import { officialUpdates } from '../src/data/official-updates';
 import { NAME_EXAMPLES } from '../src/data/name-examples';
@@ -29,7 +30,8 @@ function urlFor(slug: string): string {
 
 function isoDate(dateLabel: string): string {
   const parsed = new Date(`${dateLabel} UTC`);
-  return Number.isNaN(parsed.valueOf()) ? new Date().toISOString().slice(0, 10) : parsed.toISOString().slice(0, 10);
+  if (Number.isNaN(parsed.valueOf())) throw new Error('Invalid content date: ' + dateLabel);
+  return parsed.toISOString().slice(0, 10);
 }
 
 function breadcrumbJson(url: string, label: string) {
@@ -268,7 +270,33 @@ function renderTournamentHtml(route: { slug: string; title: string; description:
     .replace('</head>', `${head}</head>`);
 }
 
+// Track only the rendered content, excluding hashed assets and routine checks.
+const stateFile = path.resolve('scripts/sitemap-state.json');
+type Revision = { hash: string; date?: string };
+const previous: Record<string, Revision> = JSON.parse(fs.readFileSync(stateFile, 'utf8'));
+const revisions = new Map<string, Revision>();
+const today = new Date().toISOString().slice(0, 10);
+
 function writeRoute(slug: string, html: string) {
+  if (revisions.has(slug)) throw new Error('Duplicate route: ' + slug);
+  if (!slug || slug === 'supported-games') {
+    const links = !slug
+      ? [
+          '<a href="/game-news">Game news by title</a>',
+          '<a href="/esports-news">Esports news</a>',
+          '<a href="/tournaments">Tournament calendar</a>',
+          ...SITE_PAGES.map(page => `<a href="/${page.slug}">${escapeHtml(page.heading)}</a>`),
+        ]
+      : GAME_DIRECTORY.map(game => `<a href="/${game.slug}">${escapeHtml(game.shortName)} name generator</a>`);
+    html = html.replace('</main>', () =>
+      `<nav><h2>${slug ? 'All generators' : 'News, tournaments and site information'}</h2>${links.join('')}</nav></main>`);
+  }
+  const body = html.match(/<main id="seo-content">[\s\S]*?<\/main>/)?.[0];
+  if (!body) throw new Error('Missing page content: ' + slug);
+  const content = body.replace(/Source checked \d{4}-\d{2}-\d{2}/g, 'Source checked');
+  const hash = createHash('sha256').update(content).digest('hex');
+  const old = previous[slug];
+  revisions.set(slug, {hash, date: old?.hash === hash ? old.date : today});
   const targetDir = slug ? path.join(DIST_DIR, slug) : DIST_DIR;
   fs.mkdirSync(targetDir, { recursive: true });
   fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8');
@@ -307,51 +335,15 @@ for (const event of allTournamentEvents) {
   writeRoute(`tournaments/${event.slug}`, renderTournamentHtml({ slug: `tournaments/${event.slug}`, ...seo, event }));
 }
 
-const allSlugs = ['', ...POPULAR_GAMES.map((game) => game.slug), ...SITE_PAGES.map((page) => page.slug), 'esports-news', 'tournaments', 'game-news', ...GAME_NEWS_INDEX.map((game) => `game-news/${game.id}`), ...allTournamentNews.map((article) => `esports-news/${article.slug}`), ...allTournamentEvents.map((event) => `tournaments/${event.slug}`)];
-const sitemapLastmod = new Map<string, string>();
-for (const game of GAME_NEWS_INDEX) {
-  const page = GAME_NEWS_BY_ID.get(game.id);
-  if (page) sitemapLastmod.set(`game-news/${game.id}`, isoDate(page.updateDate));
-}
-for (const article of allTournamentNews) {
-  if (/^\d{4}-\d{2}-\d{2}$/.test(article.updatedAt)) {
-    sitemapLastmod.set(`esports-news/${article.slug}`, article.updatedAt);
-  }
-}
-for (const event of allTournamentEvents) {
-  if (/^\d{4}-\d{2}-\d{2}$/.test(event.updatedAt)) {
-    sitemapLastmod.set(`tournaments/${event.slug}`, event.updatedAt);
-  }
-}
-const latestGameNewsDate = [...sitemapLastmod.entries()]
-  .filter(([slug]) => slug.startsWith('game-news/'))
-  .map(([, date]) => date)
-  .sort()
-  .at(-1);
-if (latestGameNewsDate) sitemapLastmod.set('game-news', latestGameNewsDate);
-const latestEventDate = allTournamentEvents.map(event => event.updatedAt).filter(Boolean).sort().at(-1);
-if (latestEventDate) sitemapLastmod.set('tournaments', latestEventDate);
-const latestTournamentNewsDate = allTournamentNews.map((article) => article.updatedAt)
-  .filter((date) => /^\d{4}-\d{2}-\d{2}$/.test(date))
-  .sort()
-  .at(-1);
-if (latestTournamentNewsDate) sitemapLastmod.set('esports-news', latestTournamentNewsDate);
-for (const [slug, stories] of [
-  ['esports-news', officialUpdates()],
-  ...POPULAR_GAMES.map(game => [game.slug, officialUpdates(game.id)] as const),
-  ['tournaments', officialUpdates('all', true)],
-  ...GAME_NEWS_INDEX.map(game => [`game-news/${game.id}`, officialUpdates(game.id)] as const),
-] as const) {
-  const date = stories[0]?.date.slice(0, 10);
-  if (date && date > (sitemapLastmod.get(slug) || '')) sitemapLastmod.set(slug, date);
-}
-const sitemapUrls = allSlugs.map((slug) => {
-  const lastmod = sitemapLastmod.get(slug);
+const sitemapUrls = [...revisions].map(([slug, {date: lastmod}]) => {
   return `  <url><loc>${escapeHtml(urlFor(slug))}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
 }).join('\n');
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls}\n</urlset>\n`;
 fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
-fs.writeFileSync(path.resolve(process.cwd(), 'public', 'sitemap.xml'), sitemapXml, 'utf8');
+if (ORIGIN === 'https://www.tradivex.com') {
+  fs.writeFileSync(path.resolve('public/sitemap.xml'), sitemapXml, 'utf8');
+  fs.writeFileSync(stateFile, JSON.stringify(Object.fromEntries(revisions), null, 2) + '\n', 'utf8');
+}
 fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${ORIGIN}/sitemap.xml\n`, 'utf8');
 
-console.log(`Prerendered ${allSlugs.length} SEO routes to ${DIST_DIR}`);
+console.log(`Prerendered ${revisions.size} SEO routes to ${DIST_DIR}`);

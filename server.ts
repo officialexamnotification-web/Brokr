@@ -13,8 +13,7 @@ import {
 } from "./server/name-engine";
 import { HOME_SEO, SITE_DISPLAY_NAME, SITE_NAME, SITE_URL, getGameBySlug, getGameSeo } from "./src/data/game-seo";
 import { POPULAR_GAMES } from "./src/data/games";
-import { SITE_PAGES, getSitePageBySlug } from "./src/data/site-pages";
-import { GAME_NEWS_INDEX, TOURNAMENT_EVENTS } from "./src/data/tournament-data";
+import { getSitePageBySlug } from "./src/data/site-pages";
 import { feedPayload, filterTournamentEvents, filterTournamentNews, getTournamentEvents, getTournamentNews } from "./src/lib/tournament-feed";
 import { getTeamBySlug } from "./src/data/teams";
 import { syncTournamentNews } from "./server/tournament-sync";
@@ -48,9 +47,6 @@ function escapeHtml(value: string): string {
   return value.replace(/[&<>\"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character] || character));
 }
 
-function escapeXml(value: string): string {
-  return escapeHtml(value);
-}
 
 function requestOrigin(req: express.Request): string {
   const forwardedProto = asString(req.headers['x-forwarded-proto']).split(',')[0].trim();
@@ -202,36 +198,8 @@ app.get('/robots.txt', (req, res) => {
 });
 
 app.get('/sitemap.xml', (_req, res) => {
-  if (process.env.NODE_ENV === 'production') {
-    res.sendFile(path.resolve('dist', 'sitemap.xml'));
-    return;
-  }
-  const allTournamentNews = getTournamentNews();
-  const allTournamentEvents = getTournamentEvents();
-  const slugs = [
-    '',
-    ...POPULAR_GAMES.map((game) => game.slug),
-    ...SITE_PAGES.map((page) => page.slug),
-    'esports-news',
-    'tournaments',
-    'game-news',
-    ...GAME_NEWS_INDEX.map((game) => `game-news/${game.id}`),
-    ...allTournamentNews.map((article) => `esports-news/${article.slug}`),
-    ...allTournamentEvents.map((event) => `tournaments/${event.slug}`),
-  ];
-  const lastmod = new Map<string, string>();
-  for (const article of allTournamentNews) {
-    if (/^\d{4}-\d{2}-\d{2}$/.test(article.updatedAt)) lastmod.set(`esports-news/${article.slug}`, article.updatedAt);
-  }
-  for (const event of allTournamentEvents) {
-    if (/^\d{4}-\d{2}-\d{2}$/.test(event.updatedAt)) lastmod.set(`tournaments/${event.slug}`, event.updatedAt);
-  }
-  const urls = slugs.map((slug) => {
-    const location = `${SITE_URL}/${slug}`.replace(/\/$/, slug ? '' : '/');
-    const modified = lastmod.get(slug);
-    return `  <url><loc>${escapeXml(location)}</loc>${modified ? `<lastmod>${modified}</lastmod>` : ''}</url>`;
-  }).join('\n');
-  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`);
+  const directory = process.env.NODE_ENV === 'production' ? 'dist' : 'public';
+  res.type('application/xml').sendFile(path.resolve(directory, 'sitemap.xml'));
 });
 
 // Health check

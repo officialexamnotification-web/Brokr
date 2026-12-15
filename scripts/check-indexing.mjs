@@ -1,9 +1,40 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import { join } from 'node:path';
 
 const read = file => readFileSync(join('dist', file), 'utf8');
-const urls = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
+const xml = read('sitemap.xml');
+assert.equal(XMLValidator.validate(xml), true);
+const {urlset} = new XMLParser({ignoreAttributes:false}).parse(xml);
+assert.equal(urlset['@_xmlns'], 'http://www.sitemaps.org/schemas/sitemap/0.9');
+const origin = new URL(process.env.PUBLIC_SITE_URL || 'https://www.tradivex.com').origin;
+assert.ok(read('robots.txt').includes('Sitemap: ' + origin + '/sitemap.xml'));
+const urls = urlset.url.map(({loc,lastmod}) => {
+  const u = new URL(loc);
+  assert.equal(loc, origin + u.pathname);
+  assert.ok(u.pathname === '/' || /^\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)*$/.test(u.pathname), loc);
+  if (lastmod) {
+    assert.equal(new Date(lastmod).toISOString().slice(0,10), lastmod);
+    assert.ok(lastmod <= new Date().toISOString().slice(0,10), loc);
+  }
+  return loc;
+});
+const pages = readdirSync('dist', {recursive:true}).map(file => file.replaceAll('\\','/'))
+  .filter(file => /(^|\/)index\.html$/.test(file))
+  .map(file => origin + '/' + file.replace(/\/?index\.html$/, ''));
+assert.deepEqual(new Set(urls), new Set(pages), 'Sitemap and rendered routes differ');
+const reached = new Set([origin + '/']);
+for (const url of reached) {
+  const html = read(join(new URL(url).pathname, 'index.html'));
+  for (const [,href] of html.matchAll(/<a\b[^>]*href="(\/[^"]*)"/g)) {
+    const target = new URL(href, origin);
+    if (target.origin !== origin) continue;
+    assert.ok(urls.includes(origin + target.pathname), url + ' links to ' + href);
+    reached.add(origin + target.pathname);
+  }
+}
+assert.deepEqual(reached, new Set(urls), 'Pages unreachable from homepage');
 assert.ok(urls.length);
 assert.equal(new Set(urls).size, urls.length, 'Duplicate sitemap URL');
 const newsIndex = read('esports-news/index.html');

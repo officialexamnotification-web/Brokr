@@ -1,0 +1,624 @@
+{
+  "": {
+    "hash": "d834031a265abfdedf54846b982ed38cb33edea2b457b0d04ba39c58ef21d4a9",
+    "date": "2026-12-15"
+  },
+  "bgmi-name-generator": {
+    "hash": "15ce0df7c1d08d37ab083aed040e065c7251a68bbfc93433dbc2df20cd84844a",
+    "date": "2026-12-15"
+  },
+  "pubg-mobile-name-generator": {
+    "hash": "9eedc2fb1891a499524f902b61f85acf0a7deab66d60a34a3352f36c5b3e119e",
+    "date": "2026-12-15"
+  },
+  "pubg-battlegrounds-name-generator": {
+    "hash": "319252fec993a69a052ba7513ebb063530a721d0ad7858b550b3f6934235f64e",
+    "date": "2026-12-15"
+  },
+  "dota-2-name-generator": {
+    "hash": "d2b52ff2c3635f84c92b47a8f61663c7d75a906d5dbc4608021c21b808378e68",
+    "date": "2026-12-15"
+  },
+  "free-fire-name-generator": {
+    "hash": "06e91acd1fac828cab6d796583e47d7326424703241ad9f663a3769ba6250160",
+    "date": "2026-12-15"
+  },
+  "valorant-name-generator": {
+    "hash": "4e51c095ca3d183f8ea5cc6b1d1b0bcf76af1ef482c6d09abdc9f71463ba4d61",
+    "date": "2026-12-15"
+  },
+  "call-of-duty-name-generator": {
+    "hash": "e2cb755d485a1353b88a81e4b75e8ea877d53ecdb95c0942b1a633bafc722708",
+    "date": "2026-12-15"
+  },
+  "counter-strike-2-name-generator": {
+    "hash": "85e6720fda4c37cee5b618bc07e541dc9e6f30fc8ed21c222fd1e612cbf1677e",
+    "date": "2026-12-15"
+  },
+  "fortnite-name-generator": {
+    "hash": "20649d511e89f335b8efae5edac013147bf6e12d9997cedfc116abf29ed9a2fe",
+    "date": "2026-12-15"
+  },
+  "apex-legends-name-generator": {
+    "hash": "7b8ad447e68f9609bcca4f493d0e323473a73cd1d8af9cb3d565d18d08b0ac8a",
+    "date": "2026-12-15"
+  },
+  "minecraft-name-generator": {
+    "hash": "7fce86b678371e20ac6a01d48e30c734ee3adee3fc3e3f628116318c4f7d8ebd",
+    "date": "2026-12-15"
+  },
+  "roblox-username-generator": {
+    "hash": "35db32e642e21857e8473f7ff3f059308108453a4ba4d8b056ed4e003e420337",
+    "date": "2026-12-15"
+  },
+  "league-of-legends-name-generator": {
+    "hash": "c98b8f2acbc31af3ea4184380cf92dde00abf868889d813d6a6b78233aae7460",
+    "date": "2026-12-15"
+  },
+  "rocket-league-name-generator": {
+    "hash": "79ffe724790c681d9de823ece2a4d3cbb0920a80faff3bd56a230c790ec38ea0",
+    "date": "2026-12-15"
+  },
+  "overwatch-2-name-generator": {
+    "hash": "96222bb9544bca17438366062d75081fd1e810420c22f5b4cc6496466c9adcc6",
+    "date": "2026-12-15"
+  },
+  "rainbow-six-siege-name-generator": {
+    "hash": "da8f57f1a9dd1029e22898f479047671ddf81bf418ba213f3d895e0eee7aa92c",
+    "date": "2026-12-15"
+  },
+  "destiny-2-name-generator": {
+    "hash": "bf8a5f02ba98a994578f5cec3d5253a066b1a577e45844eb8d0415548c2e9c9c",
+    "date": "2026-12-15"
+  },
+  "ea-fc-name-generator": {
+    "hash": "36c6a693d633184446256b251a115d0e10cc6decd638f0ae5d601ec638df6140",
+    "date": "2026-12-15"
+  },
+  "mobile-legends-name-generator": {
+    "hash": "72636740099c1666208b81471cc2579964188ed8ffbafac58d800ba450cd8b8b",
+    "date": "2026-12-15"
+  },
+  "honor-of-kings-name-generator": {
+    "hash": "ecd03368cc8639e615201a44446df96026e3e1579e17e78404aff01b34fab6d6",
+    "date": "2026-12-15"
+  },
+  "brawl-stars-name-generator": {
+    "hash": "b9d72d1dfc7015f4df006dbb1461c9483f96308a908781b674ed7d08a1482737",
+    "date": "2026-12-15"
+  },
+  "clash-of-clans-name-generator": {
+    "hash": "82451cda6e6b46039075f14204a4df9a2949a3cb12e2d23a5f8765cc59d57d10",
+    "date": "2026-12-15"
+  },
+  "clash-royale-name-generator": {
+    "hash": "f91e715f138a32c815edd6478b367913970465f2031792f6065b3b2802e1dd9c",
+    "date": "2026-12-15"
+  },
+  "genshin-impact-name-generator": {
+    "hash": "5290bb7cb0bbedb480b9b1aca857cbe7d9cfbe66e81f55712045d77013815993",
+    "date": "2026-12-15"
+  },
+  "stumble-guys-name-generator": {
+    "hash": "18f1b02bcd5f8a3472be6af6d22d2e142704c978dede6b78b23db713ca73e600",
+    "date": "2026-12-15"
+  },
+  "among-us-name-generator": {
+    "hash": "5741120e9db6d067a6f036630c4023a4fa25e0326c42b430d9f15b3d2a4fadb5",
+    "date": "2026-12-15"
+  },
+  "xbox-gamertag-generator": {
+    "hash": "756bb0870da52d68947bd2594299055c228c5ef6df3d3376eb696d207ae073ce",
+    "date": "2026-12-15"
+  },
+  "psn-name-generator": {
+    "hash": "c43017ed69df9e2c6baf970917bc9b11c2492d5c73a50c459589d7b2392e8df4",
+    "date": "2026-12-15"
+  },
+  "steam-name-generator": {
+    "hash": "8d2efb9a5adc0ab481b9087b68a0b2bf9e0a84d8129b7bffd298b44518064f32",
+    "date": "2026-12-15"
+  },
+  "gta-online-name-generator": {
+    "hash": "5a6197e02e37a6cd1874b48bc15599e3e53d4f215868d9f14d59bfd986df1445",
+    "date": "2026-12-15"
+  },
+  "marvel-rivals-name-generator": {
+    "hash": "10e475a34f45e8eecd0add62ec948022236fb8fcccf99bbd01039a1eb7c2ebf4",
+    "date": "2026-12-15"
+  },
+  "arena-of-valor-name-generator": {
+    "hash": "8b051d14c250d1b2a0890709e617f2b05264222cb5e2236f134f943f80156ca0",
+    "date": "2026-12-15"
+  },
+  "teamfight-tactics-name-generator": {
+    "hash": "2d05e1d56698f570d6c39793a89cccce2cd4bcbc1300343e6bbc463c4cbbe91c",
+    "date": "2026-12-15"
+  },
+  "about": {
+    "hash": "ad91654f9bf46f5ac88202af6364c6a26721b45bf9520af5bf7cd10793589eb8"
+  },
+  "supported-games": {
+    "hash": "77f7cf44670c7519ac45881473f7f8906d4c8e1a19866fa1053930997c9a869f",
+    "date": "2026-12-15"
+  },
+  "faq": {
+    "hash": "fa89edccf5648df3eb59abb5f617d98459c3ada5e3d8dccb8c5b21317507e1c8"
+  },
+  "contact": {
+    "hash": "27e222b7b77d7c22833c9ce58fc3ddb460b1322cb90985330d7d9e8196d62ba6"
+  },
+  "privacy-policy": {
+    "hash": "0039c3335a5e8694f86a6288c330ace7444b362077710dd55ee0e2daf2066477",
+    "date": "2026-12-15"
+  },
+  "terms-of-use": {
+    "hash": "9cb88f7a6c0475ca386938602a0a06ae82da0a8d5ae45c23f55fbfaedaa01402"
+  },
+  "disclaimer": {
+    "hash": "24cf1bbbea55c4b4da84494198b0553a6a0ad05446e485451732bdc8f57c5585"
+  },
+  "cookie-policy": {
+    "hash": "ce78f998161e9ecb12ced13fa12588fff3d1026b0ec1c1de171e45ff0a7a9755",
+    "date": "2026-12-15"
+  },
+  "dmca": {
+    "hash": "eee5cca3ed430255c374526e9af141428c733d0238265f0a6c080f0c5e8adaa5"
+  },
+  "esports-news": {
+    "hash": "306c20544a4697df92d6a7ff5d8c40e75659add2628d4d38d0406c20d2f05211",
+    "date": "2026-12-15"
+  },
+  "tournaments": {
+    "hash": "c92120f4d5220113e35e371446b0087055e17f21f609921935e30dfab711a403",
+    "date": "2026-12-15"
+  },
+  "game-news": {
+    "hash": "96a7d689c1fb3b1c478912c17da46b9952d8c24933b862919754fe0f28370b7d",
+    "date": "2026-12-15"
+  },
+  "game-news/bgmi": {
+    "hash": "4d5dc9f1eca0372b4423711e7814b39dec637542357310b631afb93cfcb5f7d1",
+    "date": "2026-12-15"
+  },
+  "game-news/pubg": {
+    "hash": "e1aa0fb106dabe3b41e6fe2d6a652ac9a0b1e77facf0414c45b88d11abeaa5f7",
+    "date": "2026-12-15"
+  },
+  "game-news/pubg_battlegrounds": {
+    "hash": "fa051a4d89e48dfd2f91225462f499929eedd8ba8ed0154cd9162f71f2333b54",
+    "date": "2026-12-15"
+  },
+  "game-news/dota2": {
+    "hash": "a903281c94bb1d4a4af312f27c1637564b7f0c6abd24eafda2f91cccf4c06bbf",
+    "date": "2026-12-15"
+  },
+  "game-news/freefire": {
+    "hash": "32999d0958e9c388ee3b73f971c1887ae6f284108f8dcfd32e86791c8ea467c7",
+    "date": "2026-12-15"
+  },
+  "game-news/valorant": {
+    "hash": "bcca09ca2c5c7135f828b5bbdc2fa76ddd2c2f3a8de10ac74d4d97e71cf4eaae",
+    "date": "2026-12-15"
+  },
+  "game-news/cod": {
+    "hash": "1649177b434610bc8c4384673f3546990404932b19ff04055caf90b3f6820bd3",
+    "date": "2026-12-15"
+  },
+  "game-news/cs2": {
+    "hash": "a3fa23d945bf06843623444755c985ce6689d7929cf07f5df636c08245313835",
+    "date": "2026-12-15"
+  },
+  "game-news/fortnite": {
+    "hash": "ea828528395a8971305a552eed7174031ba320abb0730e94ae4e4a5decea4264",
+    "date": "2026-12-15"
+  },
+  "game-news/apex": {
+    "hash": "f588d01606a136dd47c2c977972701449d399f07bd8574131d717cf9379f4e91",
+    "date": "2026-12-15"
+  },
+  "game-news/minecraft": {
+    "hash": "11e31d86fab67a93b5588f625cecaa39bbea597c58df73bc8c8e258dd4999975",
+    "date": "2026-12-15"
+  },
+  "game-news/roblox": {
+    "hash": "43a3ca23c8e302ebc9edc059f04d24eb9662704a8ad5e8e76469d3b2bbe182ae",
+    "date": "2026-12-15"
+  },
+  "game-news/league": {
+    "hash": "a56e5c04a55691397c73e919c9f3f3ecfa7a99bda8454920db7ce10e3240f6fb",
+    "date": "2026-12-15"
+  },
+  "game-news/rocket_league": {
+    "hash": "8eb537bcd493798a671d8f00b9dd992a313f6b4c696b9040f0f9a1a416885cbc",
+    "date": "2026-12-15"
+  },
+  "game-news/overwatch": {
+    "hash": "7aaa38f832cf60c1a19a51e5b131dfc5482d366283a0227813dddbe74a186611",
+    "date": "2026-12-15"
+  },
+  "game-news/rainbow_six": {
+    "hash": "bbb97abe3e8b9400a470a5a758199014ba51d41f52c4b6f937a8d5f0956abdc8",
+    "date": "2026-12-15"
+  },
+  "game-news/destiny2": {
+    "hash": "b429838fa6d5bb5c29880461f43f3ac46303a25d09d440ff48f3f0971487b075",
+    "date": "2026-12-15"
+  },
+  "game-news/ea_fc": {
+    "hash": "f2f0f8929c906b73e6c507b48cab96859ddc41c51aa415beed623bf6d94494e0",
+    "date": "2026-12-15"
+  },
+  "game-news/mobile_legends": {
+    "hash": "90214decf4df661ac527b31cc4047569ab5bab29be1c7e33e2cfb51d809a310f",
+    "date": "2026-12-15"
+  },
+  "game-news/honor_of_kings": {
+    "hash": "bebe132c540e133657dc54ef8f2ffa5237ebc545deb7d4147cdd2da0cb6176b2",
+    "date": "2026-12-15"
+  },
+  "game-news/brawl_stars": {
+    "hash": "009ade3ff35a832e559d3446560978862d4386e77da0e7b1110dee9d8718fc19",
+    "date": "2026-12-15"
+  },
+  "game-news/clash_of_clans": {
+    "hash": "6389aad6e0b0c441395a83d52ea3adf2f7c176b9b4545561033acdec395eb3ac",
+    "date": "2026-12-15"
+  },
+  "game-news/clash_royale": {
+    "hash": "11a45903e32bf205e2dd02cbd9e33211ab03b2eb6cb4638bcfc3e7b76b2ecd83",
+    "date": "2026-12-15"
+  },
+  "game-news/genshin": {
+    "hash": "013cd0ec4c48502363ce139c78fd6c2576dd07d2095c60f5a2f1c39bcaf7572f",
+    "date": "2026-12-15"
+  },
+  "game-news/stumble_guys": {
+    "hash": "d1230d2229a21897d72f2fb9b241f3f2a235ae2565eb1aa6c5683408eb13f54a",
+    "date": "2026-12-15"
+  },
+  "game-news/among_us": {
+    "hash": "0d40945785b9c6d59895e4b7d837ef7dbda5abd1e378117ac0c6e4d391387ecf",
+    "date": "2026-12-15"
+  },
+  "game-news/gta_online": {
+    "hash": "1b22380a3e6779dae292ad61314fb8092db2aa68cb55d361c9f17a0698e65b28",
+    "date": "2026-12-15"
+  },
+  "game-news/marvel_rivals": {
+    "hash": "70e9b1d4afe823cd38721cadcb8d8539a9d9e8f8df9cc289beb76ede80a5d646",
+    "date": "2026-12-15"
+  },
+  "game-news/arena_of_valor": {
+    "hash": "60d823442c2139631f63ed8ba2da69085a6dfad10aa3e422679597ba497be2b1",
+    "date": "2026-12-15"
+  },
+  "game-news/teamfight_tactics": {
+    "hash": "9bbf6e9af8a06673980c3ef61037cc5cd28a4a01bccc586d89b0ef29eb7b8bee",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-pubgm-pmgc-2026": {
+    "hash": "7b67c3499fe2d748cd65d46d7ca597174b4fad6345a4c9a28fdf046b6f06a060",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-valorant-gc-championship-starts-today": {
+    "hash": "c0f14cf4666e404d42f06096c1f9e01afa22f8b0f5cac4a80cf4c820891eb6b9",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-pgl-masters-bucharest-2026-starts-soon": {
+    "hash": "0d3f61fa4dec8f8f5cea0c1aed0c7be2761a590909c94c8211da337ad285319d",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-lol-worlds-2026-knockout-stage": {
+    "hash": "c133e4dcfbe4ab98c09687be686420b6c0d1f2bba998ade5d393dde56b22bc72",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-cs2-recent-results": {
+    "hash": "75ee2c6d33877216c7d6e565f50d26dd261bf22ad14248c51de8abf73ff1d78f",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-bgmi-bmsd-2026": {
+    "hash": "8d435462ba1f1fbaa22de50e5c302a77d69def62db18ce849ff83891f897e2da",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-bgmi-bmic-2026": {
+    "hash": "319d816f76f493a157c3ade7f4675f8d0cb95ba01af7ab3a988692cf6d370e1e",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-pubgm-pmps-korea-s2-2026": {
+    "hash": "a02426bfea9d0642b6740401c2a6c58eeb9b56f4f50d270ff9ba68a31f16c53f",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-free-fire-ffws-global-finals-2026": {
+    "hash": "a3846423445e6a010fcc5c5e8a1d8b32f4a315f6563a745f998fe2f2145d090b",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-valorant-champions-shanghai-2026": {
+    "hash": "98138ea64d56e644747d2eb4dfdd92a58fb6d92b8fec0b69616aff716c7813bc",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-cs2-october-events-2026": {
+    "hash": "570c030db717cbc6ff3175ec5b361e88248da8579160b9dfbc97fd1f02f04db1",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-fortnite-fncs-solos-october-2026": {
+    "hash": "c15b7ac7359b2a176455b745d105e3006f6b9fae285d8cb577c17c6bd2bdf603",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-apex-algs-split-2-playoffs-2026": {
+    "hash": "507b17375caf2703d6498f9283604a5086b63dd4046b5ecf18afdea8f11da6ac",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-lol-worlds-2026": {
+    "hash": "75931fa5a1d684af8b56dc3203c1ddc292c13bd2cb176645e2622caac6413880",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-rocket-league-worlds-2026": {
+    "hash": "0933235f062391e8c3461c388dfba0e224c847c868bde7ec745924c8d356e6a9",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-overwatch-owcs-stage-3-2026": {
+    "hash": "09a0b2467cef46399c944d83dfbe434347ff83dddfb37a94a84c76461464f9b1",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-r6-osaka-major-2026": {
+    "hash": "6db13d9282598ace3834d56b39a5ab6a298e68ebd71ba3e4e4d9c5dd8d6fc3bc",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-ea-fc-pro-27-open-ladder-2026": {
+    "hash": "33509b98681901cf7154ace7eae4f505c63c63a170c5bdee866e18f3694474ff",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-mlbb-mpl-ph-s18-playoffs-2026": {
+    "hash": "bae9f468153845f7f7c3521939e78bb0c774ce123b46c8b11e617fc3a08d5407",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-hok-asian-games-2026": {
+    "hash": "6b669e30332e5b86d37e408be38192808f10fe98c54ea118b78f37c8f66cabb2",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-brawl-stars-world-finals-2026": {
+    "hash": "c11ee379e4d41ead705e3bb1cd3f467edfbd1cb8183c91f8477529fb87e7e541",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-coc-world-championship-lcq-2026": {
+    "hash": "4456e1034166f859c73aac0726c28b1fafcfa52e835c86b58309f25bb8c16e59",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-clash-royale-league-lcq-2026": {
+    "hash": "6fb827fe7ee8d0aebfc944b070633f16d63b5bb6d28ee7586730d1e4aa0938cb",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-roblox-showdown-cup-2026": {
+    "hash": "9c6d0e59fab00756154cccf85fafb855ffabf933c42a8df79dd4399329778b35",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-marvel-rivals-ignite-stage-2-2026": {
+    "hash": "4e6bef1edcebd8549564521738c0c00d779d4eae0b27cf7cdda1669453ce50a6",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-arena-of-valor-10fest-aic-2026": {
+    "hash": "979e412e23a7054314591b581e87e2d1b1b7ac69bbf7408213d99e53bdf9e30f",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-teamfight-tactics-esports-fall-2026": {
+    "hash": "aa63e66b67f201990bb1cf6d9207934fce69e0ee33ae57324ff2206c814810b9",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-pubg-pgc-2026": {
+    "hash": "9ef9e197264280f9b203b13ece3e53a71eb37e530ac0b5c9fe35cade6a28549a",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-pubgm-pmwc-2026": {
+    "hash": "2daa629838b83cf031a8d15b2911c6cee976add21a84b8c73960a173e401aeb7",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-apex-algs-year-6-road-to-champs": {
+    "hash": "9f9109afc6b8d9a515f42b12db9bf5bea5c7e27751b1d9a9275ac39d3db77fc8",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-ea-fc-pro-27-global-qualifier": {
+    "hash": "3ea1ec8e6297e113903d678b302e68ff678d2ed639b4ea7dab093410689be701",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-madden-mcs-27": {
+    "hash": "2bcbf939956ea89563fd3cfd10f1be4227c8e63fe69aa16c56eff734ee86dc32",
+    "date": "2026-12-15"
+  },
+  "esports-news/news-dota2-ti-2026": {
+    "hash": "8ea9f965a4269a3cb8f2c25f8d98adddf5218a1b318d28982ceb1f0f8924d90a",
+    "date": "2026-12-15"
+  },
+  "tournaments/cs2-iem-krakow-2026": {
+    "hash": "327598767a6cd57371fcac3bcc3f6c5b0bd8eb6f495161c1d88bf68cf63a0f2b",
+    "date": "2026-12-15"
+  },
+  "tournaments/dota2-ti-2026": {
+    "hash": "dd282b51005c6dcebad6ac0f21203af327b57313e62e8d5ece3401ab0c253bcb",
+    "date": "2026-12-15"
+  },
+  "tournaments/dota2-riyadh-2026": {
+    "hash": "8dfde8db88553b3d72c16bf6eb47a2aef60fd6f3b03e344480685bfb89ab777f",
+    "date": "2026-12-02"
+  },
+  "tournaments/lol-worlds-2026": {
+    "hash": "647a80094d30ac7c5325502dc4e2a4a72e4cb723543b8e7321fb2e1d720a4c3f",
+    "date": "2026-12-02"
+  },
+  "tournaments/lol-msi-2026": {
+    "hash": "123132b4714fad48be7997d05069db17c14b81720e3310aec8e2c53fb855a0a7",
+    "date": "2026-12-02"
+  },
+  "tournaments/bgmi-bmsd-2026": {
+    "hash": "696a658cf6a77b31dc8e7d9b4b9a01eb42099c15d3f08eb62d9f568fc4002f47",
+    "date": "2026-12-02"
+  },
+  "tournaments/bgmi-bmic-2026": {
+    "hash": "b234d0483b7c794d02d3588dac917184e6d2b8cebb36414322d8773768537c3f",
+    "date": "2026-12-02"
+  },
+  "tournaments/pubgm-pmps-korea-s2-2026": {
+    "hash": "9515f51866fe221fa92fbe505bbf4d4cc3c343bc049accc2c0e4004f0fb367c5",
+    "date": "2026-12-02"
+  },
+  "tournaments/pubgm-pmwc-ewc-2026": {
+    "hash": "949fa5c853c083373e9b7e234535852160b298007f166d3819c628d623d233bc",
+    "date": "2026-12-02"
+  },
+  "tournaments/pubgm-pmgc-2026": {
+    "hash": "407770e86f37df1efc7b50200e4c8eb88f7c44dc265d6e8059d76c1a59543253",
+    "date": "2026-12-15"
+  },
+  "tournaments/pubg-asia-stars-2026": {
+    "hash": "4361b0c8cb53a04bdbefde45ed34909a47c2972df8242283d1f9f429c964e3ab",
+    "date": "2026-12-02"
+  },
+  "tournaments/free-fire-ffws-global-finals-2026": {
+    "hash": "63b05a50e54b488b83c74c3e629846582bf61fe5ad0c11f9b27e07cbefcf932c",
+    "date": "2026-12-02"
+  },
+  "tournaments/valorant-champions-shanghai-2026": {
+    "hash": "6037a2bb56d5ba7bf62407e0a0ed3de0be896f4be48b3b4da1cf7f32d20d8514",
+    "date": "2026-12-02"
+  },
+  "tournaments/hok-kic-2026": {
+    "hash": "18f039ee117237d45149f0a1c537eb7d7b86b44ad290a93b9e7a5882a8ecfd15",
+    "date": "2026-12-02"
+  },
+  "tournaments/valorant-game-changers-americas-lcq-2026": {
+    "hash": "1268a5ca706f71b1deb86ddd932f51456f3a0ea28a463ac7ef81f4a1a3ed90c6",
+    "date": "2026-12-02"
+  },
+  "tournaments/valorant-game-changers-championship-2026": {
+    "hash": "24d28d4c4d3967aafbee4e2ebc410b5be7327fdbcdf4d20a3f6f04340ce3996c",
+    "date": "2026-12-02"
+  },
+  "tournaments/cs2-esl-pro-league-s24-2026": {
+    "hash": "c19241e6a8fce2ce981010d076ddde24c5632f706f4b8028946ee21fc6760bf2",
+    "date": "2026-12-02"
+  },
+  "tournaments/cs2-thunderpick-world-championship-2026": {
+    "hash": "2bb6e904c68699e83b9e26a00a9af0453c2d8d4fdee021571a7c4b4aa25bea2e",
+    "date": "2026-12-02"
+  },
+  "tournaments/cs2-pgl-masters-bucharest-2026": {
+    "hash": "38eb140a3ebc331bde729eeb4fbcfe539e9e7d845d65035bd91dc6e4dbee4b04",
+    "date": "2026-12-02"
+  },
+  "tournaments/cs2-pgl-singapore-major-2026": {
+    "hash": "c01f4a1b00b9a62301ac0eae724cfb36ded381cd16d0ce7f3365f0ccdc8c8516",
+    "date": "2026-12-02"
+  },
+  "tournaments/cs2-iem-beijing-2026": {
+    "hash": "1eca93e895b18c5e78fafb62b18fad3e94c5b33a61eaf25a060948809e3fe20b",
+    "date": "2026-12-02"
+  },
+  "tournaments/cs2-blast-rivals-hk-2026": {
+    "hash": "dfff0224bd4026ae3536c55c79e4c5973fdd01da8b0b3d326737635541ef48e8",
+    "date": "2026-12-02"
+  },
+  "tournaments/fortnite-fncs-solo-october-2026": {
+    "hash": "f7471291f5c9d069aef50b9e6c605341afc3e53343a0b89cfd73c8ed76699408",
+    "date": "2026-12-02"
+  },
+  "tournaments/apex-algs-y6-split-2-playoffs": {
+    "hash": "8dadd4788c7066ddedec445ee8950bc5268a18503d26aa17799a3df971e22ae3",
+    "date": "2026-12-02"
+  },
+  "tournaments/rlcs-world-championship-2026": {
+    "hash": "a995114c513142edadc8b09d79952dfd0bb512e1dc443790a5b6f2736a84e81a",
+    "date": "2026-12-02"
+  },
+  "tournaments/owcs-stage-3-2026": {
+    "hash": "b9eb8e70c3fdd92b551e18ef8f3b318127fdbf677bd828e52108ae512bff6bdc",
+    "date": "2026-12-02"
+  },
+  "tournaments/r6-osaka-major-2026": {
+    "hash": "1275d2486f20178d34ea34b367f715bafaf44df09757a7133f914b690a2b05fa",
+    "date": "2026-12-02"
+  },
+  "tournaments/ea-fc-pro-27-ladder-2026": {
+    "hash": "faeb28d35d5d47a9d525657add212b47e22abd94227615c079afef3fc06187e6",
+    "date": "2026-12-02"
+  },
+  "tournaments/mlbb-mpl-ph-s18-playoffs-2026": {
+    "hash": "d9f1e7e343929df1999a91022a319cbcacfdb77791cfa00a716c4c3e781c54ba",
+    "date": "2026-12-02"
+  },
+  "tournaments/hok-asian-games-2026": {
+    "hash": "343afc16d3ad998a847cf23c84ac3c99215424fc8920b90174a71c4e46228971",
+    "date": "2026-12-02"
+  },
+  "tournaments/brawl-stars-world-finals-2026": {
+    "hash": "aed9911684d07bca77d3ffdcaa805a280cd5f18dcfc1063902f052759fc75c6a",
+    "date": "2026-12-02"
+  },
+  "tournaments/brawl-stars-october-event-weekend-2026": {
+    "hash": "90b78c29a633fe795577374f08a5048f5455477695869eb86f358532bf3490fe",
+    "date": "2026-12-02"
+  },
+  "tournaments/coc-world-championship-2026-lcq": {
+    "hash": "7d1652891e9747db9aea9cf74e2fe5aeda722c8e3041501cbaf1689b2eec6762",
+    "date": "2026-12-02"
+  },
+  "tournaments/clash-royale-league-lcq-2026": {
+    "hash": "1cc16a0e5a67780a3a6ac129fb0cf5e61775d7efdd1e653ce7ba097d26441898",
+    "date": "2026-12-02"
+  },
+  "tournaments/roblox-showdown-cup-2026": {
+    "hash": "76b8b1f3f61f247fba97e0c6fa77ebccfab8a6abf40a7804111c594d56c3f63c",
+    "date": "2026-12-02"
+  },
+  "tournaments/marvel-rivals-ignite-stage-2-2026": {
+    "hash": "929c437962f2066608c6b61e70f946bdd70d4dbc72058ece6202cc1cba2c369e",
+    "date": "2026-12-02"
+  },
+  "tournaments/marvel-rivals-ignite-grand-finals-2026": {
+    "hash": "a604544d03bea252c3a03fbcbaa972ff4425b8e544ba1336638d92766d06cc80",
+    "date": "2026-12-15"
+  },
+  "tournaments/aov-10fest-winter-finals-2026": {
+    "hash": "5785b13a8dc2b8db49f224103455a320b6f88b909a94f74ed9ba62fa41871352",
+    "date": "2026-12-02"
+  },
+  "tournaments/aov-aic-2026": {
+    "hash": "8e5dcef81fcbc641fdc74a16705671015e05cbfbf17810ea30485164a961af13",
+    "date": "2026-12-02"
+  },
+  "tournaments/tft-tacticians-superbrawl-2026": {
+    "hash": "969da55fdda23ae3dc4a8c9e430c61847a644b1ee5a4dfcbea144cb67a361c77",
+    "date": "2026-12-02"
+  },
+  "tournaments/tft-vegas-open-2026": {
+    "hash": "819a371e70e0b1ea1e5abd3e477ed2fd0af336e822b776bebac23ab08c763d65",
+    "date": "2026-12-02"
+  },
+  "tournaments/pubg-pgs-circuit-4-2026": {
+    "hash": "b4e71ca79d7081f6e570a03c3a632ccf27f47dd8d57ad754e5489fe6811a345e",
+    "date": "2026-12-02"
+  },
+  "tournaments/pubg-pgc-2026": {
+    "hash": "c8b53956ff1faad682f1376aaccded1d6c801f27042d1c7e5909d3a39eb174ed",
+    "date": "2026-12-02"
+  },
+  "tournaments/apex-algs-y6-lcq": {
+    "hash": "c73cbbce5fee18e963e8dbeeae32663b05497ba67203e28ea0504d2b47cd9035",
+    "date": "2026-12-02"
+  },
+  "tournaments/apex-algs-y6-championship": {
+    "hash": "e2ce5998d58541af5dd8180d5ca095a6439a56d129f1355d7b7e22d8a249e22a",
+    "date": "2026-12-02"
+  },
+  "tournaments/ea-fc-pro-27-global-qualifier": {
+    "hash": "ecf1414c69f28ec7bd8b39afbf2e3f4db92ce720a1bff6270843efdc525aa35c",
+    "date": "2026-12-02"
+  },
+  "tournaments/madden-mcs-27-most-feared-qualifier": {
+    "hash": "d7956dd7b942824edcd48ed0e983b5c039504e337ddcc3b7de67109dd1d4c089",
+    "date": "2026-12-02"
+  },
+  "tournaments/dota2-blast-slam-viii-2026": {
+    "hash": "84e77d39b4534ee204d607b55a1f54a554c2b17fd0cbfa63b487d21046667408",
+    "date": "2026-12-15"
+  }
+}
