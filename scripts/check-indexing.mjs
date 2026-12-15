@@ -7,6 +7,8 @@ const urls = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(match =
 assert.ok(urls.length);
 assert.equal(new Set(urls).size, urls.length, 'Duplicate sitemap URL');
 const home = read('index.html');
+const firstLinks = [...home.matchAll(/href="\/([^"]+-generator)"/g)].slice(0, 5);
+assert.deepEqual(firstLinks.map(match => match[1].split('-')[0]), ['roblox', 'fortnite', 'minecraft', 'xbox', 'psn']);
 const titles = new Set();
 for (const url of urls) {
   const { pathname } = new URL(url);

@@ -1,6 +1,6 @@
 import React from 'react';
 import { GameProfile } from '../types';
-import { POPULAR_GAMES } from '../data/games';
+import { GAME_DIRECTORY } from '../data/games';
 import { useState } from 'react';
 import { ShieldCheck, Search } from 'lucide-react';
 import { getGlobalUi } from '../data/language-ui';
@@ -19,7 +19,7 @@ export const GameSelector: React.FC<GameSelectorProps> = ({
   const ui = getGlobalUi(language);
   const [gameQuery, setGameQuery] = useState('');
   const normalizedQuery = gameQuery.trim().toLowerCase();
-  const visibleGames = POPULAR_GAMES.filter((game) =>
+  const visibleGames = GAME_DIRECTORY.filter((game) =>
     !normalizedQuery || [game.name, game.shortName, game.id].some((value) => value.toLowerCase().includes(normalizedQuery))
   );
 

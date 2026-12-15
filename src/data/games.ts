@@ -464,3 +464,15 @@ export const POPULAR_GAMES: GameProfile[] = [
     compatibilityNote: 'TFT uses Riot account identity. Check your Riot ID and regional account settings; this tool does not verify live name availability.',
   },
 ];
+
+// Editorial display order only. Keep the API and existing game IDs stable.
+const featuredIds = ['roblox', 'fortnite', 'minecraft', 'xbox', 'psn', 'cod', 'valorant', 'steam', 'cs2'];
+export const FEATURED_GAMES = featuredIds.map(id => {
+  const game = POPULAR_GAMES.find(item => item.id === id);
+  if (!game) throw new Error(`Unknown featured game: ${id}`);
+  return game;
+});
+export const GAME_DIRECTORY = [
+  ...FEATURED_GAMES,
+  ...POPULAR_GAMES.filter(game => !featuredIds.includes(game.id)),
+];

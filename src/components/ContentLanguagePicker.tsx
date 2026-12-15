@@ -12,7 +12,7 @@ declare global {
 }
 
 export function ContentLanguagePicker({ onLanguageChange }: { onLanguageChange?: (language: string) => void }) {
-  const [language, setLanguage] = useState('global');
+  const [language, setLanguage] = useState('english');
 
   useEffect(() => {
     const init = () => {
@@ -21,8 +21,8 @@ export function ContentLanguagePicker({ onLanguageChange }: { onLanguageChange?:
       }
     };
     (window as Window & { tradivexGoogleTranslateInit?: () => void }).tradivexGoogleTranslateInit = init;
-    let savedLanguage = 'global';
-    try { savedLanguage = localStorage.getItem(STORAGE_KEY) || 'global'; } catch { /* private browsing */ }
+    let savedLanguage = 'english';
+    try { savedLanguage = localStorage.getItem(STORAGE_KEY) || 'english'; } catch { /* private browsing */ }
     const target = GOOGLE_LANGUAGES[savedLanguage] || 'en';
     if (target === 'en') return;
     document.cookie = `googtrans=/en/${target}; path=/`;

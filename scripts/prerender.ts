@@ -2,7 +2,7 @@ import { NAME_EXAMPLES } from '../src/data/name-examples';
 import fs from 'node:fs';
 import path from 'node:path';
 import { HOME_SEO, SITE_DISPLAY_NAME, SITE_NAME, getGameSeo, type GameNamingGuide } from '../src/data/game-seo';
-import { POPULAR_GAMES } from '../src/data/games';
+import { GAME_DIRECTORY, POPULAR_GAMES } from '../src/data/games';
 import { SITE_PAGES } from '../src/data/site-pages';
 import { TOURNAMENT_EVENTS, TOURNAMENT_NEWS } from '../src/data/tournament-data';
 import { TOURNAMENT_NEWS_SEO, TOURNAMENTS_SEO, getTournamentArticleSeo } from '../src/data/tournament-seo';
@@ -99,7 +99,7 @@ function landingMarkup(route: { slug: string; title: string; description: string
   const samples = game
     ? `<p>Try a ${escapeHtml(game.shortName)} name: ${NAME_EXAMPLES[game.id].map(escapeHtml).join(', ')}</p>`
     : '';
-  const links = (route.gameName ? POPULAR_GAMES.filter((game) => game.name !== route.gameName).slice(0, 8) : POPULAR_GAMES)
+  const links = (route.gameName ? GAME_DIRECTORY.filter((game) => game.name !== route.gameName).slice(0, 8) : GAME_DIRECTORY)
     .map((game) => `<a href="/${game.slug}">${escapeHtml(game.shortName)} name generator</a>`).join('');
   const howTo = `<section><h2>How to create a name</h2><ol><li>Enter a word, nickname or clan handle.</li><li>Choose a language and style that match your identity.</li><li>Copy the result and test it in the current game or platform client.</li></ol></section>`;
   const trustNote = route.gameName ? '' : `<section><h2>Built for real gaming profiles</h2><p>Tradivex GamingNameHub is a local name-idea tool. It does not check live username availability, access game accounts or claim affiliation with game publishers.</p></section>`;

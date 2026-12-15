@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { ArrowLeft, ChevronRight, Gamepad2, Mail, ShieldCheck } from 'lucide-react';
-import { POPULAR_GAMES } from '../data/games';
+import { GAME_DIRECTORY } from '../data/games';
 import { SITE_PAGES, type SitePageContent } from '../data/site-pages';
 import { SITE_NAME, SITE_SUFFIX, SITE_DISPLAY_NAME } from '../data/game-seo';
 import { applyStaticSeo } from '../lib/seo';
@@ -58,7 +58,7 @@ export function SitePage({ page }: SitePageProps) {
 
             {page.faqs && <section className="border-t border-slate-800 pt-8"><h2 className="font-gaming text-base font-bold text-white sm:text-lg">Answers</h2><div className="mt-4 space-y-3">{page.faqs.map((faq) => <details key={faq.question} className="rounded-xl border border-slate-800 bg-[#050811] px-4 py-3"><summary className="cursor-pointer list-none pr-6 text-sm font-semibold text-slate-100">{faq.question}</summary><p className="mt-3 text-sm leading-7 text-slate-300">{faq.answer}</p></details>)}</div></section>}
 
-            {page.slug === 'supported-games' && <section className="border-t border-slate-800 pt-8"><h2 className="font-gaming text-base font-bold text-white sm:text-lg">All game generators</h2><div className="mt-4 grid gap-3 sm:grid-cols-2">{POPULAR_GAMES.map((game) => <a key={game.id} href={`/${game.slug}`} className="group flex items-center justify-between rounded-xl border border-slate-800 bg-[#050811] px-4 py-3 text-sm text-slate-200 transition hover:border-amber-500/50 hover:bg-slate-900"><span>{game.name}</span><ChevronRight className="h-4 w-4 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-amber-400" /></a>)}</div></section>}
+            {page.slug === 'supported-games' && <section className="border-t border-slate-800 pt-8"><h2 className="font-gaming text-base font-bold text-white sm:text-lg">All game generators</h2><div className="mt-4 grid gap-3 sm:grid-cols-2">{GAME_DIRECTORY.map((game) => <a key={game.id} href={`/${game.slug}`} className="group flex items-center justify-between rounded-xl border border-slate-800 bg-[#050811] px-4 py-3 text-sm text-slate-200 transition hover:border-amber-500/50 hover:bg-slate-900"><span>{game.name}</span><ChevronRight className="h-4 w-4 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-amber-400" /></a>)}</div></section>}
           </div>
         </article>
       </main>

@@ -1,7 +1,7 @@
 import { NAME_EXAMPLES } from './data/name-examples';
 import React, { lazy, Suspense, useState, useEffect } from 'react';
 import { GameProfile, SavedNameItem } from './types';
-import { POPULAR_GAMES } from './data/games';
+import { FEATURED_GAMES } from './data/games';
 import { getGameBySlug, getGameSeo, HOME_SEO, SITE_DISPLAY_NAME, SITE_NAME, SITE_SUFFIX } from './data/game-seo';
 import { applySeo } from './lib/seo';
 import { getGameNameMode } from './lib/game-mode';
@@ -17,7 +17,7 @@ import { Toast } from './components/Toast';
 import { GameSeoSection } from './components/GameSeoSection';
 import { 
   Gamepad2, Sparkles, Shield, Trophy, Flame, 
-  HelpCircle, CheckCircle, Info, Star, Crosshair, Cpu 
+  HelpCircle, CheckCircle, Info, Star, Crosshair
 } from 'lucide-react';
 
 const BgmiNameStudio = lazy(() => import('./components/BgmiNameStudio').then((module) => ({ default: module.BgmiNameStudio })));
@@ -41,14 +41,14 @@ export default function App() {
   const [nameHistory, setNameHistory] = useState<string[]>([]);
   const [language, setLanguage] = useState<string>(() => {
     try {
-      return localStorage.getItem('gamingnamehub_language') || 'global';
+      return localStorage.getItem('gamingnamehub_language') || 'english';
     } catch {
-      return 'global';
+      return 'english';
     }
   });
-  const [selectedGame, setSelectedGame] = useState<GameProfile>(initialRouteGame || POPULAR_GAMES[0]);
+  const [selectedGame, setSelectedGame] = useState<GameProfile>(initialRouteGame || FEATURED_GAMES[0]);
   const [routeGameId, setRouteGameId] = useState<string | null>(initialRouteGame?.id || null);
-  const [onlyWorkingInGame, setOnlyWorkingInGame] = useState<boolean>(initialRouteGame ? getGameNameMode(initialRouteGame.id) === 'clean' : false);
+  const [onlyWorkingInGame, setOnlyWorkingInGame] = useState<boolean>(getGameNameMode((initialRouteGame ?? FEATURED_GAMES[0]).id) === 'clean');
   const [savedNames, setSavedNames] = useState<SavedNameItem[]>(() => {
     try {
       const saved = localStorage.getItem('nickzone_saved_names');
@@ -67,9 +67,9 @@ export default function App() {
   useEffect(() => {
     const handlePopState = () => {
       const nextGame = gameFromCurrentPath();
-      setSelectedGame(nextGame || POPULAR_GAMES[0]);
+      setSelectedGame(nextGame || FEATURED_GAMES[0]);
       setRouteGameId(nextGame?.id || null);
-      setOnlyWorkingInGame(nextGame ? getGameNameMode(nextGame.id) === 'clean' : false);
+      setOnlyWorkingInGame(getGameNameMode((nextGame ?? FEATURED_GAMES[0]).id) === 'clean');
       setActiveTab('generator');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -204,9 +204,9 @@ export default function App() {
 
   const handleHome = () => {
     if (window.location.pathname !== '/') window.history.pushState({}, '', '/');
-    setSelectedGame(POPULAR_GAMES[0]);
+    setSelectedGame(FEATURED_GAMES[0]);
     setRouteGameId(null);
-    setOnlyWorkingInGame(false);
+    setOnlyWorkingInGame(getGameNameMode(FEATURED_GAMES[0].id) === 'clean');
     setActiveTab('generator');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -268,8 +268,7 @@ export default function App() {
               setLanguage={setLanguage}
             />
 
-            {routeGameId && (
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
                 <span>Try a {selectedGame.shortName} name</span>
                 {NAME_EXAMPLES[selectedGame.id].map((name) => (
                   <button key={name} type="button"
@@ -281,8 +280,7 @@ export default function App() {
                     {name}
                   </button>
                 ))}
-              </div>
-            )}
+            </div>
 
             {routeGameId === 'bgmi' && selectedGame.id === 'bgmi' && (
               <BgmiNameStudio
@@ -391,59 +389,19 @@ export default function App() {
           </Suspense>
         )}
 
-        {/* Game Engine Compatibility & Quick Verification Guide */}
-        <section className="bg-[#080d1a] p-5 sm:p-6 rounded-2xl border border-slate-800/80 space-y-4 shadow-lg">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800/80 flex-wrap gap-2">
-            <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400">
-                <Cpu className="w-4 h-4" />
-              </div>
-              <div>
-                <h3 className="font-gaming font-bold text-sm sm:text-base text-white">
-                  Compatibility Audit & Rules Matrix
-                </h3>
-                <p className="text-[11px] text-slate-400">
-                  Byte limits and font compatibility overview for competitive game titles
-                </p>
-              </div>
+        {!routeGameId && (
+          <section aria-labelledby="platforms" className="space-y-4">
+            <h2 id="platforms" className="font-gaming text-lg font-bold text-white">Find a name for your platform</h2>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {FEATURED_GAMES.map(game => (
+                <a key={game.id} href={`/${game.slug}`} className="rounded-xl border border-slate-700 bg-slate-900 p-4 hover:border-amber-400">
+                  <span className="block font-bold text-amber-300">{getGameSeo(game).h1.split(' - ')[0]}</span>
+                  <span className="mt-2 block text-sm text-slate-300">{NAME_EXAMPLES[game.id].join(' · ')}</span>
+                </a>
+              ))}
             </div>
-            <span className="text-[11px] font-mono text-emerald-400 bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-800/50">
-              Source audit / test status
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-400 leading-relaxed">
-            <div className="p-3.5 rounded-xl bg-[#050811] border border-slate-800/80 space-y-1.5">
-              <h4 className="font-gaming font-bold text-amber-300 text-xs flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-                BGMI & PUBG Mobile
-              </h4>
-              <p className="text-[11px]">
-                Uses a <strong>14-character working limit</strong> in this tool. Common clan glyphs are marked as <strong>test recommended</strong> because support can vary by update and client.
-              </p>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-[#050811] border border-slate-800/80 space-y-1.5">
-              <h4 className="font-gaming font-bold text-red-400 text-xs flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-red-400"></span>
-                Free Fire & FF MAX
-              </h4>
-              <p className="text-[11px]">
-                Uses a <strong>12-character working limit</strong>. Whitespace and decorative Unicode may be rejected, so the clean-name mode is the conservative option.
-              </p>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-[#050811] border border-slate-800/80 space-y-1.5">
-              <h4 className="font-gaming font-bold text-cyan-400 text-xs flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-cyan-400"></span>
-                Valorant & Riot ID
-              </h4>
-              <p className="text-[11px]">
-                Uses a <strong>16-character display-name working limit</strong>. Clean Latin output is the conservative option; decorative glyphs still need a current Riot client test.
-              </p>
-            </div>
-          </div>
-        </section>
+          </section>
+        )}
         <GameSeoSection
           game={selectedGame}
           seo={routeGameId ? getGameSeo(selectedGame) : HOME_SEO}

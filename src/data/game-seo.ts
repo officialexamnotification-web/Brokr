@@ -107,14 +107,14 @@ const GAME_INTENTS: Record<string, string> = {
 
 export const HOME_SEO: GameSeoContent = {
   slug: '',
-  title: `Free Game Name Generator for ${POPULAR_GAMES.length} Games | Tradivex`,
-  description: 'Create gaming nicknames and clan tags for mobile, PC and console games. Choose a game for matching styles and character guidance, then copy and test your name.',
-  h1: 'Game Name Generator for Every Online Game',
-  intro: 'Create stylish gamer names, cool nicknames, clean gamertags and clan tags for the game you actually play. Choose a game first so the name style and character guidance match your platform.',
+  title: 'Gaming Username & Gamertag Generator | Tradivex',
+  description: 'Find a Roblox username, Fortnite name, Minecraft username, Xbox gamertag or PSN online ID. Try examples, edit your name and copy your favorites for free.',
+  h1: 'Gaming Username & Gamertag Generator',
+  intro: 'Start with a word your friends know you by. Try it as a Roblox username, a Fortnite name or an Xbox gamertag. Save a few options in this browser, then check availability on your platform.',
   features: ['Game-specific name ideas', 'Clean and stylish output modes', 'Unicode character counting', 'One-click copy and save'],
   faqs: [
-    { question: 'What games can I generate names for?', answer: 'Tradivex GamingNameHub supports popular mobile, PC, console and platform identities including BGMI, PUBG Mobile, Free Fire, Fortnite, Marvel Rivals, Arena of Valor, Teamfight Tactics, Roblox, Minecraft, Valorant, Call of Duty, Steam, Xbox and more.' },
-    { question: 'Are all decorative symbols guaranteed to work?', answer: 'No. Symbol support changes by game, platform and client update. Names are labelled conservatively and should be tested in the current rename or profile screen.' },
+    { question: 'What games can I generate names for?', answer: 'Choose from Roblox, Fortnite, Minecraft, Xbox, PlayStation, Call of Duty, Valorant, Steam, CS2, BGMI, PUBG Mobile, Free Fire and more.' },
+    { question: 'Are all decorative symbols guaranteed to work?', answer: 'No. Symbol support changes by game, platform and client update. Names are labeled conservatively and should be tested in the current rename or profile screen.' },
     { question: 'How do I choose a game-ready name?', answer: 'Select the exact game first, start with a clean readable result, check the character guidance, and test the final name in the current rename or profile screen.' },
   ],
 };

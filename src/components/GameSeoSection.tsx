@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowUpRight, CheckCircle2, FileText, ShieldCheck } from 'lucide-react';
 import { GameProfile } from '../types';
 import { GameSeoContent } from '../data/game-seo';
-import { POPULAR_GAMES } from '../data/games';
+import { GAME_DIRECTORY } from '../data/games';
 
 interface GameSeoSectionProps {
   game: GameProfile;
@@ -11,7 +11,7 @@ interface GameSeoSectionProps {
 }
 
 export const GameSeoSection: React.FC<GameSeoSectionProps> = ({ game, seo, isHome = false }) => {
-  const relatedGames = isHome ? POPULAR_GAMES : POPULAR_GAMES.filter((item) => item.id !== game.id).slice(0, 8);
+  const relatedGames = isHome ? GAME_DIRECTORY : GAME_DIRECTORY.filter((item) => item.id !== game.id).slice(0, 8);
 
   return (
     <section className="space-y-5 rounded-2xl border border-slate-800/80 bg-[#080d1a] p-5 shadow-lg sm:p-6">
