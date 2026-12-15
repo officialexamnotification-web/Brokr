@@ -1,5 +1,11 @@
 name: Refresh official gaming headlines
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/official-headlines.yml'
+      - 'scripts/refresh-headlines.mjs'
+      - 'scripts/verify-results.ts'
   schedule:
     - cron: '27 */6 * * *'
   workflow_dispatch:
@@ -20,10 +26,11 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: node scripts/refresh-headlines.mjs
-      - run: npm run lint && npm run build && node scripts/check-indexing.mjs
+      - run: node --import tsx scripts/verify-results.ts
+      - run: npm run validate:data && npm run lint && npm run build && node scripts/check-indexing.mjs
       - name: Publish changed headlines
         run: |
-          git add src/data/headlines.json public/sitemap.xml
+          git add src/data/headlines.json src/data/result-checks.json public/sitemap.xml
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -1,10 +1,31 @@
 [
   {
+    "gameId": "valorant",
+    "source": "VALORANT",
+    "title": "VCT Americas 2027 Kickoff: Everything You Need to Know",
+    "url": "https://valorantesports.com/en-us/news/vct-americas-2027-kickoff-everything-you-need-to-know",
+    "date": "2026-12-14T22:00:00.000Z"
+  },
+  {
     "gameId": "xbox",
     "source": "Xbox Wire",
     "title": "Judas – A Fresh Look at Ken Levine’s Next Game Coming to XBOX in 2027",
     "url": "https://news.xbox.com/en-us/2026/12/14/judas-fresh-look-ken-levine-next-game/",
     "date": "2026-12-14T22:00:00.000Z"
+  },
+  {
+    "gameId": "apex",
+    "source": "Apex Legends",
+    "title": "Apex Legends: Latest Update 12/14/2026",
+    "url": "https://store.steampowered.com/news/app/1172470/view/737064457493022649",
+    "date": "2026-12-14T19:24:05.000Z"
+  },
+  {
+    "gameId": "apex",
+    "source": "Apex Legends",
+    "title": "Apex Legends: Latest Update - 12/14/2026",
+    "url": "https://store.steampowered.com/news/app/1172470/view/737064457493022634",
+    "date": "2026-12-14T17:58:22.000Z"
   },
   {
     "gameId": "xbox",
@@ -42,6 +63,20 @@
     "date": "2026-12-14T13:00:11.000Z"
   },
   {
+    "gameId": "clash_of_clans",
+    "source": "App Store · US",
+    "date": "2026-12-14T10:47:47.000Z",
+    "title": "Clash of Clans · iOS version 19.32.21",
+    "url": "https://apps.apple.com/us/app/id529479190"
+  },
+  {
+    "gameId": "pubg_battlegrounds",
+    "source": "PUBG: Battlegrounds",
+    "title": "2027 PUBG Esports: New Competition, New Stories",
+    "url": "https://store.steampowered.com/news/app/578080/view/677391786182706855",
+    "date": "2026-12-13T08:08:14.000Z"
+  },
+  {
     "gameId": "xbox",
     "source": "Xbox Wire",
     "title": "Firefight Returns in a Free Update to Halo: Campaign Evolved &#124; Official XBOX Podcast",
@@ -56,11 +91,25 @@
     "date": "2026-12-12T19:02:20.000Z"
   },
   {
+    "gameId": "pubg_battlegrounds",
+    "source": "PUBG: Battlegrounds",
+    "title": "PGC 2026 Grand Finals Day 3 is LIVE!!",
+    "url": "https://store.steampowered.com/news/app/578080/view/677391786182706067",
+    "date": "2026-12-12T16:00:23.000Z"
+  },
+  {
     "gameId": "psn",
     "source": "PlayStation Blog",
     "title": "The music of Until Dawn 2: composer revealed, soundtrack detailed",
     "url": "https://blog.playstation.com/2026/12/11/the-music-of-until-dawn-2-composer-revealed-soundtrack-detailed/",
     "date": "2026-12-12T04:08:37.000Z"
+  },
+  {
+    "gameId": "among_us",
+    "source": "Among Us",
+    "title": "Bean In Review - 2026 Recap",
+    "url": "https://store.steampowered.com/news/app/945360/view/706665159038337030",
+    "date": "2026-12-11T21:00:24.000Z"
   },
   {
     "gameId": "xbox",
@@ -75,6 +124,13 @@
     "title": "TMNT Shine Under Asphalt’s Spotlight",
     "url": "https://news.xbox.com/en-us/2026/12/11/tmnt-shine-under-asphalts-spotlight/",
     "date": "2026-12-11T18:30:00.000Z"
+  },
+  {
+    "gameId": "valorant",
+    "source": "VALORANT",
+    "title": "VERIZON VALORANT GAME CHANGERS NA  2027 ANNOUNCEMENT:  EVERY DETAIL YOU NEED TO KNOW  FOR THE 2027 SEASON",
+    "url": "https://valorantesports.com/en-us/news/verizon-valorant-game-changers-na-2027-announcement-every-detail-you-need-to-know-for-the-2027-season",
+    "date": "2026-12-11T18:00:00.000Z"
   },
   {
     "gameId": "xbox",
@@ -98,6 +154,20 @@
     "date": "2026-12-11T17:00:00.000Z"
   },
   {
+    "gameId": "pubg_battlegrounds",
+    "source": "PUBG: Battlegrounds",
+    "title": "PGC 2026 Grand Finals Day 2 is LIVE!!",
+    "url": "https://store.steampowered.com/news/app/578080/view/677391786182706065",
+    "date": "2026-12-11T15:09:24.000Z"
+  },
+  {
+    "gameId": "gta_online",
+    "source": "GTA Online",
+    "title": "GTA+ Members Can Claim a Supercar and More in GTA Online",
+    "url": "https://store.steampowered.com/news/app/3240220/view/689776572217951264",
+    "date": "2026-12-11T11:51:43.000Z"
+  },
+  {
     "gameId": "psn",
     "source": "PlayStation Blog",
     "title": "The Game Awards 2026 highlights: 32 games coming to PlayStation",
@@ -112,11 +182,74 @@
     "date": "2026-12-11T04:44:32.000Z"
   },
   {
+    "gameId": "valorant",
+    "source": "VALORANT",
+    "title": "Watch The OPERATION NIGHTFALL Trailer and Claim a New Player Card",
+    "url": "https://playvalorant.com/en-us/news/game-updates/watch-the-operation-nightfall-trailer-and-claim-a-new-player-card",
+    "date": "2026-12-11T04:00:00.000Z"
+  },
+  {
     "gameId": "psn",
     "source": "PlayStation Blog",
     "title": "God of War Laufey’s new Story Trailer showcases Faye’s deadly magic",
     "url": "https://blog.playstation.com/2026/12/10/god-of-war-laufeys-new-story-trailer-showcases-fayes-deadly-magic/",
     "date": "2026-12-11T02:22:13.000Z"
+  },
+  {
+    "gameId": "league",
+    "source": "League of Legends",
+    "title": "LCS 2027 Split 1 Updates",
+    "url": "https://lolesports.com/en-us/news/lcs-2027-split-1-updates",
+    "date": "2026-12-11T02:00:00.000Z"
+  },
+  {
+    "gameId": "apex",
+    "source": "Apex Legends",
+    "title": "Apex Legends: Latest Update 12/10/2026",
+    "url": "https://store.steampowered.com/news/app/1172470/view/737064457493021320",
+    "date": "2026-12-11T00:55:30.000Z"
+  },
+  {
+    "gameId": "valorant",
+    "source": "VALORANT",
+    "title": "Introducing NA Opens 2027: Your Path to VCT Americas",
+    "url": "https://valorantesports.com/en-us/news/introducing-na-opens-2027-your-path-to-vct-americas",
+    "date": "2026-12-10T18:00:00.000Z"
+  },
+  {
+    "gameId": "stumble_guys",
+    "source": "App Store · US",
+    "date": "2026-12-10T14:24:05.000Z",
+    "title": "Stumble Guys · iOS version 0.105.5",
+    "url": "https://apps.apple.com/us/app/id1541153375"
+  },
+  {
+    "gameId": "marvel_rivals",
+    "source": "Marvel Rivals",
+    "title": "Season 11.5: Dracula Joins the Roster // Dev Vision Vol. 24 | Marvel Rivals",
+    "url": "https://store.steampowered.com/news/app/2767030/view/699909759597281351",
+    "date": "2026-12-10T10:14:01.000Z"
+  },
+  {
+    "gameId": "marvel_rivals",
+    "source": "Marvel Rivals",
+    "title": "Marvel Rivals Version 20261211 Patch Notes - Season 11.5 Begins!",
+    "url": "https://store.steampowered.com/news/app/2767030/view/703286737531571573",
+    "date": "2026-12-10T10:13:42.000Z"
+  },
+  {
+    "gameId": "marvel_rivals",
+    "source": "Marvel Rivals",
+    "title": "Marvel Rivals Version 20261211 Balance Post",
+    "url": "https://store.steampowered.com/news/app/2767030/view/699909759597281349",
+    "date": "2026-12-10T10:13:25.000Z"
+  },
+  {
+    "gameId": "roblox",
+    "source": "App Store · US",
+    "date": "2026-12-09T23:29:20.000Z",
+    "title": "Roblox · iOS version 2.750.2040",
+    "url": "https://apps.apple.com/us/app/id431946152"
   },
   {
     "gameId": "dota2",
@@ -126,11 +259,88 @@
     "date": "2026-12-09T22:08:52.000Z"
   },
   {
+    "gameId": "apex",
+    "source": "Apex Legends",
+    "title": "Apex Legends: Latest Update - 12/09/2026",
+    "url": "https://store.steampowered.com/news/app/1172470/view/708916870625886401",
+    "date": "2026-12-09T21:08:35.000Z"
+  },
+  {
+    "gameId": "fortnite",
+    "source": "App Store · US",
+    "date": "2026-12-09T13:03:34.000Z",
+    "title": "Fortnite · iOS version 44.00.1",
+    "url": "https://apps.apple.com/us/app/id6483539426"
+  },
+  {
+    "gameId": "pubg_battlegrounds",
+    "source": "PUBG: Battlegrounds",
+    "title": "PUBG: BATTLEGROUNDS Weekly Bans Notice (11/30~12/6)",
+    "url": "https://store.steampowered.com/news/app/578080/view/677391673244778518",
+    "date": "2026-12-09T07:00:42.000Z"
+  },
+  {
+    "gameId": "valorant",
+    "source": "VALORANT",
+    "title": "The Full 2027 VCT Season Format",
+    "url": "https://valorantesports.com/en-us/news/the-full-2027-vct-season-format",
+    "date": "2026-12-08T22:00:00.000Z"
+  },
+  {
+    "gameId": "overwatch",
+    "source": "Overwatch",
+    "title": "Welcome to Winter Wanderland",
+    "url": "https://store.steampowered.com/news/app/2357570/view/678516281836568619",
+    "date": "2026-12-08T21:38:45.000Z"
+  },
+  {
+    "gameId": "overwatch",
+    "source": "Overwatch",
+    "title": "Shot in the Dark | Hudson Hero Trailer",
+    "url": "https://store.steampowered.com/news/app/2357570/view/678516304865397861",
+    "date": "2026-12-08T21:38:02.000Z"
+  },
+  {
+    "gameId": "apex",
+    "source": "Apex Legends",
+    "title": "Apex Legends™: Winter Express Event",
+    "url": "https://store.steampowered.com/news/app/1172470/view/680768739393670803",
+    "date": "2026-12-08T21:29:27.000Z"
+  },
+  {
+    "gameId": "overwatch",
+    "source": "Overwatch",
+    "title": "Overwatch Reign of Talon - Season 6: Chasing Shadows Now Live",
+    "url": "https://store.steampowered.com/news/app/2357570/view/678516939583130275",
+    "date": "2026-12-08T19:05:09.000Z"
+  },
+  {
+    "gameId": "league",
+    "source": "League of Legends",
+    "title": "League of Legends Patch 26.24 Notes",
+    "url": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-24-notes",
+    "date": "2026-12-08T19:00:00.000Z"
+  },
+  {
+    "gameId": "among_us",
+    "source": "Among Us",
+    "title": "Avatar: The Last Airbender x Among Us Is Out Now!",
+    "url": "https://store.steampowered.com/news/app/945360/view/671760905424341689",
+    "date": "2026-12-08T18:00:06.000Z"
+  },
+  {
     "gameId": "cs2",
     "source": "Counter-Strike 2",
     "title": "Playoffs at the PGL Singapore Major",
     "url": "https://store.steampowered.com/news/app/730/view/694279538276829775",
     "date": "2026-12-08T17:21:42.000Z"
+  },
+  {
+    "gameId": "minecraft",
+    "source": "App Store · US",
+    "date": "2026-12-08T16:47:24.000Z",
+    "title": "Minecraft: Play with Friends! · iOS version 26.70",
+    "url": "https://apps.apple.com/us/app/id479516143"
   },
   {
     "gameId": "dota2",
@@ -140,11 +350,186 @@
     "date": "2026-12-07T23:52:43.000Z"
   },
   {
+    "gameId": "apex",
+    "source": "Apex Legends",
+    "title": "Drop into the cold zone in style",
+    "url": "https://store.steampowered.com/news/app/1172470/view/680768739393669874",
+    "date": "2026-12-07T19:13:15.000Z"
+  },
+  {
+    "gameId": "pubg_battlegrounds",
+    "source": "PUBG: Battlegrounds",
+    "title": "PGC 2026: Grand Finals Participants Revealed!",
+    "url": "https://store.steampowered.com/news/app/578080/view/719049336226318775",
+    "date": "2026-12-07T16:02:42.000Z"
+  },
+  {
+    "gameId": "valorant",
+    "source": "VALORANT",
+    "title": "VALORANT Champions Tour: Season Awards!",
+    "url": "https://valorantesports.com/en-us/news/valorant-champions-tour-season-awards-2026",
+    "date": "2026-12-07T14:00:00.000Z"
+  },
+  {
+    "gameId": "pubg_battlegrounds",
+    "source": "PUBG: Battlegrounds",
+    "title": "PGC 2026: Survival Stage Day 5 is LIVE!",
+    "url": "https://store.steampowered.com/news/app/578080/view/719049336226318132",
+    "date": "2026-12-06T10:09:16.000Z"
+  },
+  {
+    "gameId": "pubg_battlegrounds",
+    "source": "PUBG: Battlegrounds",
+    "title": "PGC 2026: Survival Stage Day 4 is LIVE!",
+    "url": "https://store.steampowered.com/news/app/578080/view/719049336226317972",
+    "date": "2026-12-05T08:00:17.000Z"
+  },
+  {
+    "gameId": "gta_online",
+    "source": "GTA Online",
+    "title": "Enjoy the Holidays in GTA Online with a Free Maibatsu MonstroCiti",
+    "url": "https://store.steampowered.com/news/app/3240220/view/696531338090513531",
+    "date": "2026-12-04T10:40:19.000Z"
+  },
+  {
+    "gameId": "pubg_battlegrounds",
+    "source": "PUBG: Battlegrounds",
+    "title": "PGC 2026: Survival Stage Day 3 is LIVE!",
+    "url": "https://store.steampowered.com/news/app/578080/view/719049336226317188",
+    "date": "2026-12-03T20:58:47.000Z"
+  },
+  {
+    "gameId": "apex",
+    "source": "Apex Legends",
+    "title": "Apex Legends™ Winter Express Event Trailer",
+    "url": "https://store.steampowered.com/news/app/1172470/view/680768739393667751",
+    "date": "2026-12-03T16:12:03.000Z"
+  },
+  {
+    "gameId": "teamfight_tactics",
+    "source": "Teamfight Tactics",
+    "title": "Convergence Fest: Everything You Need to Know",
+    "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/esports/convergence-fest-everything-you-need-to-know",
+    "date": "2026-12-03T16:00:00.000Z"
+  },
+  {
+    "gameId": "cod",
+    "source": "Call of Duty",
+    "title": "Call of Duty: Modern Warfare 4 Season 1 Reloaded Patch Notes",
+    "url": "https://store.steampowered.com/news/app/1938090/view/717923436320522893",
+    "date": "2026-12-03T15:14:53.000Z"
+  },
+  {
+    "gameId": "rainbow_six",
+    "source": "Rainbow Six Siege",
+    "title": "[REPLAY] Check out Doc's new Healing Gadget in Operation Vital Signal",
+    "url": "https://store.steampowered.com/news/app/359550/view/678516939583128103",
+    "date": "2026-12-03T08:52:58.000Z"
+  },
+  {
+    "gameId": "marvel_rivals",
+    "source": "Marvel Rivals",
+    "title": "Marvel Rivals Version 20261203 Patch Notes",
+    "url": "https://store.steampowered.com/news/app/2767030/view/703286737531568682",
+    "date": "2026-12-03T08:22:58.000Z"
+  },
+  {
     "gameId": "dota2",
     "source": "Dota 2",
     "title": "The Dark Carnival Returns: Cosmic Chaos is Here",
     "url": "https://store.steampowered.com/news/app/570/view/689775303935921243",
     "date": "2026-12-03T00:25:01.000Z"
+  },
+  {
+    "gameId": "cod",
+    "source": "Call of Duty",
+    "title": "Call of Duty: Warzone Season 1 Reloaded Patch Notes",
+    "url": "https://store.steampowered.com/news/app/1938090/view/717923436320522602",
+    "date": "2026-12-02T19:12:42.000Z"
+  },
+  {
+    "gameId": "teamfight_tactics",
+    "source": "Teamfight Tactics",
+    "title": "Compete in the Prismatic Tour!",
+    "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/esports/compete-in-the-prismatic-tour",
+    "date": "2026-12-02T15:00:00.000Z"
+  },
+  {
+    "gameId": "valorant",
+    "source": "VALORANT",
+    "title": "VCT Kickoff Draws are Coming to Red Bull Home Ground!",
+    "url": "https://valorantesports.com/en-us/news/vct-kickoff-draws-are-coming-to-red-bull-homegrounds",
+    "date": "2026-12-02T14:00:00.000Z"
+  },
+  {
+    "gameId": "overwatch",
+    "source": "Overwatch",
+    "title": "OWCS World Finals | Guangzhou 2026",
+    "url": "https://store.steampowered.com/news/app/2357570/view/678516304865397688",
+    "date": "2026-12-02T02:25:15.000Z"
+  },
+  {
+    "gameId": "teamfight_tactics",
+    "source": "Teamfight Tactics",
+    "title": "Teamfight Tactics patch 19.1",
+    "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1",
+    "date": "2026-12-01T19:00:00.000Z"
+  },
+  {
+    "gameId": "apex",
+    "source": "Apex Legends",
+    "title": "Upcoming Matchmaking Test - 12/01/2026",
+    "url": "https://store.steampowered.com/news/app/1172470/view/680768104678034649",
+    "date": "2026-12-01T18:26:31.000Z"
+  },
+  {
+    "gameId": "cod",
+    "source": "Call of Duty",
+    "title": "Call of Duty: Modern Warfare 4 and Warzone - Season 1 Reloaded",
+    "url": "https://store.steampowered.com/news/app/1938090/view/717922801603840793",
+    "date": "2026-12-01T18:04:28.000Z"
+  },
+  {
+    "gameId": "teamfight_tactics",
+    "source": "Teamfight Tactics",
+    "title": "Dev TFT: Enchanted Wilds Reviewed",
+    "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/dev/dev-tft-enchanted-wilds-reviewed",
+    "date": "2026-12-01T17:30:00.000Z"
+  },
+  {
+    "gameId": "rainbow_six",
+    "source": "Rainbow Six Siege",
+    "title": "Operation Vital Signal Is Live",
+    "url": "https://store.steampowered.com/news/app/359550/view/678515671123887649",
+    "date": "2026-12-01T16:00:33.000Z"
+  },
+  {
+    "gameId": "valorant",
+    "source": "VALORANT",
+    "title": "Masters Seoul: Live Audience and Ticket Sale Information",
+    "url": "https://valorantesports.com/en-us/news/masters-seoul-live-audience-and-ticket-sale-information",
+    "date": "2026-12-01T16:00:00.000Z"
+  },
+  {
+    "gameId": "clash_royale",
+    "source": "App Store · US",
+    "date": "2026-12-01T08:05:31.000Z",
+    "title": "Clash Royale · iOS version 17.456.261206",
+    "url": "https://apps.apple.com/us/app/id1053012308"
+  },
+  {
+    "gameId": "steam",
+    "source": "Steam",
+    "title": "Black Friday discounts abound!",
+    "url": "https://store.steampowered.com/news/app/593110/view/685271681278672904",
+    "date": "2026-11-26T18:20:05.000Z"
+  },
+  {
+    "gameId": "marvel_rivals",
+    "source": "Marvel Rivals",
+    "title": "Marvel Rivals Version 20261126 Patch Notes",
+    "url": "https://store.steampowered.com/news/app/2767030/view/703286102818030278",
+    "date": "2026-11-26T10:14:05.000Z"
   },
   {
     "gameId": "dota2",
@@ -154,11 +539,74 @@
     "date": "2026-11-24T23:39:04.000Z"
   },
   {
+    "gameId": "teamfight_tactics",
+    "source": "Teamfight Tactics",
+    "title": "6 Questions with Myyz, the Enchanted Wilds Champion",
+    "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/esports/6-questions-with-myyz-the-enchanted-wilds-champion",
+    "date": "2026-11-24T15:00:00.000Z"
+  },
+  {
+    "gameId": "brawl_stars",
+    "source": "App Store · US",
+    "date": "2026-11-24T08:51:42.000Z",
+    "title": "Brawl Stars · iOS version 70.888",
+    "url": "https://apps.apple.com/us/app/id1229016807"
+  },
+  {
     "gameId": "cs2",
     "source": "Counter-Strike 2",
     "title": "Counter-Strike 2 Update",
     "url": "https://store.steampowered.com/news/app/730/view/694278269818635488",
     "date": "2026-11-23T23:02:07.000Z"
+  },
+  {
+    "gameId": "steam",
+    "source": "Steam",
+    "title": "More Steam Community Market Updates",
+    "url": "https://store.steampowered.com/news/app/593110/view/678515036155545443",
+    "date": "2026-11-23T22:26:31.000Z"
+  },
+  {
+    "gameId": "among_us",
+    "source": "Among Us",
+    "title": "Nominate Among Us for Labor of Love! ❤",
+    "url": "https://store.steampowered.com/news/app/945360/view/671760271681783048",
+    "date": "2026-11-23T21:54:32.000Z"
+  },
+  {
+    "gameId": "among_us",
+    "source": "Among Us",
+    "title": "Behind The Beans - Influencer",
+    "url": "https://store.steampowered.com/news/app/945360/view/704410826122986105",
+    "date": "2026-11-23T21:00:56.000Z"
+  },
+  {
+    "gameId": "steam",
+    "source": "Steam",
+    "title": "Nominations are open for the 2026 Steam Awards!",
+    "url": "https://store.steampowered.com/news/app/593110/view/685271070563893997",
+    "date": "2026-11-23T18:13:45.000Z"
+  },
+  {
+    "gameId": "teamfight_tactics",
+    "source": "Teamfight Tactics",
+    "title": "Compete Alongside the TFT Vegas Open in the Tactician’s Gauntlet",
+    "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/esports/compete-alongside-the-tft-vegas-open-in-the-tacticians-gauntlet",
+    "date": "2026-11-23T18:00:00.000Z"
+  },
+  {
+    "gameId": "overwatch",
+    "source": "Overwatch",
+    "title": "Junkrat's Lootbox Hunt",
+    "url": "https://store.steampowered.com/news/app/2357570/view/717919626870135450",
+    "date": "2026-11-19T19:00:32.000Z"
+  },
+  {
+    "gameId": "marvel_rivals",
+    "source": "Marvel Rivals",
+    "title": "Marvel Rivals Version 20261119 Patch Notes",
+    "url": "https://store.steampowered.com/news/app/2767030/view/703285469074424209",
+    "date": "2026-11-19T09:20:25.000Z"
   },
   {
     "gameId": "cs2",
@@ -175,6 +623,13 @@
     "date": "2026-11-18T20:00:46.000Z"
   },
   {
+    "gameId": "bgmi",
+    "source": "App Store · IN",
+    "date": "2026-11-18T06:04:49.000Z",
+    "title": "BATTLEGROUNDS MOBILE INDIA · iOS version 4.7.0",
+    "url": "https://apps.apple.com/in/app/id1526436837"
+  },
+  {
     "gameId": "cs2",
     "source": "Counter-Strike 2",
     "title": "Counter-Strike 2 Update",
@@ -189,11 +644,137 @@
     "date": "2026-11-17T23:38:40.000Z"
   },
   {
+    "gameId": "league",
+    "source": "League of Legends",
+    "title": "League of Legends Patch 26.23 Notes",
+    "url": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes",
+    "date": "2026-11-17T19:00:00.000Z"
+  },
+  {
+    "gameId": "rainbow_six",
+    "source": "Rainbow Six Siege",
+    "title": "Y11S4 DESIGNER'S NOTES",
+    "url": "https://store.steampowered.com/news/app/359550/view/684144535690807460",
+    "date": "2026-11-17T17:13:58.000Z"
+  },
+  {
+    "gameId": "steam",
+    "source": "Steam",
+    "title": "Steam Auto-Battler RPG Fest",
+    "url": "https://store.steampowered.com/news/app/593110/view/678515036155544042",
+    "date": "2026-11-16T18:11:31.000Z"
+  },
+  {
+    "gameId": "league",
+    "source": "League of Legends",
+    "title": "TL;DW: Season 1 2027 Dev Update",
+    "url": "https://www.leagueoflegends.com/en-us/news/dev/tldw-season-1-2027-dev-update---lol-website-article-lollol27-s1225r001",
+    "date": "2026-11-16T16:00:00.000Z"
+  },
+  {
+    "gameId": "rainbow_six",
+    "source": "Rainbow Six Siege",
+    "title": "Operation Vital Signal Revealed",
+    "url": "https://store.steampowered.com/news/app/359550/view/684144535690805611",
+    "date": "2026-11-15T16:00:28.000Z"
+  },
+  {
+    "gameId": "marvel_rivals",
+    "source": "Marvel Rivals",
+    "title": "Marvel Rivals Version 20261113 Patch Notes - Season 11 Arrives",
+    "url": "https://store.steampowered.com/news/app/2767030/view/703284306606293379",
+    "date": "2026-11-12T09:44:14.000Z"
+  },
+  {
+    "gameId": "marvel_rivals",
+    "source": "Marvel Rivals",
+    "title": "Season 11: Doomsday // Dev Vision Vol. 23 | Marvel Rivals",
+    "url": "https://store.steampowered.com/news/app/2767030/view/695403626868244545",
+    "date": "2026-11-12T09:43:52.000Z"
+  },
+  {
+    "gameId": "pubg",
+    "source": "App Store · US",
+    "date": "2026-11-12T08:07:38.000Z",
+    "title": "PUBG MOBILE · iOS version 4.7.0",
+    "url": "https://apps.apple.com/us/app/id1330123889"
+  },
+  {
     "gameId": "cs2",
     "source": "Counter-Strike 2",
     "title": "Counter-Strike 2 Update",
     "url": "https://store.steampowered.com/news/app/730/view/687522235410284761",
     "date": "2026-11-11T23:03:20.000Z"
+  },
+  {
+    "gameId": "steam",
+    "source": "Steam",
+    "title": "Steam Achievement Sets — Now Available to Everyone",
+    "url": "https://store.steampowered.com/news/app/593110/view/685269908095762671",
+    "date": "2026-11-11T21:58:18.000Z"
+  },
+  {
+    "gameId": "steam",
+    "source": "Steam",
+    "title": "Steam Client Update - November 11th",
+    "url": "https://store.steampowered.com/news/app/593110/view/678515036155543747",
+    "date": "2026-11-11T21:58:00.000Z"
+  },
+  {
+    "gameId": "cod",
+    "source": "Call of Duty",
+    "title": "Answer the Call This Veterans Day",
+    "url": "https://store.steampowered.com/news/app/1938090/view/671759636714488018",
+    "date": "2026-11-11T21:07:23.000Z"
+  },
+  {
+    "gameId": "overwatch",
+    "source": "Overwatch",
+    "title": "Black Friday Savings Are Here",
+    "url": "https://store.steampowered.com/news/app/2357570/view/678514508654706872",
+    "date": "2026-11-11T19:57:08.000Z"
+  },
+  {
+    "gameId": "mobile_legends",
+    "source": "App Store · US",
+    "date": "2026-11-11T04:40:48.000Z",
+    "title": "Mobile Legends: Bang Bang.US · iOS version 2.2.23.1235.1",
+    "url": "https://apps.apple.com/us/app/id6741568655"
+  },
+  {
+    "gameId": "steam",
+    "source": "Steam",
+    "title": "Steam Deck Framerate",
+    "url": "https://store.steampowered.com/news/app/593110/view/685269801333948419",
+    "date": "2026-11-10T00:38:00.000Z"
+  },
+  {
+    "gameId": "rainbow_six",
+    "source": "Rainbow Six Siege",
+    "title": "Year 11 Season 4 Reveal Incoming",
+    "url": "https://store.steampowered.com/news/app/359550/view/678514508654707034",
+    "date": "2026-11-09T14:00:34.000Z"
+  },
+  {
+    "gameId": "cod",
+    "source": "Call of Duty",
+    "title": "The DMZ Free Trial begins Now! PLAY DMZ FOR FREE UNTIL NOV 11 AT 10AM PT",
+    "url": "https://store.steampowered.com/news/app/1938090/view/717921005394198937",
+    "date": "2026-11-06T19:53:04.000Z"
+  },
+  {
+    "gameId": "gta_online",
+    "source": "GTA Online",
+    "title": "Take Down the Kortz Center and More High-Value Targets in The Heist Event",
+    "url": "https://store.steampowered.com/news/app/3240220/view/696528907166286115",
+    "date": "2026-11-06T10:32:26.000Z"
+  },
+  {
+    "gameId": "cod",
+    "source": "Call of Duty",
+    "title": "Modern Warfare 4 Season 1 Battle Pass System, BlackCell, and New Store Bundles",
+    "url": "https://store.steampowered.com/news/app/1938090/view/717920898634482445",
+    "date": "2026-11-05T19:01:23.000Z"
   },
   {
     "gameId": "cs2",
@@ -203,11 +784,172 @@
     "date": "2026-11-05T00:54:07.000Z"
   },
   {
+    "gameId": "genshin",
+    "source": "App Store · US",
+    "date": "2026-11-03T21:45:16.000Z",
+    "title": "Genshin Impact · iOS version 7.2.0",
+    "url": "https://apps.apple.com/us/app/id1517783697"
+  },
+  {
+    "gameId": "overwatch",
+    "source": "Overwatch",
+    "title": "Taking Reign",
+    "url": "https://store.steampowered.com/news/app/2357570/view/717919626870135444",
+    "date": "2026-11-03T21:00:47.000Z"
+  },
+  {
+    "gameId": "overwatch",
+    "source": "Overwatch",
+    "title": "Excavation Initiative",
+    "url": "https://store.steampowered.com/news/app/2357570/view/717919626870135448",
+    "date": "2026-11-03T20:00:44.000Z"
+  },
+  {
+    "gameId": "cod",
+    "source": "Call of Duty",
+    "title": "Call of Duty: Warzone Season 1: Everything You Need to Know",
+    "url": "https://store.steampowered.com/news/app/1938090/view/717920261052041976",
+    "date": "2026-11-02T18:04:54.000Z"
+  },
+  {
+    "gameId": "rainbow_six",
+    "source": "Rainbow Six Siege",
+    "title": "COMMUNITY CHECKPOINT #6: Y11S3.3 UPDATES",
+    "url": "https://store.steampowered.com/news/app/359550/view/678513764320938898",
+    "date": "2026-11-02T17:51:52.000Z"
+  },
+  {
+    "gameId": "destiny2",
+    "source": "Destiny 2",
+    "title": "Bungie Community Update – October 2026",
+    "url": "https://store.steampowered.com/news/app/1085660/view/694276363007296009",
+    "date": "2026-10-29T16:00:32.000Z"
+  },
+  {
+    "gameId": "cod",
+    "source": "Call of Duty",
+    "title": "Call of Duty: Modern Warfare 4 and Warzone - Season 1",
+    "url": "https://store.steampowered.com/news/app/1938090/view/677387230220656499",
+    "date": "2026-10-28T17:04:51.000Z"
+  },
+  {
+    "gameId": "rainbow_six",
+    "source": "Rainbow Six Siege",
+    "title": "Osaka Major Starts November 6: Rewards & Esports Action",
+    "url": "https://store.steampowered.com/news/app/359550/view/684141995253302027",
+    "date": "2026-10-27T15:30:26.000Z"
+  },
+  {
+    "gameId": "steam",
+    "source": "Steam",
+    "title": "BOO! Steam Scream FIVE is ready to freak you out",
+    "url": "https://store.steampowered.com/news/app/593110/view/686394429475394171",
+    "date": "2026-10-26T17:40:10.000Z"
+  },
+  {
+    "gameId": "rainbow_six",
+    "source": "Rainbow Six Siege",
+    "title": "DESIGNER'S NOTES: Y11S3 MID-SEASON UPDATE",
+    "url": "https://store.steampowered.com/news/app/359550/view/684141995253301601",
+    "date": "2026-10-15T13:30:03.000Z"
+  },
+  {
     "gameId": "dota2",
     "source": "Dota 2",
     "title": "Inside the Trove of Terror",
     "url": "https://store.steampowered.com/news/app/570/view/681888927386174386",
     "date": "2026-10-07T00:22:41.000Z"
+  },
+  {
+    "gameId": "gta_online",
+    "source": "GTA Online",
+    "title": "Experience Halloween Thrills All Throughout October in GTA Online",
+    "url": "https://store.steampowered.com/news/app/3240220/view/677385327761950998",
+    "date": "2026-10-05T15:23:38.000Z"
+  },
+  {
+    "gameId": "among_us",
+    "source": "Among Us",
+    "title": "Impostor Month Begins!",
+    "url": "https://store.steampowered.com/news/app/945360/view/714539392537986439",
+    "date": "2026-10-01T17:06:56.000Z"
+  },
+  {
+    "gameId": "ea_fc",
+    "source": "EA Sports FC",
+    "title": "The talk on the terraces",
+    "url": "https://store.steampowered.com/news/app/3405690/view/668378128507207886",
+    "date": "2026-10-01T12:07:44.000Z"
+  },
+  {
+    "gameId": "among_us",
+    "source": "Among Us",
+    "title": "New Ghost Crewmate Role: The Influencer! | Emergency Meeting #44",
+    "url": "https://store.steampowered.com/news/app/945360/view/674005091200532777",
+    "date": "2026-09-29T17:03:20.000Z"
+  },
+  {
+    "gameId": "arena_of_valor",
+    "source": "App Store · US",
+    "date": "2026-09-29T08:41:29.000Z",
+    "title": "Arena of Valor · iOS version 1.64.1.7",
+    "url": "https://apps.apple.com/us/app/id1150318642"
+  },
+  {
+    "gameId": "ea_fc",
+    "source": "EA Sports FC",
+    "title": "EA SPORTS FC™ 27 is available now",
+    "url": "https://store.steampowered.com/news/app/3405690/view/708909893000627702",
+    "date": "2026-09-25T10:34:23.000Z"
+  },
+  {
+    "gameId": "honor_of_kings",
+    "source": "App Store · US",
+    "date": "2026-09-22T23:33:21.000Z",
+    "title": "Honor of Kings · iOS version 12.1.1.1",
+    "url": "https://apps.apple.com/us/app/id1619254071"
+  },
+  {
+    "gameId": "rocket_league",
+    "source": "Rocket League",
+    "title": "Rocket League S24 Patch Notes v2.76",
+    "url": "https://store.steampowered.com/news/app/252950/view/667251596450594821",
+    "date": "2026-09-22T23:15:03.000Z"
+  },
+  {
+    "gameId": "ea_fc",
+    "source": "EA Sports FC",
+    "title": "Try EA SPORTS FC™ 27 now with EA Play",
+    "url": "https://store.steampowered.com/news/app/3405690/view/704405656884478916",
+    "date": "2026-09-22T14:18:44.000Z"
+  },
+  {
+    "gameId": "rocket_league",
+    "source": "Rocket League",
+    "title": "Rocket League Heads to the Streets in Season 24",
+    "url": "https://store.steampowered.com/news/app/252950/view/685265358467105400",
+    "date": "2026-09-18T17:44:43.000Z"
+  },
+  {
+    "gameId": "ea_fc",
+    "source": "EA Sports FC",
+    "title": "Play EA SPORTS FC™ 27 Ultimate Edition now",
+    "url": "https://store.steampowered.com/news/app/3405690/view/704405656884478403",
+    "date": "2026-09-18T15:14:19.000Z"
+  },
+  {
+    "gameId": "ea_fc",
+    "source": "EA Sports FC",
+    "title": "Step into The Grounds",
+    "url": "https://store.steampowered.com/news/app/3405690/view/704405656884478088",
+    "date": "2026-09-16T14:52:03.000Z"
+  },
+  {
+    "gameId": "freefire",
+    "source": "App Store · US",
+    "date": "2026-09-16T03:30:15.000Z",
+    "title": "Free Fire x NARUTO SHIPPUDEN · iOS version 1.132.1",
+    "url": "https://apps.apple.com/us/app/id1300146617"
   },
   {
     "gameId": "dota2",
@@ -217,10 +959,164 @@
     "date": "2026-09-15T18:44:25.000Z"
   },
   {
+    "gameId": "gta_online",
+    "source": "GTA Online",
+    "title": "Compete Across Entrepreneurial Endeavors in the Business Rivalries Event",
+    "url": "https://store.steampowered.com/news/app/3240220/view/704405023135629429",
+    "date": "2026-09-10T14:11:27.000Z"
+  },
+  {
+    "gameId": "ea_fc",
+    "source": "EA Sports FC",
+    "title": "It's 99 Day in EA SPORTS FC 26!",
+    "url": "https://store.steampowered.com/news/app/3405690/view/697649623690379374",
+    "date": "2026-09-09T17:06:48.000Z"
+  },
+  {
+    "gameId": "among_us",
+    "source": "Among Us",
+    "title": "Behind the Beans: Judge",
+    "url": "https://store.steampowered.com/news/app/945360/view/674005091200533049",
+    "date": "2026-09-09T17:00:49.000Z"
+  },
+  {
+    "gameId": "ea_fc",
+    "source": "EA Sports FC",
+    "title": "EA SPORTS FC™ 27 | Closed Beta Feedback Update",
+    "url": "https://store.steampowered.com/news/app/3405690/view/685264090267910820",
+    "date": "2026-09-03T15:03:27.000Z"
+  },
+  {
+    "gameId": "ea_fc",
+    "source": "EA Sports FC",
+    "title": "EA SPORTS FC™ 27 | FC 27 PC DEEP DIVE",
+    "url": "https://store.steampowered.com/news/app/3405690/view/685264090267910353",
+    "date": "2026-09-02T16:02:35.000Z"
+  },
+  {
+    "gameId": "rocket_league",
+    "source": "Rocket League",
+    "title": "Rocket League World Championship Bundle & LTE",
+    "url": "https://store.steampowered.com/news/app/252950/view/670627391477907645",
+    "date": "2026-09-02T15:54:46.000Z"
+  },
+  {
     "gameId": "dota2",
     "source": "Dota 2",
     "title": "The International 2026 Grand Champions",
     "url": "https://store.steampowered.com/news/app/570/view/680759856779493378",
     "date": "2026-08-27T01:07:42.000Z"
+  },
+  {
+    "gameId": "among_us",
+    "source": "Among Us",
+    "title": "New Crewmate Role: The Judge! | Emergency Meeting #43",
+    "url": "https://store.steampowered.com/news/app/945360/view/672875385849908553",
+    "date": "2026-08-18T17:05:40.000Z"
+  },
+  {
+    "gameId": "gta_online",
+    "source": "GTA Online",
+    "title": "Declare Your Allegiance and Determine Who Owns Los Santos in the Brand Wars Event",
+    "url": "https://store.steampowered.com/news/app/3240220/view/692017587063623027",
+    "date": "2026-08-17T16:26:24.000Z"
+  },
+  {
+    "gameId": "gta_online",
+    "source": "GTA Online",
+    "title": "GTA+ Members Can Claim the New Gallivanter Warden SUV for Free One Week Early",
+    "url": "https://store.steampowered.com/news/app/3240220/view/692017587063622637",
+    "date": "2026-08-17T13:45:35.000Z"
+  },
+  {
+    "gameId": "rocket_league",
+    "source": "Rocket League",
+    "title": "Rocket League Patch Notes v2.72",
+    "url": "https://store.steampowered.com/news/app/252950/view/688639253490434053",
+    "date": "2026-08-04T23:22:48.000Z"
+  },
+  {
+    "gameId": "rocket_league",
+    "source": "Rocket League",
+    "title": "Hit the Pitch for the World Cup in Rocket League Season 23!",
+    "url": "https://store.steampowered.com/news/app/252950/view/688639253490434051",
+    "date": "2026-08-04T22:59:32.000Z"
+  },
+  {
+    "gameId": "gta_online",
+    "source": "GTA Online",
+    "title": "Plan the Perfect Getaway During the Summer Heist Event",
+    "url": "https://store.steampowered.com/news/app/3240220/view/704401217928824554",
+    "date": "2026-07-31T15:43:32.000Z"
+  },
+  {
+    "gameId": "destiny2",
+    "source": "Destiny 2",
+    "title": "This Week in Destiny – 06/18/2026",
+    "url": "https://store.steampowered.com/news/app/1085660/view/685257114654870247",
+    "date": "2026-06-18T18:48:49.000Z"
+  },
+  {
+    "gameId": "destiny2",
+    "source": "Destiny 2",
+    "title": "This Week In Destiny - 06/11/2026",
+    "url": "https://store.steampowered.com/news/app/1085660/view/697641379212297399",
+    "date": "2026-06-11T19:37:08.000Z"
+  },
+  {
+    "gameId": "destiny2",
+    "source": "Destiny 2",
+    "title": "Deadlands Cosmetics Bundle",
+    "url": "https://store.steampowered.com/news/app/1085660/view/693137678408876152",
+    "date": "2026-06-09T21:28:39.000Z"
+  },
+  {
+    "gameId": "destiny2",
+    "source": "Destiny 2",
+    "title": "Monument of Triumph is Live",
+    "url": "https://store.steampowered.com/news/app/1085660/view/693137678408876150",
+    "date": "2026-06-09T21:19:08.000Z"
+  },
+  {
+    "gameId": "destiny2",
+    "source": "Destiny 2",
+    "title": "The Collection Trailer",
+    "url": "https://store.steampowered.com/news/app/1085660/view/693137678408876037",
+    "date": "2026-06-09T17:00:10.000Z"
+  },
+  {
+    "gameId": "destiny2",
+    "source": "Destiny 2",
+    "title": "Destiny 2: Monument of Triumph Update",
+    "url": "https://store.steampowered.com/news/app/1085660/view/672870313012233017",
+    "date": "2026-06-09T17:00:09.000Z"
+  },
+  {
+    "gameId": "destiny2",
+    "source": "Destiny 2",
+    "title": "Monument of Triumph Trailer",
+    "url": "https://store.steampowered.com/news/app/1085660/view/693137145499484695",
+    "date": "2026-06-04T20:16:50.000Z"
+  },
+  {
+    "gameId": "rocket_league",
+    "source": "Rocket League",
+    "title": "Rocket League Bracket Rivalry",
+    "url": "https://store.steampowered.com/news/app/252950/view/526496982958605326",
+    "date": "2026-03-20T16:11:09.000Z"
+  },
+  {
+    "gameId": "rocket_league",
+    "source": "Rocket League",
+    "title": "Rocket League Patch Notes v2.66: Season 22 Live",
+    "url": "https://store.steampowered.com/news/app/252950/view/521992119019113184",
+    "date": "2026-03-11T16:07:48.000Z"
+  },
+  {
+    "gameId": "rocket_league",
+    "source": "Rocket League",
+    "title": "Rocket League Patch Notes v2.66",
+    "url": "https://store.steampowered.com/news/app/252950/view/521992119019113182",
+    "date": "2026-03-10T23:04:21.000Z"
   }
 ]

@@ -36,3 +36,8 @@ createRoot(document.getElementById('root')!).render(
     </ThemeProvider>
   </StrictMode>,
 );
+
+// Optional per-visit diagnostics. No metrics are transmitted or persisted.
+if (new URLSearchParams(location.search).get('vitals') === '1') {
+  void import('./lib/vitals').then(module => module.showVitals());
+}
