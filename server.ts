@@ -15,7 +15,7 @@ import { HOME_SEO, SITE_DISPLAY_NAME, SITE_NAME, SITE_URL, getGameBySlug, getGam
 import { POPULAR_GAMES } from "./src/data/games";
 import { SITE_PAGES, getSitePageBySlug } from "./src/data/site-pages";
 import { GAME_NEWS_INDEX, TOURNAMENT_EVENTS } from "./src/data/tournament-data";
-import { filterTournamentEvents, filterTournamentNews, getTournamentEvents, getTournamentNews } from "./src/lib/tournament-feed";
+import { feedPayload, filterTournamentEvents, filterTournamentNews, getTournamentEvents, getTournamentNews } from "./src/lib/tournament-feed";
 import { getTeamBySlug } from "./src/data/teams";
 import { syncTournamentNews } from "./server/tournament-sync";
 
@@ -244,7 +244,7 @@ app.get("/api/tournaments", (req, res) => {
   const gameId = asString(req.query.game);
   const status = asString(req.query.status) as any;
   const query = asString(req.query.q);
-  res.json({ items: filterTournamentEvents({ gameId: gameId || undefined, status: status || undefined, query: query || undefined }), updatedAt: new Date().toISOString() });
+  res.json(feedPayload(filterTournamentEvents({ gameId: gameId || undefined, status: status || undefined, query: query || undefined })));
 });
 
 app.get("/api/news", (req, res) => {
@@ -252,7 +252,7 @@ app.get("/api/news", (req, res) => {
   const gameId = asString(req.query.game);
   const status = asString(req.query.status) as any;
   const query = asString(req.query.q);
-  res.json({ items: filterTournamentNews({ gameId: gameId || undefined, status: status || undefined, query: query || undefined }), updatedAt: new Date().toISOString() });
+  res.json(feedPayload(filterTournamentNews({ gameId: gameId || undefined, status: status || undefined, query: query || undefined })));
 });
 
 // RSS Feed endpoint

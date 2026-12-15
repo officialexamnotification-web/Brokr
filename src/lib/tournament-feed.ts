@@ -40,3 +40,8 @@ export function getTournamentNewsBySlug(slug: string) {
 export function getTournamentEventBySlug(slug: string) {
   return getTournamentEvents().find((event) => event.slug === slug);
 }
+
+export function feedPayload<T extends { updatedAt: string }>(items: T[]) {
+  const updatedAt = items.map(item => item.updatedAt).filter(Boolean).sort().at(-1) ?? null;
+  return { items, updatedAt, generatedAt: new Date().toISOString() };
+}

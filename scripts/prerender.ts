@@ -318,6 +318,8 @@ const latestGameNewsDate = [...sitemapLastmod.entries()]
   .sort()
   .at(-1);
 if (latestGameNewsDate) sitemapLastmod.set('game-news', latestGameNewsDate);
+const latestEventDate = allTournamentEvents.map(event => event.updatedAt).filter(Boolean).sort().at(-1);
+if (latestEventDate) sitemapLastmod.set('tournaments', latestEventDate);
 const latestTournamentNewsDate = allTournamentNews.map((article) => article.updatedAt)
   .filter((date) => /^\d{4}-\d{2}-\d{2}$/.test(date))
   .sort()

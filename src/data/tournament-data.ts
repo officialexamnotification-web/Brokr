@@ -365,10 +365,10 @@ export const TOURNAMENT_EVENTS: TournamentEvent[] = [
   {
     id: 'pubgm-pmgc-2026', slug: 'pubgm-pmgc-2026', gameId: 'pubg', gameName: 'PUBG Mobile',
     name: 'PUBG MOBILE Global Championship 2026', organizer: 'KRAFTON / PUBG MOBILE Esports',
-    startDate: '2026-11-01', endDate: '2026-12-15', dateLabel: '1 Nov – 15 Dec 2026 (official listing window)', region: 'Global', location: 'Venue and stage dates not announced',
-    prizePool: '$3,000,000', format: 'Season-ending global championship; detailed stages and participant field pending', status: 'live',
-    sourceUrl: 'https://pubgesportsqualifiers.com/tournament', sourceName: 'KRAFTON PUBG MOBILE Esports', updatedAt: '2026-12-02',
-    summary: 'KRAFTON’s official tournament listing shows PMGC 2026 running in the 1 November–15 December window with a $3 million prize pool. The listing does not confirm the venue, individual stage dates or complete team field, so those details are left pending.',
+    startDate: '2026-11-26', endDate: '2026-12-13', dateLabel: '26 Nov - 13 Dec 2026', region: 'Global', location: 'Istanbul, Turkey',
+    prizePool: '$3,000,000', format: 'Gauntlet, Group Stage, Last Chance and Grand Finals', status: 'completed',
+    sourceUrl: 'https://press.levelinfinite.com/en-US/FINAL-PREPARATIONS-UNDERWAY-AS-2026-PUBG-MOBILE-GLOBAL-CHAMPIONSHIP-GE', sourceName: 'Level Infinite - PUBG MOBILE Esports', updatedAt: '2026-12-15',
+    summary: 'The published Istanbul schedule ended December 13. Fifteen qualifying places and one host invitation made up the 16-team finals field.',
   },
   {
     id: 'pubg-asia-stars-2026', slug: 'pubg-asia-stars-2026', gameId: 'pubg_battlegrounds', gameName: 'PUBG: BATTLEGROUNDS',
@@ -803,10 +803,10 @@ export const TOURNAMENT_EVENTS: TournamentEvent[] = [
   {
     id: 'marvel-rivals-ignite-grand-finals-2026', slug: 'marvel-rivals-ignite-grand-finals-2026', gameId: 'marvel_rivals', gameName: 'Marvel Rivals',
     name: 'Marvel Rivals Ignite 2026 Grand Finals', organizer: 'NetEase / Marvel Rivals Esports',
-    sourceUrl: 'https://www.marvelrivalsesports.com/20260908/42828_1313342.html', sourceName: 'Marvel Rivals Ignite', updatedAt: '2026-12-02',
-    dateLabel: 'Late November 2026 (event window passed; results unconfirmed)', region: 'Global', location: 'Venue and result details unconfirmed', teams: 12,
-    format: 'Twelve teams qualified from Ignite regional competitions; final bracket and results unconfirmed', status: 'unknown',
-    summary: 'The official circuit overview placed the 12-team Grand Finals in late November. That window has passed; exact dates, venue, bracket and champion are not confirmed in this listing.',
+    sourceUrl: 'https://www.marvelrivals.com/gameupdate/20261111/41548_1319332.html', sourceName: 'Marvel Rivals official Season 11 announcement', updatedAt: '2026-12-15',
+    startDate: '2026-11-23', endDate: '2026-11-29', dateLabel: '23-29 Nov 2026', region: 'Global', location: 'Stockholm, Sweden', teams: 12,
+    format: '12 regional qualifiers', status: 'completed',
+    summary: 'The official Stockholm schedule ran November 23-29. The Americas and EMEA each had four places. China and Pacific each had two.',
   },
   {
     id: 'aov-10fest-winter-finals-2026', slug: 'aov-10fest-winter-finals-2026', gameId: 'arena_of_valor', gameName: 'Arena of Valor',
@@ -1235,14 +1235,14 @@ const CURATED_TOURNAMENT_NEWS: TournamentNews[] = [
   },
   {
     id: 'news-pubgm-pmgc-2026', slug: 'news-pubgm-pmgc-2026', gameId: 'pubg', gameName: 'PUBG Mobile',
-    title: "PUBG MOBILE Global Championship 2026 enters its listed November–December window",
-    excerpt: "KRAFTON lists PMGC from 1 November to 15 December with a $3 million prize pool; stage details remain on the official event listing.",
+    title: 'PMGC 2026 schedule and Grand Finals format in Istanbul',
+    excerpt: 'The official PUBG MOBILE Global Championship schedule ran from November 26 through December 13 in Istanbul.',
     content: [
-      'KRAFTON’s official PUBG MOBILE tournament listing shows the 2026 Global Championship between 1 November and 15 December with a $3 million prize pool.',
-      'The current listing does not give the venue, stage-by-stage schedule or complete team field. Those details are intentionally left unconfirmed until KRAFTON publishes them. PMGC is separate from PUBG: BATTLEGROUNDS’ PGC 2026 in Istanbul.'
+      'The tournament opened with the Gauntlet on November 26. Six teams could advance directly from that stage, while the Group Stage and Last Chance offered further routes to the final.',
+      'Host invitee ULF Esports joined 15 qualifiers in the Grand Finals. The organizer listed a $3 million prize pool. This schedule summary covers the format and dates only.'
     ],
-    tournamentName: 'PUBG MOBILE Global Championship 2026', status: "live", publishedAt: '2026-10-14', updatedAt: '2026-12-02',
-    sourceUrl: 'https://pubgesportsqualifiers.com/tournament', sourceName: 'KRAFTON PUBG MOBILE Esports', sourceVerified: true,
+    tournamentName: 'PUBG MOBILE Global Championship 2026', status: 'completed', publishedAt: '2026-10-14', updatedAt: '2026-12-15',
+    sourceUrl: 'https://press.levelinfinite.com/en-US/FINAL-PREPARATIONS-UNDERWAY-AS-2026-PUBG-MOBILE-GLOBAL-CHAMPIONSHIP-GE', sourceName: 'Level Infinite - PUBG MOBILE Esports', sourceVerified: true,
     tags: ['PUBG Mobile', 'PMGC 2026', 'Global Championship', 'KRAFTON'], eventId: 'pubgm-pmgc-2026',
   },
   {
@@ -2191,7 +2191,7 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     description: 'Marvel Rivals Season 10.5 game patch, Halloween event, cosmetics, bug fixes and official NetEase source links.',
     heading: 'Marvel Rivals News: Season 10.5 and Halloween Update',
     intro: 'Current Marvel Rivals game patch and in-game event details from NetEase. Competitive tournament schedules and results are listed separately.',
-    updateHeading: 'Version 20261029 adds Night of Illusions through December 31', updateDate: '2 December 2026',
+    updateHeading: 'Version 20261029 adds Night of Illusions through December 31', updateDate: '15 December 2026',
     update: [
       'NetEase published Version 20261029 Patch Notes for the October 29 update. New content includes the Night of Illusions puzzle event, scheduled through December 31, 2026 at 09:00 UTC.',
       'The patch also adds shop bundles and fixes for Gorr, Rogue, Black Cat, Invisible Woman, Times Square, the Store navigation bar, and Blood Hunt mode.',
@@ -2199,18 +2199,19 @@ export const GAME_NEWS_PAGES: GameNewsPage[] = [
     ],
     detailSections: [
       { title: 'Marvel Rivals Ignite Stage 2 — schedule and format', description: 'NetEase’s official event guide confirms the dates, regional format and qualification places.', columns: ['Stage / region', 'Officially confirmed detail'], rows: [['Group Stage', '17 September–4 October 2026'], ['Playoffs', '8–18 October 2026'], ['Pacific regional final', '11 October; Asia and Oceania combined for playoffs'], ['Americas and EMEA playoffs', 'Begin 15 October; regional finals 18 October'], ['China playoffs', 'Begin 16 October; regional final 18 October'], ['Playoff format', 'Regional double elimination; BO5 matches, BO7 regional finals'], ['Stage 2 prize pool', 'US$650,000'], ['Grand Finals qualification', '12 teams total: AMER 4, EMEA 4, PAC 2, China 2'], ['Ignite Grand Finals', 'Late November; exact date and venue not yet announced']], sourceUrl: 'https://www.marvelrivalsesports.com/20260908/42828_1313342.html' },
-      { title: 'Marvel Rivals Season 10 — patch and player notes', description: 'Season 10 is live; consult the official patch notes for the full hero, map and gameplay change list.', columns: ['Topic', 'Confirmed detail'], rows: [['Season 10 launch', '11 September 2026'], ['Season 10 tournament build', 'Ignite Stage 2 uses Season 10'], ['Map pool', 'Thebes added for Stage 2; a new Domination map added for playoffs'], ['Season rank reward', 'Gorr the God Butcher — Gods’ Graveyard for Gold tier'], ['Official match schedules', 'Use the in-game Esports system for current matches and teams'], ['Last checked', '16 October 2026']], sourceUrl: 'https://www.marvelrivals.com/m/gameupdate/20261014/41548_1316588.html' },
+      { title: 'Marvel Rivals Season 10 — patch and player notes', description: 'Season 10 archive: consult the official patch notes for the full hero, map and gameplay change list.', columns: ['Topic', 'Confirmed detail'], rows: [['Season 10 launch', '11 September 2026'], ['Season 10 tournament build', 'Ignite Stage 2 uses Season 10'], ['Map pool', 'Thebes added for Stage 2; a new Domination map added for playoffs'], ['Season rank reward', 'Gorr the God Butcher — Gods’ Graveyard for Gold tier'], ['Official match schedules', 'Use the in-game Esports system for current matches and teams'], ['Last checked', '16 October 2026']], sourceUrl: 'https://www.marvelrivals.com/m/gameupdate/20261014/41548_1316588.html' },
     ],
     playerFocusHeading: 'Marvel Rivals Season 10 and competitive play',
     playerFocus: ['Season 10 launched 11 September. Check the current in-game event and rank reward panels for account-specific claim windows.', 'The Ignite guide says official match schedules, participating teams and player information are available in the in-game Esports system. Subscribe there for match reminders.'],
     competitionHeading: 'Marvel Rivals esports schedule and tournaments',
-    competition: ["Ignite Stage 2 playoffs ran 8–18 October and are complete. NetEase’s circuit page lists the Grand Finals for late November; consult its live esports page for the currently published schedule, teams and results.","Marvel Rivals Championship (MRC) is a separate in-game competition that awards Champion Points toward the annual Ignite pathway."],
+    competition: ["Ignite Stage 2 playoffs ran 8–18 October and are complete. The Grand Finals were scheduled for November 23-29 in Stockholm, Sweden.","Marvel Rivals Championship (MRC) is a separate in-game competition that awards Champion Points toward the annual Ignite pathway."],
     sources: [
+      { name: 'Marvel Rivals - Season 11 and Grand Finals dates', url: 'https://www.marvelrivals.com/gameupdate/20261111/41548_1319332.html' },
       { name: 'Marvel Rivals Ignite — Stage 2 schedule, format and prize pool', url: 'https://www.marvelrivalsesports.com/20260908/42828_1313342.html' },
       { name: 'Marvel Rivals — Version 20261015 patch notes', url: 'https://www.marvelrivals.com/m/gameupdate/20261014/41548_1316588.html' },
       { name: 'Marvel Rivals Ignite — official esports news', url: 'https://www.marvelrivalsesports.com/news/official/index.html' },
     ],
-    faqs: [{"question":"When were the Marvel Rivals Ignite 2026 Stage 2 playoffs?","answer":"NetEase scheduled the Stage 2 playoffs for 8–18 October 2026; that window has ended."},{"question":"How many teams qualify for the Marvel Rivals Ignite Grand Finals?","answer":"Twelve teams qualify: four from Americas, four from EMEA, two from Pacific and two from China."},{"question":"When are the Marvel Rivals Ignite Grand Finals?","answer":"NetEase’s circuit material places the Grand Finals in late November. Check the official esports page for the latest schedule and venue announcement."}],
+    faqs: [{"question":"When were the Marvel Rivals Ignite 2026 Stage 2 playoffs?","answer":"NetEase scheduled the Stage 2 playoffs for 8–18 October 2026; that window has ended."},{"question":"How many teams qualify for the Marvel Rivals Ignite Grand Finals?","answer":"Twelve teams qualify: four from Americas, four from EMEA, two from Pacific and two from China."},{"question":"When are the Marvel Rivals Ignite Grand Finals?","answer":"The official dates were November 23-29, 2026, in Stockholm, Sweden."}],
   },
   {
     gameId: 'arena_of_valor',
