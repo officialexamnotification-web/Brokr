@@ -11,15 +11,14 @@ const errors: ValidationError[] = [];
 function validateEvent(event: any, index: number): void {
   const eventId = event.id || `event-${index}`;
   
+  if (!event.startDate || !event.endDate || event.endDate < event.startDate || !/^https:\/\/www\.vlr\.gg\/event\/\d+\/$/.test(event.sourceUrl)) errors.push({eventId,field:'schedule',message:'Invalid VLR event dates or URL'});
   if (!event.id) errors.push({ eventId, field: 'id', message: 'Missing required field: id' });
   if (!event.slug) errors.push({ eventId, field: 'slug', message: 'Missing required field: slug' });
   if (!event.gameId) errors.push({ eventId, field: 'gameId', message: 'Missing required field: gameId' });
   if (!event.gameName) errors.push({ eventId, field: 'gameName', message: 'Missing required field: gameName' });
   if (!event.name) errors.push({ eventId, field: 'name', message: 'Missing required field: name' });
-  if (!event.organizer) errors.push({ eventId, field: 'organizer', message: 'Missing required field: organizer' });
   if (!event.dateLabel) errors.push({ eventId, field: 'dateLabel', message: 'Missing required field: dateLabel' });
   if (!event.region) errors.push({ eventId, field: 'region', message: 'Missing required field: region' });
-  if (!event.location) errors.push({ eventId, field: 'location', message: 'Missing required field: location' });
   if (!event.status) errors.push({ eventId, field: 'status', message: 'Missing required field: status' });
   if (!event.sourceUrl) errors.push({ eventId, field: 'sourceUrl', message: 'Missing required field: sourceUrl' });
   if (!event.sourceName) errors.push({ eventId, field: 'sourceName', message: 'Missing required field: sourceName' });

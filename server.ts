@@ -18,7 +18,6 @@ import { POPULAR_GAMES } from "./src/data/games";
 import { getSitePageBySlug } from "./src/data/site-pages";
 import { feedPayload, filterTournamentEvents, getTournamentEvents } from "./src/lib/tournament-feed";
 import { getTeamBySlug } from "./src/data/teams";
-import { syncTournamentNews } from "./server/tournament-sync";
 
 dotenv.config({ path: path.resolve(process.cwd(), '.env.local') });
 dotenv.config();
@@ -224,14 +223,6 @@ app.get("/rss.xml", (req, res) => {
   rssHandler(req, res);
 });
 
-app.post("/api/sync-tournament-news", async (req, res) => {
-  res.setHeader('Cache-Control', 'no-store');
-  const expected = process.env.TOURNAMENT_SYNC_SECRET || '';
-  const supplied = asString(req.headers.authorization).replace(/^Bearer\s+/i, '');
-  if (!expected || supplied !== expected) return res.status(401).json({ error: 'Unauthorized' });
-  const result = await syncTournamentNews();
-  return res.status(result.enabled ? 200 : 503).json(result);
-});
 
 // Public generator metadata. Keeping these rules server-owned prevents the UI from
 // accidentally presenting an unverified symbol as universally compatible.

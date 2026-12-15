@@ -2,6 +2,7 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "redirects": [
+    {"source":"/tournaments/apex-algs-y6-championship","destination":"/tournaments","permanent":true},
     {"source":"/rss.xml","destination":"/api/rss","permanent":true},
     {"source":"/game-news/:path*","destination":"/esports-news","permanent":true},
     {"source":"/esports-news/:slug","destination":"/esports-news","permanent":true},

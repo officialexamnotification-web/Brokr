@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "tsx server.ts",
     "build": "vite build && tsx scripts/prerender.ts && node scripts/check-indexing.mjs && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
-    "sync:tournament-news": "tsx scripts/sync-tournament-news.ts",
+    "sync:tournaments": "node scripts/refresh-tournaments.mjs",
     "validate:data": "tsx scripts/validate-tournament-data.ts",
     "backup:data": "tsx scripts/backup-tournament-data.ts",
     "start": "node dist/server.cjs",

@@ -10,9 +10,9 @@ export const TOURNAMENT_NEWS_SEO = {
 
 export const TOURNAMENTS_SEO = {
   title: `Game Tournament Schedule | ${SITE_DISPLAY_NAME}`,
-  description: 'Browse live and upcoming game tournaments with dates, regions, organizers and official source links.',
+  description: 'Find live and upcoming VALORANT events with dates, regions and VLR.gg links.',
   heading: 'Live and upcoming tournaments',
-  intro: 'Filter official tournament information by game, status and region. Dates and results are summaries; the linked organizer remains the source of truth.',
+  intro: 'Browse VALORANT schedules by region and status. See VLR.gg for match times and brackets.',
 };
 
 export function getTournamentArticleSeo(item: TournamentNews | TournamentEvent) {
@@ -21,7 +21,7 @@ export function getTournamentArticleSeo(item: TournamentNews | TournamentEvent) 
   const gameName = item.gameName;
   return {
     title: `${title} | ${SITE_DISPLAY_NAME}`,
-    description: `${summary} Official ${gameName} tournament details and source links.`,
+    description: `${summary} ${gameName} tournament details and source links.`,
     heading: title,
     intro: summary,
     gameName,

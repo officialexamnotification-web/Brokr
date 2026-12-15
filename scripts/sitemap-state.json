@@ -170,11 +170,103 @@
     "date": "2026-12-15"
   },
   "tournaments": {
-    "hash": "9e185b3572a620315e30b290d6458116c787ddff4fbcef84ce7676de24e08648",
+    "hash": "fea64f0d4c31ce2812716ebd0a10567113f6b72e02d52313e4c3eb835d7fc255",
     "date": "2026-12-15"
   },
-  "tournaments/apex-algs-y6-championship": {
-    "hash": "e2ce5998d58541af5dd8180d5ca095a6439a56d129f1355d7b7e22d8a249e22a",
-    "date": "2026-12-02"
+  "tournaments/valorant-vlr-3128": {
+    "hash": "088ab79fa23f020b81dc1c88bc492ba9c59359c67718c19bbd491a63620e6fd9",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3122": {
+    "hash": "77bb356da477c8f050237d99b892fd63395058e57d10ef98b06b78750c7fb329",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3154": {
+    "hash": "4e0576f5bf1962810f3fbe0a67dd6e81d7e9dfa63b278b6a995a7cf59452f40c",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3126": {
+    "hash": "e37c27b7e8dd62b286462d8a4dcf3767e275837ff452c2f2db3a3430432ad724",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3132": {
+    "hash": "c6a021c3aa8e7077176c8629f8684dc7a10137bb9c00da407261f490f67e6b0e",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3130": {
+    "hash": "4eb4cb0577b500437fcbb45951425ca54a73af1847fcdb9489e934f6410a9b5b",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3254": {
+    "hash": "1a7569133047a97adbe6bc6eee17f669a172d83b34f78817f803ecad9af9f29b",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3219": {
+    "hash": "4e2241449875d7b802075d21a41f2f424f259f8fed8426259f5b3ae616415aec",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3247": {
+    "hash": "b86b10b6c0b1e91e816255716552531ceda0cd52cd48c0019a1ee87a32e48a9f",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3257": {
+    "hash": "95f9e2f4491982cfffa8da17b64d6de85b100b8b771a76e2f7281bcc3e7f1d75",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3255": {
+    "hash": "7b1c002dd48830a0a5ae77c5c430927d6aab97b4e83c2525303adceadb7319ad",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3180": {
+    "hash": "cc05f3539aa757389bb6a0d1855f6f02fb326b478872bdce967cc2c746a37b48",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3236": {
+    "hash": "c0a899886942cef5a732758bfdbf34f88c3a7f8888c2e68321bd753518fa764f",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3258": {
+    "hash": "36608dddad055c1ba552d92df692f7a1a4d20e882baefded2fb9952d182043dc",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3182": {
+    "hash": "d01d924ed48a19ebd185da5b7718f84f913a343b3cc542f38a8ce1737ec5ee33",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3249": {
+    "hash": "b49aea2e398e188487b3baa0d339df264adbcbc43653c34e52ab67970eb2e1c4",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3181": {
+    "hash": "fbd272679e8b0df32d9db80aa7e95485ec52dca02dc2ee6db460c22e0ea5bcab",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3176": {
+    "hash": "deb0ccd820186e1169df9a0489602ec676114b9897fa60a5fe540d2cf900dc2b",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3178": {
+    "hash": "defacdde995f7adc765f3d2e19770c100da1fe2f6309aadd23edd5323f996983",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3161": {
+    "hash": "f61e1aa6d02399ac09bb313605d504cb8e5db8a65052f85848d0a8b7977b5531",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3192": {
+    "hash": "8a74b192d1542461bcf8efa719a14fac31002f4020976cb3e9b45b5db62e19df",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3162": {
+    "hash": "53a228e8c2800905d471e16098ee611ce45547830d054c355e071625d2bc647b",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3193": {
+    "hash": "33ed06fc2ff6c8433ccf48327606310cb3cfe619984f872be618b12f8ce037de",
+    "date": "2026-12-15"
+  },
+  "tournaments/valorant-vlr-3163": {
+    "hash": "4ee54710f14147d3f6ce763058d79535138940218cf9b6fa331d36066ff36024",
+    "date": "2026-12-15"
   }
 }
