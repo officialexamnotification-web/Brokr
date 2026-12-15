@@ -1,3 +1,4 @@
+import { NAME_EXAMPLES } from './data/name-examples';
 import React, { lazy, Suspense, useState, useEffect } from 'react';
 import { GameProfile, SavedNameItem } from './types';
 import { POPULAR_GAMES } from './data/games';
@@ -245,11 +246,9 @@ export default function App() {
           />
         </section>
 
-        <GameSeoSection
-          game={selectedGame}
-          seo={routeGameId ? getGameSeo(selectedGame) : HOME_SEO}
-          isHome={!routeGameId}
-        />
+        <h1 className="font-gaming text-xl font-black text-white sm:text-3xl">
+          {routeGameId ? getGameSeo(selectedGame).h1 : HOME_SEO.h1}
+        </h1>
 
         {/* Tab 1: Font Generator */}
         {activeTab === 'generator' && (
@@ -268,6 +267,22 @@ export default function App() {
               language={language}
               setLanguage={setLanguage}
             />
+
+            {routeGameId && (
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
+                <span>Try a {selectedGame.shortName} name</span>
+                {NAME_EXAMPLES[selectedGame.id].map((name) => (
+                  <button key={name} type="button"
+                    className="rounded-lg border border-cyan-800 px-3 py-2 text-cyan-200 hover:bg-cyan-950"
+                    onClick={() => {
+                      replaceNameInput(name);
+                      document.getElementById('nickname-input')?.focus();
+                    }}>
+                    {name}
+                  </button>
+                ))}
+              </div>
+            )}
 
             {routeGameId === 'bgmi' && selectedGame.id === 'bgmi' && (
               <BgmiNameStudio
@@ -429,6 +444,12 @@ export default function App() {
             </div>
           </div>
         </section>
+        <GameSeoSection
+          game={selectedGame}
+          seo={routeGameId ? getGameSeo(selectedGame) : HOME_SEO}
+          isHome={!routeGameId}
+        />
+
       </main>
 
       {/* Site Footer */}

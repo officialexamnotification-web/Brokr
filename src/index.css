@@ -103,7 +103,7 @@ body { top: 0 !important; }
     background: white !important; 
     color: black !important; 
   }
-  .bg-[#050811], .bg-[#080d1a], .bg-[#060914] {
+  [class~="bg-[#050811]"], [class~="bg-[#080d1a]"], [class~="bg-[#060914]"] {
     background: white !important;
   }
   .text-slate-100, .text-white {
@@ -125,15 +125,15 @@ body { top: 0 !important; }
   color: #1e293b;
 }
 
-.light .bg-[#050811] {
+.light [class~="bg-[#050811]"] {
   background-color: #ffffff;
 }
 
-.light .bg-[#080d1a] {
+.light [class~="bg-[#080d1a]"] {
   background-color: #f1f5f9;
 }
 
-.light .bg-[#0b101d] {
+.light [class~="bg-[#0b101d]"] {
   background-color: #ffffff;
 }
 
@@ -181,3 +181,12 @@ body { top: 0 !important; }
   border-color: #cbd5e1;
 }
 
+
+/* Keep the static guide readable if scripts are delayed or unavailable. */
+#seo-content { max-width: 68rem; margin: auto; padding: 2rem 1.25rem; line-height: 1.65; overflow-wrap: anywhere; }
+#seo-content :is(h1,h2,h3) { font-weight: 700; margin: 1.25rem 0 .5rem; }
+#seo-content h1 { font-size: 1.75rem; }
+#seo-content h2 { font-size: 1.25rem; }
+#seo-content a { color: #67e8f9; text-decoration: underline; }
+#seo-content nav a { display: inline-block; margin: .5rem 1rem .5rem 0; }
+#seo-content ul { list-style: disc; padding-left: 1.5rem; }

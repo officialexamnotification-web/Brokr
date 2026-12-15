@@ -1,3 +1,4 @@
+import { NAME_EXAMPLES } from '../src/data/name-examples';
 import fs from 'node:fs';
 import path from 'node:path';
 import { HOME_SEO, SITE_DISPLAY_NAME, SITE_NAME, getGameSeo, type GameNamingGuide } from '../src/data/game-seo';
@@ -94,14 +95,18 @@ function jsonLdFor(route: { slug: string; title: string; description: string; he
 function landingMarkup(route: { slug: string; title: string; description: string; heading: string; intro: string; features: string[]; faqs?: Array<{ question: string; answer: string }>; gameName?: string; guide?: GameNamingGuide }) {
   const featureList = route.features.map((feature) => `<li>${escapeHtml(feature)}</li>`).join('');
   const faqList = (route.faqs || []).map((faq) => `<section><h2>${escapeHtml(faq.question)}</h2><p>${escapeHtml(faq.answer)}</p></section>`).join('');
-  const links = (route.gameName ? POPULAR_GAMES.filter((game) => game.name !== route.gameName).slice(0, 8) : POPULAR_GAMES.slice(0, 12))
+  const game = POPULAR_GAMES.find((item) => item.slug === route.slug);
+  const samples = game
+    ? `<p>Try a ${escapeHtml(game.shortName)} name: ${NAME_EXAMPLES[game.id].map(escapeHtml).join(', ')}</p>`
+    : '';
+  const links = (route.gameName ? POPULAR_GAMES.filter((game) => game.name !== route.gameName).slice(0, 8) : POPULAR_GAMES)
     .map((game) => `<a href="/${game.slug}">${escapeHtml(game.shortName)} name generator</a>`).join('');
   const howTo = `<section><h2>How to create a name</h2><ol><li>Enter a word, nickname or clan handle.</li><li>Choose a language and style that match your identity.</li><li>Copy the result and test it in the current game or platform client.</li></ol></section>`;
   const trustNote = route.gameName ? '' : `<section><h2>Built for real gaming profiles</h2><p>Tradivex GamingNameHub is a local name-idea tool. It does not check live username availability, access game accounts or claim affiliation with game publishers.</p></section>`;
   const gameGuide = route.gameName && route.guide
-    ? `<section><h2>${escapeHtml(route.guide.heading)}</h2><p>${escapeHtml(route.guide.intro)}</p><ul>${route.guide.directions.map((direction) => `<li>${escapeHtml(direction)}</li>`).join('')}</ul><p><strong>Naming tip:</strong> ${escapeHtml(route.guide.tip)}</p></section>`
+    ? `<section><h2>${escapeHtml(route.guide.heading)}</h2><ul>${route.guide.directions.map((direction) => `<li>${escapeHtml(direction)}</li>`).join('')}</ul><p><strong>Naming tip:</strong> ${escapeHtml(route.guide.tip)}</p></section>`
     : '';
-  return `<main id="seo-content"><nav aria-label="Breadcrumb"><a href="/">Home</a>${route.gameName ? ` / <span>${escapeHtml(route.heading)}</span>` : ''}</nav><article><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.intro)}</p><ul>${featureList}</ul>${route.gameName ? '' : howTo}${gameGuide}${trustNote}${faqList}<nav aria-label="Related game generators"><h2>Explore more game name generators</h2>${links}</nav></article></main>`;
+  return `<main id="seo-content"><nav aria-label="Breadcrumb"><a href="/">Home</a>${route.gameName ? ` / <span>${escapeHtml(route.heading)}</span>` : ''}</nav><article><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.intro)}</p>${samples}<ul>${featureList}</ul>${route.gameName ? '' : howTo}${gameGuide}${trustNote}${faqList}<nav aria-label="Related game generators"><h2>Explore more game name generators</h2>${links}</nav></article></main>`;
 }
 
 function staticPageMarkup(page: typeof SITE_PAGES[number]) {
@@ -112,8 +117,8 @@ function staticPageMarkup(page: typeof SITE_PAGES[number]) {
 
 function renderHtml(route: { slug: string; title: string; description: string; heading: string; intro: string; features: string[]; faqs?: Array<{ question: string; answer: string }>; gameName?: string }, body: string) {
   const canonical = urlFor(route.slug);
-  const jsonLd = `<script type="application/ld+json">${escapeJson(jsonLdFor(route))}</script>`;
-  const head = `<link rel="canonical" href="${escapeHtml(canonical)}" /><meta name="robots" content="index,follow,max-image-preview:large" /><meta property="og:type" content="website" /><meta property="og:site_name" content="${escapeHtml(SITE_DISPLAY_NAME)}" /><meta property="og:url" content="${escapeHtml(canonical)}" />`;
+  const jsonLd = `<script id="gamingnamehub-seo-jsonld" type="application/ld+json">${escapeJson(jsonLdFor(route))}</script>`;
+  const head = `<link rel="canonical" href="${escapeHtml(canonical)}" /><meta property="og:url" content="${escapeHtml(canonical)}" />`;
   return baseHtml
     .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(route.title)}</title>`)
     .replace(/<meta name="description"[^>]*>/i, `<meta name="description" content="${escapeHtml(route.description)}" />`)
@@ -207,7 +212,7 @@ function renderGameNewsHtml(page: GameNewsPage, game: typeof POPULAR_GAMES[numbe
       { '@type': 'FAQPage', mainEntity: page.faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
     ],
   };
-  const head = `<link rel="canonical" href="${escapeHtml(canonical)}" /><meta property="og:type" content="article" /><meta property="og:site_name" content="${escapeHtml(SITE_DISPLAY_NAME)}" /><meta property="og:url" content="${escapeHtml(canonical)}" />`;
+  const head = `<link rel="canonical" href="${escapeHtml(canonical)}" /><meta property="og:url" content="${escapeHtml(canonical)}" />`;
   return baseHtml
     .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(page.title)}</title>`)
     .replace(/<meta name="description"[^>]*>/i, `<meta name="description" content="${escapeHtml(page.description)}" />`)
@@ -218,8 +223,7 @@ function renderGameNewsHtml(page: GameNewsPage, game: typeof POPULAR_GAMES[numbe
     .replace(/<meta name="robots"[^>]*>/i, '<meta name="robots" content="index,follow,max-image-preview:large" />')
     .replace(/<meta property="og:type"[^>]*>/i, '<meta property="og:type" content="article" />')
     .replace(/<meta property="og:site_name"[^>]*>/i, `<meta property="og:site_name" content="${escapeHtml(SITE_DISPLAY_NAME)}" />`)
-    .replace(/<meta property="og:url"[^>]*>/i, `<meta property="og:url" content="${escapeHtml(canonical)}" />`)
-    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, `<script type="application/ld+json">${escapeJson(graph)}</script>`)
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, `<script id="gamingnamehub-seo-jsonld" type="application/ld+json">${escapeJson(graph)}</script>`)
     .replace('<div id="root"></div>', `<div id="root">${gameNewsMarkup(page, game)}</div>`)
     .replace('</head>', `${head}</head>`);
 }
@@ -234,9 +238,9 @@ function gameNewsIndexMarkup() {
 
 function renderTournamentHtml(route: { slug: string; title: string; description: string; heading: string; intro: string; news?: typeof TOURNAMENT_NEWS[number]; event?: typeof TOURNAMENT_EVENTS[number] }) {
   const canonical = urlFor(route.slug);
-  const jsonLd = `<script type="application/ld+json">${escapeJson(tournamentJsonLd(route))}</script>`;
+  const jsonLd = `<script id="gamingnamehub-seo-jsonld" type="application/ld+json">${escapeJson(tournamentJsonLd(route))}</script>`;
   const ogType = route.news ? 'article' : 'website';
-  const head = `<link rel="canonical" href="${escapeHtml(canonical)}" />`;
+  const head = `<link rel="canonical" href="${escapeHtml(canonical)}" /><meta property="og:url" content="${escapeHtml(canonical)}" />`;
   return baseHtml
     .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(route.title)}</title>`)
     .replace(/<meta name="description"[^>]*>/i, `<meta name="description" content="${escapeHtml(route.description)}" />`)
@@ -247,7 +251,6 @@ function renderTournamentHtml(route: { slug: string; title: string; description:
     .replace(/<meta name="robots"[^>]*>/i, '<meta name="robots" content="index,follow,max-image-preview:large" />')
     .replace(/<meta property="og:type"[^>]*>/i, `<meta property="og:type" content="${ogType}" />`)
     .replace(/<meta property="og:site_name"[^>]*>/i, `<meta property="og:site_name" content="${escapeHtml(SITE_DISPLAY_NAME)}" />`)
-    .replace(/<meta property="og:url"[^>]*>/i, `<meta property="og:url" content="${escapeHtml(canonical)}" />`)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, jsonLd)
     .replace('<div id="root"></div>', `<div id="root">${tournamentMarkup(route)}</div>`)
     .replace('</head>', `${head}</head>`);

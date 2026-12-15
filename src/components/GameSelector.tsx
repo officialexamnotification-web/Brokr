@@ -72,9 +72,14 @@ export const GameSelector: React.FC<GameSelectorProps> = ({
         {visibleGames.map((game) => {
           const isSelected = selectedGame.id === game.id;
           return (
-            <button
+            <a
               key={game.id}
-              onClick={() => onSelectGame(game)}
+              href={`/${game.slug}`}
+              onClick={(event) => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                event.preventDefault();
+                onSelectGame(game);
+              }}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all cursor-pointer ${
                 isSelected
                   ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-black shadow-md shadow-amber-500/20 font-black'
@@ -93,7 +98,7 @@ export const GameSelector: React.FC<GameSelectorProps> = ({
               >
                 {game.maxChars === null ? 'var' : `${game.maxChars}c`}
               </span>
-            </button>
+            </a>
           );
         })}
         {visibleGames.length === 0 && (
