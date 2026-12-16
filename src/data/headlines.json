@@ -1,5 +1,117 @@
 [
   {
+    "gameId": "apex",
+    "source": "Apex Legends",
+    "title": "Apex Legends: Latest Update 12/15/2026",
+    "url": "https://store.steampowered.com/news/app/1172470/view/675140507765047307",
+    "date": "2026-12-16T04:42:46.000Z"
+  },
+  {
+    "gameId": "freefire",
+    "source": "App Store · US",
+    "date": "2026-12-16T03:30:16.000Z",
+    "title": "Free Fire: Winterlands · iOS version 1.135.1",
+    "url": "https://apps.apple.com/us/app/id1300146617"
+  },
+  {
+    "gameId": "psn",
+    "source": "PlayStation Blog",
+    "title": "(Philippines Only) Level Up Your Holidays! PlayStation Holiday Sale 2026 Brings Savings on PlayStation 5 Peripherals and Games",
+    "url": "https://blog.playstation.com/2026/12/15/20261216-sale/",
+    "date": "2026-12-16T02:00:00.000Z"
+  },
+  {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "Warriors of the Nile 2 &#8211; A Crash Course in Egyptian Tactics",
+    "url": "https://news.xbox.com/en-us/2026/12/15/warriors-of-the-nile-2-a-crash-course-in-egyptian-tactics/",
+    "date": "2026-12-15T23:00:00.000Z"
+  },
+  {
+    "gameId": "steam",
+    "source": "Steam",
+    "title": "December fun on Steam: Your Steam Replay, and more!",
+    "url": "https://store.steampowered.com/news/app/593110/view/685272339021037992",
+    "date": "2026-12-15T21:56:33.000Z"
+  },
+  {
+    "gameId": "genshin",
+    "source": "App Store · US",
+    "date": "2026-12-15T21:46:06.000Z",
+    "title": "Genshin Impact · iOS version 7.3.0",
+    "url": "https://apps.apple.com/us/app/id1517783697"
+  },
+  {
+    "gameId": "valorant",
+    "source": "VALORANT",
+    "title": "The Give Back Bundle’s Impact",
+    "url": "https://playvalorant.com/en-us/news/announcements/vote-for-a-cause-with-the-give-back-bundle",
+    "date": "2026-12-15T21:00:00.000Z"
+  },
+  {
+    "gameId": "minecraft",
+    "source": "App Store · US",
+    "date": "2026-12-15T19:06:54.000Z",
+    "title": "Minecraft: Play with Friends! · iOS version 26.71",
+    "url": "https://apps.apple.com/us/app/id479516143"
+  },
+  {
+    "gameId": "teamfight_tactics",
+    "source": "Teamfight Tactics",
+    "title": "Teamfight Tactics patch 19.2",
+    "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2",
+    "date": "2026-12-15T19:00:00.000Z"
+  },
+  {
+    "gameId": "league",
+    "source": "League of Legends",
+    "title": "Rally Cry x NACL",
+    "url": "https://lolesports.com/en-us/news/rally-cry-x-nacl",
+    "date": "2026-12-15T18:00:00.000Z"
+  },
+  {
+    "gameId": "psn",
+    "source": "PlayStation Blog",
+    "title": "Seasons greetings 2026 from PlayStation Blog and friends",
+    "url": "https://blog.playstation.com/2026/12/15/seasons-greetings-2026-from-playstation-blog-and-friends/",
+    "date": "2026-12-15T17:00:24.000Z"
+  },
+  {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "Introducing Trivia For You: New Trivia Every Day, Endless Topics to Explore",
+    "url": "https://news.xbox.com/en-us/2026/12/15/trivia-for-you-daily-game-pc/",
+    "date": "2026-12-15T17:00:00.000Z"
+  },
+  {
+    "gameId": "rocket_league",
+    "source": "Rocket League",
+    "title": "Rocket League S25 Patch Notes v2.80",
+    "url": "https://store.steampowered.com/news/app/252950/view/676265773337938262",
+    "date": "2026-12-15T16:56:36.000Z"
+  },
+  {
+    "gameId": "rocket_league",
+    "source": "Rocket League",
+    "title": "Rocket League Season 25 Celebrates the Legends",
+    "url": "https://store.steampowered.com/news/app/252950/view/676265773337938260",
+    "date": "2026-12-15T16:53:23.000Z"
+  },
+  {
+    "gameId": "rainbow_six",
+    "source": "Rainbow Six Siege",
+    "title": "Freeze For All Is Back",
+    "url": "https://store.steampowered.com/news/app/359550/view/684147185623762521",
+    "date": "2026-12-15T15:00:56.000Z"
+  },
+  {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "How to Ensure a Fun, Safe and Welcoming Gaming Experience for Your Kids on XBOX This Holiday Season",
+    "url": "https://news.xbox.com/en-us/2026/12/15/xbox-family-settings-holiday-2026/",
+    "date": "2026-12-15T15:00:00.000Z"
+  },
+  {
     "gameId": "psn",
     "source": "PlayStation Blog",
     "title": "Cast n Chill brings laid-back fishing to PS5 on December 21",
@@ -133,39 +245,11 @@
     "date": "2026-12-11T20:30:00.000Z"
   },
   {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "TMNT Shine Under Asphalt’s Spotlight",
-    "url": "https://news.xbox.com/en-us/2026/12/11/tmnt-shine-under-asphalts-spotlight/",
-    "date": "2026-12-11T18:30:00.000Z"
-  },
-  {
     "gameId": "valorant",
     "source": "VALORANT",
     "title": "VERIZON VALORANT GAME CHANGERS NA  2027 ANNOUNCEMENT:  EVERY DETAIL YOU NEED TO KNOW  FOR THE 2027 SEASON",
     "url": "https://valorantesports.com/en-us/news/verizon-valorant-game-changers-na-2027-announcement-every-detail-you-need-to-know-for-the-2027-season",
     "date": "2026-12-11T18:00:00.000Z"
-  },
-  {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "How Community Tournaments Inspired Super Animal Royale’s Competitive Mode",
-    "url": "https://news.xbox.com/en-us/2026/12/11/how-community-tournaments-inspired-super-animal-royale/",
-    "date": "2026-12-11T18:00:00.000Z"
-  },
-  {
-    "gameId": "psn",
-    "source": "PlayStation Blog",
-    "title": "Share of the Week: Grand Theft Auto VI",
-    "url": "https://blog.playstation.com/2026/12/11/share-of-the-week-grand-theft-auto-vi/",
-    "date": "2026-12-11T17:00:32.000Z"
-  },
-  {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "Inside ARK: Survival Ascended’s 2026 and Beyond",
-    "url": "https://news.xbox.com/en-us/2026/12/11/ark-survival-ascended-2026-and-beyond/",
-    "date": "2026-12-11T17:00:00.000Z"
   },
   {
     "gameId": "pubg_battlegrounds",
@@ -180,13 +264,6 @@
     "title": "GTA+ Members Can Claim a Supercar and More in GTA Online",
     "url": "https://store.steampowered.com/news/app/3240220/view/689776572217951264",
     "date": "2026-12-11T11:51:43.000Z"
-  },
-  {
-    "gameId": "psn",
-    "source": "PlayStation Blog",
-    "title": "The Game Awards 2026 highlights: 32 games coming to PlayStation",
-    "url": "https://blog.playstation.com/2026/12/10/the-game-awards-2026-highlights-27-games-coming-to-playstation/",
-    "date": "2026-12-11T05:08:13.000Z"
   },
   {
     "gameId": "valorant",
@@ -336,13 +413,6 @@
     "date": "2026-12-08T17:21:42.000Z"
   },
   {
-    "gameId": "minecraft",
-    "source": "App Store · US",
-    "date": "2026-12-08T16:47:24.000Z",
-    "title": "Minecraft: Play with Friends! · iOS version 26.70",
-    "url": "https://apps.apple.com/us/app/id479516143"
-  },
-  {
     "gameId": "dota2",
     "source": "Dota 2",
     "title": "Dota 2 Update - 12/7/2026",
@@ -476,13 +546,6 @@
     "date": "2026-12-01T19:00:00.000Z"
   },
   {
-    "gameId": "apex",
-    "source": "Apex Legends",
-    "title": "Upcoming Matchmaking Test - 12/01/2026",
-    "url": "https://store.steampowered.com/news/app/1172470/view/680768104678034649",
-    "date": "2026-12-01T18:26:31.000Z"
-  },
-  {
     "gameId": "cod",
     "source": "Call of Duty",
     "title": "Call of Duty: Modern Warfare 4 and Warzone - Season 1 Reloaded",
@@ -502,13 +565,6 @@
     "title": "Operation Vital Signal Is Live",
     "url": "https://store.steampowered.com/news/app/359550/view/678515671123887649",
     "date": "2026-12-01T16:00:33.000Z"
-  },
-  {
-    "gameId": "valorant",
-    "source": "VALORANT",
-    "title": "Masters Seoul: Live Audience and Ticket Sale Information",
-    "url": "https://valorantesports.com/en-us/news/masters-seoul-live-audience-and-ticket-sale-information",
-    "date": "2026-12-01T16:00:00.000Z"
   },
   {
     "gameId": "clash_royale",
@@ -586,13 +642,6 @@
     "title": "Nominations are open for the 2026 Steam Awards!",
     "url": "https://store.steampowered.com/news/app/593110/view/685271070563893997",
     "date": "2026-11-23T18:13:45.000Z"
-  },
-  {
-    "gameId": "teamfight_tactics",
-    "source": "Teamfight Tactics",
-    "title": "Compete Alongside the TFT Vegas Open in the Tactician’s Gauntlet",
-    "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/esports/compete-alongside-the-tft-vegas-open-in-the-tacticians-gauntlet",
-    "date": "2026-11-23T18:00:00.000Z"
   },
   {
     "gameId": "overwatch",
@@ -784,13 +833,6 @@
     "date": "2026-11-05T00:54:07.000Z"
   },
   {
-    "gameId": "genshin",
-    "source": "App Store · US",
-    "date": "2026-11-03T21:45:16.000Z",
-    "title": "Genshin Impact · iOS version 7.2.0",
-    "url": "https://apps.apple.com/us/app/id1517783697"
-  },
-  {
     "gameId": "overwatch",
     "source": "Overwatch",
     "title": "Taking Reign",
@@ -838,20 +880,6 @@
     "title": "Osaka Major Starts November 6: Rewards & Esports Action",
     "url": "https://store.steampowered.com/news/app/359550/view/684141995253302027",
     "date": "2026-10-27T15:30:26.000Z"
-  },
-  {
-    "gameId": "steam",
-    "source": "Steam",
-    "title": "BOO! Steam Scream FIVE is ready to freak you out",
-    "url": "https://store.steampowered.com/news/app/593110/view/686394429475394171",
-    "date": "2026-10-26T17:40:10.000Z"
-  },
-  {
-    "gameId": "rainbow_six",
-    "source": "Rainbow Six Siege",
-    "title": "DESIGNER'S NOTES: Y11S3 MID-SEASON UPDATE",
-    "url": "https://store.steampowered.com/news/app/359550/view/684141995253301601",
-    "date": "2026-10-15T13:30:03.000Z"
   },
   {
     "gameId": "dota2",
@@ -943,13 +971,6 @@
     "title": "Step into The Grounds",
     "url": "https://store.steampowered.com/news/app/3405690/view/704405656884478088",
     "date": "2026-09-16T14:52:03.000Z"
-  },
-  {
-    "gameId": "freefire",
-    "source": "App Store · US",
-    "date": "2026-09-16T03:30:15.000Z",
-    "title": "Free Fire x NARUTO SHIPPUDEN · iOS version 1.132.1",
-    "url": "https://apps.apple.com/us/app/id1300146617"
   },
   {
     "gameId": "dota2",
@@ -1104,19 +1125,5 @@
     "title": "Rocket League Bracket Rivalry",
     "url": "https://store.steampowered.com/news/app/252950/view/526496982958605326",
     "date": "2026-03-20T16:11:09.000Z"
-  },
-  {
-    "gameId": "rocket_league",
-    "source": "Rocket League",
-    "title": "Rocket League Patch Notes v2.66: Season 22 Live",
-    "url": "https://store.steampowered.com/news/app/252950/view/521992119019113184",
-    "date": "2026-03-11T16:07:48.000Z"
-  },
-  {
-    "gameId": "rocket_league",
-    "source": "Rocket League",
-    "title": "Rocket League Patch Notes v2.66",
-    "url": "https://store.steampowered.com/news/app/252950/view/521992119019113182",
-    "date": "2026-03-10T23:04:21.000Z"
   }
 ]
