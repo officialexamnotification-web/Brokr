@@ -1,5 +1,47 @@
 [
   {
+    "gameId": "psn",
+    "source": "PlayStation Blog",
+    "title": "An inside look at how PS5 is tested for quality and reliability",
+    "url": "https://blog.playstation.com/2026/12/17/an-inside-look-at-how-ps5-is-tested-for-quality-and-reliability/",
+    "date": "2026-12-17T13:00:05.000Z"
+  },
+  {
+    "gameId": "psn",
+    "source": "PlayStation Blog",
+    "title": "Escape the Backrooms invites you to the Afterparty Update, live today",
+    "url": "https://blog.playstation.com/2026/12/17/escape-the-backrooms-invites-you-to-the-afterparty-update-live-today/",
+    "date": "2026-12-17T12:00:55.000Z"
+  },
+  {
+    "gameId": "stumble_guys",
+    "source": "App Store · US",
+    "date": "2026-12-17T10:55:13.000Z",
+    "title": "Stumble Guys · iOS version 0.106",
+    "url": "https://apps.apple.com/us/app/id1541153375"
+  },
+  {
+    "gameId": "fortnite",
+    "source": "App Store · US",
+    "date": "2026-12-17T09:10:29.000Z",
+    "title": "Fortnite · iOS version 44.10",
+    "url": "https://apps.apple.com/us/app/id6483539426"
+  },
+  {
+    "gameId": "marvel_rivals",
+    "source": "Marvel Rivals",
+    "title": "Marvel Rivals Version 20261217 Patch Notes",
+    "url": "https://store.steampowered.com/news/app/2767030/view/204514440888975455",
+    "date": "2026-12-17T07:53:34.000Z"
+  },
+  {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "Mega Man: Dual Override Launches April 23, 2027, for XBOX Series X&#124;S",
+    "url": "https://news.xbox.com/en-us/2026/12/16/mega-man-dual-override-launches-april-23-2027-for-xbox/",
+    "date": "2026-12-17T00:30:00.000Z"
+  },
+  {
     "gameId": "cs2",
     "source": "Counter-Strike 2",
     "title": "Counter-Strike 2 Update",
@@ -33,6 +75,13 @@
     "title": "Anti-Cheat Enforcement Update - 12/16/2026",
     "url": "https://store.steampowered.com/news/app/1172470/view/675140507765047876",
     "date": "2026-12-16T18:08:31.000Z"
+  },
+  {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "Achievement Unlocked: The Story Behind Fiesta Online on XBOX",
+    "url": "https://news.xbox.com/en-us/2026/12/16/achievement-unlocked-the-story-behind-fiesta-online/",
+    "date": "2026-12-16T17:30:00.000Z"
   },
   {
     "gameId": "roblox",
@@ -238,39 +287,11 @@
     "date": "2026-12-14T17:58:22.000Z"
   },
   {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "Star Wars: Knights of the Old Republic — Jennifer Hale Returns to Voice Bastila Shan in Upcoming Remake",
-    "url": "https://news.xbox.com/en-us/2026/12/14/star-wars-knights-of-the-old-republic-jennifer-hale-returns/",
-    "date": "2026-12-14T16:00:00.000Z"
-  },
-  {
     "gameId": "psn",
     "source": "PlayStation Blog",
     "title": "Behind the scenes of Outbound’s Meet the Locals update, out today on PS5",
     "url": "https://blog.playstation.com/2026/12/14/behind-the-scenes-of-outbounds-meet-the-locals-update-out-today-on-ps5/",
     "date": "2026-12-14T15:00:47.000Z"
-  },
-  {
-    "gameId": "psn",
-    "source": "PlayStation Blog",
-    "title": "7 independent games from 2026 that delighted the PlayStation Indies team",
-    "url": "https://blog.playstation.com/2026/12/14/7-independent-games-from-2026-that-delighted-the-playstation-indies-team/",
-    "date": "2026-12-14T14:01:03.000Z"
-  },
-  {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "Grab Your Fireteam &#8211; Firefight Is Back in Halo: Campaign Evolved on December 15",
-    "url": "https://news.xbox.com/en-us/2026/12/14/halo-campaign-evolved-firefight-release-date/",
-    "date": "2026-12-14T14:00:00.000Z"
-  },
-  {
-    "gameId": "psn",
-    "source": "PlayStation Blog",
-    "title": "PBA Pro Bowling 2027 rolls onto PS5 December 17",
-    "url": "https://blog.playstation.com/2026/12/14/pba-pro-bowling-2027-rolls-onto-ps5-december-17/",
-    "date": "2026-12-14T13:00:11.000Z"
   },
   {
     "gameId": "pubg_battlegrounds",
@@ -350,13 +371,6 @@
     "date": "2026-12-10T18:00:00.000Z"
   },
   {
-    "gameId": "stumble_guys",
-    "source": "App Store · US",
-    "date": "2026-12-10T14:24:05.000Z",
-    "title": "Stumble Guys · iOS version 0.105.5",
-    "url": "https://apps.apple.com/us/app/id1541153375"
-  },
-  {
     "gameId": "marvel_rivals",
     "source": "Marvel Rivals",
     "title": "Season 11.5: Dracula Joins the Roster // Dev Vision Vol. 24 | Marvel Rivals",
@@ -390,13 +404,6 @@
     "title": "Apex Legends: Latest Update - 12/09/2026",
     "url": "https://store.steampowered.com/news/app/1172470/view/708916870625886401",
     "date": "2026-12-09T21:08:35.000Z"
-  },
-  {
-    "gameId": "fortnite",
-    "source": "App Store · US",
-    "date": "2026-12-09T13:03:34.000Z",
-    "title": "Fortnite · iOS version 44.00.1",
-    "url": "https://apps.apple.com/us/app/id6483539426"
   },
   {
     "gameId": "pubg_battlegrounds",
@@ -761,13 +768,6 @@
     "title": "Marvel Rivals Version 20261113 Patch Notes - Season 11 Arrives",
     "url": "https://store.steampowered.com/news/app/2767030/view/703284306606293379",
     "date": "2026-11-12T09:44:14.000Z"
-  },
-  {
-    "gameId": "marvel_rivals",
-    "source": "Marvel Rivals",
-    "title": "Season 11: Doomsday // Dev Vision Vol. 23 | Marvel Rivals",
-    "url": "https://store.steampowered.com/news/app/2767030/view/695403626868244545",
-    "date": "2026-11-12T09:43:52.000Z"
   },
   {
     "gameId": "pubg",
