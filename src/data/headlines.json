@@ -1,5 +1,75 @@
 [
   {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "PBA Pro Bowling 2027 is Here &#8211; These are the Biggest Changes Since 2026",
+    "url": "https://news.xbox.com/en-us/2026/12/17/pba-pro-bowling-2027-is-here/",
+    "date": "2026-12-17T21:00:00.000Z"
+  },
+  {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "Fell &#038; Sell’s Console Release Brings Player-Driven Updates and More",
+    "url": "https://news.xbox.com/en-us/2026/12/17/fell-sells-console-release/",
+    "date": "2026-12-17T19:30:00.000Z"
+  },
+  {
+    "gameId": "steam",
+    "source": "Steam",
+    "title": "The Steam Winter Sale is here!",
+    "url": "https://store.steampowered.com/news/app/593110/view/678517573151623428",
+    "date": "2026-12-17T18:38:50.000Z"
+  },
+  {
+    "gameId": "rainbow_six",
+    "source": "Rainbow Six Siege",
+    "title": "Save up to 90% this holiday season!",
+    "url": "https://store.steampowered.com/news/app/359550/view/684147185623762518",
+    "date": "2026-12-17T18:00:48.000Z"
+  },
+  {
+    "gameId": "teamfight_tactics",
+    "source": "Teamfight Tactics",
+    "title": "5 Questions with the Convergence Fest Winners!",
+    "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/esports/5-questions-with-the-convergence-fest-winners",
+    "date": "2026-12-17T18:00:00.000Z"
+  },
+  {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "Everything You Need to Know From the STRANGER THAN HEAVEN Special Show",
+    "url": "https://news.xbox.com/en-us/2026/12/17/stranger-than-heaven-special-show-recap/",
+    "date": "2026-12-17T17:30:00.000Z"
+  },
+  {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "Six Bethesda DLC Packs Arrive for XBOX Game Pass",
+    "url": "https://news.xbox.com/en-us/2026/12/17/bethesda-dlc-xbox-game-pass/",
+    "date": "2026-12-17T17:00:00.000Z"
+  },
+  {
+    "gameId": "teamfight_tactics",
+    "source": "Teamfight Tactics",
+    "title": "TFT Pro Circuit - Prismatic Tour: Everything You Need to Know",
+    "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/esports/tft-pro-circuit-prismatic-tour-everything-you-need-to-know",
+    "date": "2026-12-17T16:00:00.000Z"
+  },
+  {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "Free Play Days – Call of Duty: Modern Warfare 4, NBA 2K27, Palworld, Mega Man Legacy Collection 2, and More",
+    "url": "https://news.xbox.com/en-us/2026/12/17/free-play-days-12-16-2026/",
+    "date": "2026-12-17T16:00:00.000Z"
+  },
+  {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "How to Buy a Digital Game as a Gift This Holiday",
+    "url": "https://news.xbox.com/en-us/2026/12/17/xbox-digital-game-gift-gifting-holiday-2026/",
+    "date": "2026-12-17T15:00:00.000Z"
+  },
+  {
     "gameId": "psn",
     "source": "PlayStation Blog",
     "title": "An inside look at how PS5 is tested for quality and reliability",
@@ -12,20 +82,6 @@
     "title": "Escape the Backrooms invites you to the Afterparty Update, live today",
     "url": "https://blog.playstation.com/2026/12/17/escape-the-backrooms-invites-you-to-the-afterparty-update-live-today/",
     "date": "2026-12-17T12:00:55.000Z"
-  },
-  {
-    "gameId": "stumble_guys",
-    "source": "App Store · US",
-    "date": "2026-12-17T10:55:13.000Z",
-    "title": "Stumble Guys · iOS version 0.106",
-    "url": "https://apps.apple.com/us/app/id1541153375"
-  },
-  {
-    "gameId": "fortnite",
-    "source": "App Store · US",
-    "date": "2026-12-17T09:10:29.000Z",
-    "title": "Fortnite · iOS version 44.10",
-    "url": "https://apps.apple.com/us/app/id6483539426"
   },
   {
     "gameId": "marvel_rivals",
@@ -91,25 +147,11 @@
     "url": "https://apps.apple.com/us/app/id431946152"
   },
   {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "It’s the Most Plunder-ful Time in Sea of Thieves: Season 22",
-    "url": "https://news.xbox.com/en-us/2026/12/16/its-the-most-plunder-ful-time-in-sea-of-thieves-season-22/",
-    "date": "2026-12-16T17:00:00.000Z"
-  },
-  {
     "gameId": "valorant",
     "source": "VALORANT",
     "title": "GG WP: Happy Holidays from the VALORANT Dev Team!",
     "url": "https://playvalorant.com/en-us/news/dev/gg-wp-happy-holidays-from-the-valorant-dev-team",
     "date": "2026-12-16T16:00:00.000Z"
-  },
-  {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "How to Build an XBOX Controller With XBOX Design Lab",
-    "url": "https://news.xbox.com/en-us/2026/12/16/xbox-design-lab-how-to-build-controller-2026/",
-    "date": "2026-12-16T15:00:00.000Z"
   },
   {
     "gameId": "pubg_battlegrounds",
@@ -152,13 +194,6 @@
     "title": "(Philippines Only) Level Up Your Holidays! PlayStation Holiday Sale 2026 Brings Savings on PlayStation 5 Peripherals and Games",
     "url": "https://blog.playstation.com/2026/12/15/20261216-sale/",
     "date": "2026-12-16T02:00:00.000Z"
-  },
-  {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "Warriors of the Nile 2 &#8211; A Crash Course in Egyptian Tactics",
-    "url": "https://news.xbox.com/en-us/2026/12/15/warriors-of-the-nile-2-a-crash-course-in-egyptian-tactics/",
-    "date": "2026-12-15T23:00:00.000Z"
   },
   {
     "gameId": "steam",
@@ -210,13 +245,6 @@
     "date": "2026-12-15T17:00:24.000Z"
   },
   {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "Introducing Trivia For You: New Trivia Every Day, Endless Topics to Explore",
-    "url": "https://news.xbox.com/en-us/2026/12/15/trivia-for-you-daily-game-pc/",
-    "date": "2026-12-15T17:00:00.000Z"
-  },
-  {
     "gameId": "rocket_league",
     "source": "Rocket League",
     "title": "Rocket League S25 Patch Notes v2.80",
@@ -238,13 +266,6 @@
     "date": "2026-12-15T15:00:56.000Z"
   },
   {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "How to Ensure a Fun, Safe and Welcoming Gaming Experience for Your Kids on XBOX This Holiday Season",
-    "url": "https://news.xbox.com/en-us/2026/12/15/xbox-family-settings-holiday-2026/",
-    "date": "2026-12-15T15:00:00.000Z"
-  },
-  {
     "gameId": "psn",
     "source": "PlayStation Blog",
     "title": "Cast n Chill brings laid-back fishing to PS5 on December 21",
@@ -263,13 +284,6 @@
     "source": "VALORANT",
     "title": "VCT Americas 2027 Kickoff: Everything You Need to Know",
     "url": "https://valorantesports.com/en-us/news/vct-americas-2027-kickoff-everything-you-need-to-know",
-    "date": "2026-12-14T22:00:00.000Z"
-  },
-  {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "Judas – A Fresh Look at Ken Levine’s Next Game Coming to XBOX in 2027",
-    "url": "https://news.xbox.com/en-us/2026/12/14/judas-fresh-look-ken-levine-next-game/",
     "date": "2026-12-14T22:00:00.000Z"
   },
   {
@@ -371,6 +385,13 @@
     "date": "2026-12-10T18:00:00.000Z"
   },
   {
+    "gameId": "stumble_guys",
+    "source": "App Store · US",
+    "date": "2026-12-10T14:24:05.000Z",
+    "title": "Stumble Guys · iOS version 0.105.5",
+    "url": "https://apps.apple.com/us/app/id1541153375"
+  },
+  {
     "gameId": "marvel_rivals",
     "source": "Marvel Rivals",
     "title": "Season 11.5: Dracula Joins the Roster // Dev Vision Vol. 24 | Marvel Rivals",
@@ -404,6 +425,13 @@
     "title": "Apex Legends: Latest Update - 12/09/2026",
     "url": "https://store.steampowered.com/news/app/1172470/view/708916870625886401",
     "date": "2026-12-09T21:08:35.000Z"
+  },
+  {
+    "gameId": "fortnite",
+    "source": "App Store · US",
+    "date": "2026-12-09T13:03:34.000Z",
+    "title": "Fortnite · iOS version 44.00.1",
+    "url": "https://apps.apple.com/us/app/id6483539426"
   },
   {
     "gameId": "pubg_battlegrounds",
@@ -630,13 +658,6 @@
     "date": "2026-11-24T23:39:04.000Z"
   },
   {
-    "gameId": "teamfight_tactics",
-    "source": "Teamfight Tactics",
-    "title": "6 Questions with Myyz, the Enchanted Wilds Champion",
-    "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/esports/6-questions-with-myyz-the-enchanted-wilds-champion",
-    "date": "2026-11-24T15:00:00.000Z"
-  },
-  {
     "gameId": "brawl_stars",
     "source": "App Store · US",
     "date": "2026-11-24T08:51:42.000Z",
@@ -784,13 +805,6 @@
     "date": "2026-11-11T21:58:18.000Z"
   },
   {
-    "gameId": "steam",
-    "source": "Steam",
-    "title": "Steam Client Update - November 11th",
-    "url": "https://store.steampowered.com/news/app/593110/view/678515036155543747",
-    "date": "2026-11-11T21:58:00.000Z"
-  },
-  {
     "gameId": "cod",
     "source": "Call of Duty",
     "title": "Answer the Call This Veterans Day",
@@ -873,13 +887,6 @@
     "title": "Call of Duty: Modern Warfare 4 and Warzone - Season 1",
     "url": "https://store.steampowered.com/news/app/1938090/view/677387230220656499",
     "date": "2026-10-28T17:04:51.000Z"
-  },
-  {
-    "gameId": "rainbow_six",
-    "source": "Rainbow Six Siege",
-    "title": "Osaka Major Starts November 6: Rewards & Esports Action",
-    "url": "https://store.steampowered.com/news/app/359550/view/684141995253302027",
-    "date": "2026-10-27T15:30:26.000Z"
   },
   {
     "gameId": "dota2",
