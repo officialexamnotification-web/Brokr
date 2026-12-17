@@ -1,5 +1,54 @@
 [
   {
+    "gameId": "cs2",
+    "source": "Counter-Strike 2",
+    "title": "Counter-Strike 2 Update",
+    "url": "https://store.steampowered.com/news/app/730/view/697658505892463122",
+    "date": "2026-12-16T23:09:53.000Z"
+  },
+  {
+    "gameId": "cs2",
+    "source": "Counter-Strike 2",
+    "title": "FURIA, Champions of Singapore",
+    "url": "https://store.steampowered.com/news/app/730/view/687524885344290673",
+    "date": "2026-12-16T23:09:34.000Z"
+  },
+  {
+    "gameId": "psn",
+    "source": "PlayStation Blog",
+    "title": "Mega Man: Dual Override launches April 23 on PS5 &#038; PS4",
+    "url": "https://blog.playstation.com/2026/12/16/mega-man-dual-override-launches-april-23-on-ps5-ps4/",
+    "date": "2026-12-16T22:31:16.000Z"
+  },
+  {
+    "gameId": "steam",
+    "source": "Steam",
+    "title": "Steam Client Update - December 16th",
+    "url": "https://store.steampowered.com/news/app/593110/view/678517573151623452",
+    "date": "2026-12-16T20:18:49.000Z"
+  },
+  {
+    "gameId": "apex",
+    "source": "Apex Legends",
+    "title": "Anti-Cheat Enforcement Update - 12/16/2026",
+    "url": "https://store.steampowered.com/news/app/1172470/view/675140507765047876",
+    "date": "2026-12-16T18:08:31.000Z"
+  },
+  {
+    "gameId": "roblox",
+    "source": "App Store · US",
+    "date": "2026-12-16T17:00:11.000Z",
+    "title": "Roblox · iOS version 2.751.1587",
+    "url": "https://apps.apple.com/us/app/id431946152"
+  },
+  {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "It’s the Most Plunder-ful Time in Sea of Thieves: Season 22",
+    "url": "https://news.xbox.com/en-us/2026/12/16/its-the-most-plunder-ful-time-in-sea-of-thieves-season-22/",
+    "date": "2026-12-16T17:00:00.000Z"
+  },
+  {
     "gameId": "valorant",
     "source": "VALORANT",
     "title": "GG WP: Happy Holidays from the VALORANT Dev Team!",
@@ -231,13 +280,6 @@
     "date": "2026-12-13T08:08:14.000Z"
   },
   {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "Firefight Returns in a Free Update to Halo: Campaign Evolved &#124; Official XBOX Podcast",
-    "url": "https://news.xbox.com/en-us/2026/12/12/firefight-returns-in-a-free-update-to-halo-campaign-evolved-official-xbox-podcast/",
-    "date": "2026-12-12T22:36:14.000Z"
-  },
-  {
     "gameId": "cs2",
     "source": "Counter-Strike 2",
     "title": "The PGL Singapore Major Grand Finals",
@@ -250,13 +292,6 @@
     "title": "PGC 2026 Grand Finals Day 3 is LIVE!!",
     "url": "https://store.steampowered.com/news/app/578080/view/677391786182706067",
     "date": "2026-12-12T16:00:23.000Z"
-  },
-  {
-    "gameId": "psn",
-    "source": "PlayStation Blog",
-    "title": "The music of Until Dawn 2: composer revealed, soundtrack detailed",
-    "url": "https://blog.playstation.com/2026/12/11/the-music-of-until-dawn-2-composer-revealed-soundtrack-detailed/",
-    "date": "2026-12-12T04:08:37.000Z"
   },
   {
     "gameId": "among_us",
@@ -341,13 +376,6 @@
     "title": "Marvel Rivals Version 20261211 Balance Post",
     "url": "https://store.steampowered.com/news/app/2767030/view/699909759597281349",
     "date": "2026-12-10T10:13:25.000Z"
-  },
-  {
-    "gameId": "roblox",
-    "source": "App Store · US",
-    "date": "2026-12-09T23:29:20.000Z",
-    "title": "Roblox · iOS version 2.750.2040",
-    "url": "https://apps.apple.com/us/app/id431946152"
   },
   {
     "gameId": "dota2",
@@ -481,13 +509,6 @@
     "title": "Enjoy the Holidays in GTA Online with a Free Maibatsu MonstroCiti",
     "url": "https://store.steampowered.com/news/app/3240220/view/696531338090513531",
     "date": "2026-12-04T10:40:19.000Z"
-  },
-  {
-    "gameId": "apex",
-    "source": "Apex Legends",
-    "title": "Apex Legends™ Winter Express Event Trailer",
-    "url": "https://store.steampowered.com/news/app/1172470/view/680768739393667751",
-    "date": "2026-12-03T16:12:03.000Z"
   },
   {
     "gameId": "teamfight_tactics",
@@ -756,13 +777,6 @@
     "url": "https://apps.apple.com/us/app/id1330123889"
   },
   {
-    "gameId": "cs2",
-    "source": "Counter-Strike 2",
-    "title": "Counter-Strike 2 Update",
-    "url": "https://store.steampowered.com/news/app/730/view/687522235410284761",
-    "date": "2026-11-11T23:03:20.000Z"
-  },
-  {
     "gameId": "steam",
     "source": "Steam",
     "title": "Steam Achievement Sets — Now Available to Everyone",
@@ -791,13 +805,6 @@
     "date": "2026-11-11T19:57:08.000Z"
   },
   {
-    "gameId": "steam",
-    "source": "Steam",
-    "title": "Steam Deck Framerate",
-    "url": "https://store.steampowered.com/news/app/593110/view/685269801333948419",
-    "date": "2026-11-10T00:38:00.000Z"
-  },
-  {
     "gameId": "rainbow_six",
     "source": "Rainbow Six Siege",
     "title": "Year 11 Season 4 Reveal Incoming",
@@ -824,13 +831,6 @@
     "title": "Modern Warfare 4 Season 1 Battle Pass System, BlackCell, and New Store Bundles",
     "url": "https://store.steampowered.com/news/app/1938090/view/717920898634482445",
     "date": "2026-11-05T19:01:23.000Z"
-  },
-  {
-    "gameId": "cs2",
-    "source": "Counter-Strike 2",
-    "title": "Counter-Strike 2 Update",
-    "url": "https://store.steampowered.com/news/app/730/view/694277000588690211",
-    "date": "2026-11-05T00:54:07.000Z"
   },
   {
     "gameId": "overwatch",
