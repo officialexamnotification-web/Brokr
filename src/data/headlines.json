@@ -1,5 +1,12 @@
 [
   {
+    "gameId": "psn",
+    "source": "PlayStation Blog",
+    "title": "PS Blog Game of the Year 2026: The Winners",
+    "url": "https://blog.playstation.com/2026/12/18/ps-blog-game-of-the-year-2026-the-winners/",
+    "date": "2026-12-18T13:01:49.000Z"
+  },
+  {
     "gameId": "cod",
     "source": "Call of Duty",
     "title": "Activision Winter Sale 2026",
@@ -320,13 +327,6 @@
     "title": "Apex Legends: Latest Update - 12/14/2026",
     "url": "https://store.steampowered.com/news/app/1172470/view/737064457493022634",
     "date": "2026-12-14T17:58:22.000Z"
-  },
-  {
-    "gameId": "psn",
-    "source": "PlayStation Blog",
-    "title": "Behind the scenes of Outbound’s Meet the Locals update, out today on PS5",
-    "url": "https://blog.playstation.com/2026/12/14/behind-the-scenes-of-outbounds-meet-the-locals-update-out-today-on-ps5/",
-    "date": "2026-12-14T15:00:47.000Z"
   },
   {
     "gameId": "pubg_battlegrounds",
