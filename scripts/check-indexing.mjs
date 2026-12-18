@@ -46,6 +46,8 @@ for (const { source, destination } of redirects.filter(rule => rule.source.start
   assert.ok(urls.some(url => new URL(url).pathname === destination), source);
 }
 const titles = new Set();
+const descriptions = new Set();
+const guides = new Set();
 for (const url of urls) {
   const { pathname } = new URL(url);
   const html = read(join(pathname, 'index.html'));
@@ -63,6 +65,16 @@ for (const url of urls) {
     const title = html.match(/<title>(.+?)<\/title>/)?.[1];
     assert.ok(title && !titles.has(title), url);
     titles.add(title);
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    assert.ok(description && !descriptions.has(description), 'Missing or repeated description: ' + url);
+    descriptions.add(description);
+    const guide = html.match(/<section><h2>[^<]+<\/h2><ul>(.*?)<\/ul><p><strong>Naming tip:/s)?.[1];
+    assert.ok(guide && !guides.has(guide), 'Missing or repeated naming guide: ' + url);
+    guides.add(guide);
+    const related = html.match(/<nav aria-label="Related game generators">(.*?)<\/nav>/s)?.[1] || '';
+    const targets = new Set([...related.matchAll(/href="(\/[^"]+-generator)"/g)].map(match => match[1]));
+    assert.ok(targets.size >= 3 && !targets.has(pathname), 'Check related links: ' + url);
+    for (const target of targets) assert.ok(urls.includes(origin + target), target);
   }
 }
 console.log(`Checked ${urls.length} sitemap pages and ${titles.size} generator titles and links.`);

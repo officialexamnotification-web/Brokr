@@ -332,7 +332,7 @@ export default function App() {
             />
 
             {!invalidCleanName && FEATURED_GAMES.some(game => game.id === selectedGame.id) &&
-              <HandleVariants name={nameInput} onUse={replaceNameInput} />}
+              <HandleVariants key={selectedGame.id} name={nameInput} maxChars={selectedGame.maxChars} onUse={replaceNameInput} />}
 
             {/* Shared backend generator: language pools, decorations and game rules */}
             {!invalidCleanName && selectedGame.id !== 'pubg' && (

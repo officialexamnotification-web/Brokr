@@ -147,7 +147,7 @@ export const FontResultsList: React.FC<FontResultsListProps> = ({
           const saved = isSaved(transformedName);
           const charLength = countCharacters(transformedName);
           const exceedsLimit = selectedGame.maxChars !== null && charLength > selectedGame.maxChars;
-          const {reason} = reviewName(transformedName, selectedGame);
+          const {reason, block} = reviewName(transformedName, selectedGame);
           const pasteReadyName = reviewName(displayText, selectedGame).plain;
           const isGameCompatible = !reason;
 
@@ -205,11 +205,12 @@ export const FontResultsList: React.FC<FontResultsListProps> = ({
 
               {/* Main Transformed Text Display */}
               <div className="py-3 px-3.5 rounded-xl bg-[#050811] border border-slate-800/80 flex items-center justify-between overflow-x-auto no-scrollbar group-hover:border-slate-700 transition-colors">
-                <p className="text-base sm:text-lg font-subgaming font-bold text-white tracking-wide select-all whitespace-nowrap">
+                <p className="text-base sm:text-lg font-subgaming font-bold text-white tracking-wide select-all [overflow-wrap:anywhere]">
                   {transformedName}
                 </p>
               </div>
 
+              {block && <p className="text-xs text-amber-300">{block}</p>}
               {/* Action Buttons: Copy, Save, Card Preview, Test In-Game */}
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/60">
                 <div className="flex min-w-0 flex-wrap items-center gap-1.5">
@@ -246,6 +247,7 @@ export const FontResultsList: React.FC<FontResultsListProps> = ({
 
                 <div className="ml-auto flex shrink-0 items-center gap-1.5">
                   <button
+                    disabled={!!block && !saved}
                     onClick={() => onSaveName(transformedName)}
                     className={`shrink-0 p-1.5 rounded-lg border transition-all cursor-pointer ${
                       saved
@@ -260,8 +262,9 @@ export const FontResultsList: React.FC<FontResultsListProps> = ({
                   </button>
 
                   <button
+                    disabled={!!block}
                     onClick={() => handleCopy(font.id, transformedName)}
-                    className={`min-h-11 shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                    className={`disabled:opacity-40 min-h-11 shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                       isCopied
                         ? 'bg-emerald-500 text-black font-black'
                         : 'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-black shadow-sm'
