@@ -217,22 +217,6 @@
     "updatedAt": "2026-12-17"
   },
   {
-    "id": "valorant-vlr-3258",
-    "slug": "valorant-vlr-3258",
-    "gameId": "valorant",
-    "gameName": "VALORANT",
-    "name": "Gwangju Esports Series Asia 2026",
-    "startDate": "2026-12-18",
-    "endDate": "2026-12-20",
-    "dateLabel": "18 – 20 Dec 2026",
-    "region": "South Korea",
-    "status": "upcoming",
-    "sourceUrl": "https://www.vlr.gg/event/3258/",
-    "sourceName": "VLR.gg",
-    "summary": "Gwangju Esports Series Asia 2026 runs on the South Korea VALORANT calendar (18 – 20 Dec 2026).",
-    "updatedAt": "2026-12-15"
-  },
-  {
     "id": "valorant-vlr-3182",
     "slug": "valorant-vlr-3182",
     "gameId": "valorant",

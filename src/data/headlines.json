@@ -1,5 +1,12 @@
 [
   {
+    "gameId": "cod",
+    "source": "Call of Duty",
+    "title": "Activision Winter Sale 2026",
+    "url": "https://store.steampowered.com/news/app/1938090/view/662755701940027873",
+    "date": "2026-12-17T22:43:53.000Z"
+  },
+  {
     "gameId": "xbox",
     "source": "Xbox Wire",
     "title": "PBA Pro Bowling 2027 is Here &#8211; These are the Biggest Changes Since 2026",
@@ -82,6 +89,20 @@
     "title": "Escape the Backrooms invites you to the Afterparty Update, live today",
     "url": "https://blog.playstation.com/2026/12/17/escape-the-backrooms-invites-you-to-the-afterparty-update-live-today/",
     "date": "2026-12-17T12:00:55.000Z"
+  },
+  {
+    "gameId": "stumble_guys",
+    "source": "App Store · US",
+    "date": "2026-12-17T10:55:13.000Z",
+    "title": "Stumble Guys · iOS version 0.106",
+    "url": "https://apps.apple.com/us/app/id1541153375"
+  },
+  {
+    "gameId": "fortnite",
+    "source": "App Store · US",
+    "date": "2026-12-17T09:10:29.000Z",
+    "title": "Fortnite · iOS version 44.10",
+    "url": "https://apps.apple.com/us/app/id6483539426"
   },
   {
     "gameId": "marvel_rivals",
@@ -385,13 +406,6 @@
     "date": "2026-12-10T18:00:00.000Z"
   },
   {
-    "gameId": "stumble_guys",
-    "source": "App Store · US",
-    "date": "2026-12-10T14:24:05.000Z",
-    "title": "Stumble Guys · iOS version 0.105.5",
-    "url": "https://apps.apple.com/us/app/id1541153375"
-  },
-  {
     "gameId": "marvel_rivals",
     "source": "Marvel Rivals",
     "title": "Season 11.5: Dracula Joins the Roster // Dev Vision Vol. 24 | Marvel Rivals",
@@ -425,13 +439,6 @@
     "title": "Apex Legends: Latest Update - 12/09/2026",
     "url": "https://store.steampowered.com/news/app/1172470/view/708916870625886401",
     "date": "2026-12-09T21:08:35.000Z"
-  },
-  {
-    "gameId": "fortnite",
-    "source": "App Store · US",
-    "date": "2026-12-09T13:03:34.000Z",
-    "title": "Fortnite · iOS version 44.00.1",
-    "url": "https://apps.apple.com/us/app/id6483539426"
   },
   {
     "gameId": "pubg_battlegrounds",
@@ -880,13 +887,6 @@
     "title": "Bungie Community Update – October 2026",
     "url": "https://store.steampowered.com/news/app/1085660/view/694276363007296009",
     "date": "2026-10-29T16:00:32.000Z"
-  },
-  {
-    "gameId": "cod",
-    "source": "Call of Duty",
-    "title": "Call of Duty: Modern Warfare 4 and Warzone - Season 1",
-    "url": "https://store.steampowered.com/news/app/1938090/view/677387230220656499",
-    "date": "2026-10-28T17:04:51.000Z"
   },
   {
     "gameId": "dota2",
