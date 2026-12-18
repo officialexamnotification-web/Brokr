@@ -307,8 +307,10 @@ export default function App() {
 
             {routeGameId && <p className="text-sm leading-6 text-slate-300">{recipeFor(selectedGame.id).advice}</p>}
             <p className="text-xs leading-5 text-slate-400">Check availability in the game before confirming a rename. A character count alone cannot confirm acceptance.</p>
-            {routeGameId === 'bgmi' && selectedGame.id === 'bgmi' && (
+            {routeGameId && !onlyWorkingInGame && ['bgmi', 'pubg', 'freefire'].includes(selectedGame.id) && (
               <BgmiNameStudio
+                key={selectedGame.id}
+                game={selectedGame}
                 nameInput={nameInput}
                 onInsertSymbol={handleInsertSymbol}
                 onCopyText={copyName}
