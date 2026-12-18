@@ -28,7 +28,7 @@ const RANDOM_NICKNAMES = [
 ];
 
 const POPULAR_QUICK_SYMBOLS = [
-  '亗', '★', '⚡', '〆', '꧁༺', '༻꧂', '☬', '✞', '✿', '╰‿╯', '𓆩♡𓆪', '⌖', '么', '乂'
+  '亗', 'ツ', '★', '⚡', '〆', '꧁༺', '༻꧂', '☬', '✞', '✿', '╰‿╯', '𓆩♡𓆪', '⌖', '么', '乂'
 ];
 
 export const NameInputStyler: React.FC<NameInputStylerProps> = ({
@@ -47,6 +47,9 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const [copiedSpace, setCopiedSpace] = React.useState(false);
 
+  const [placement, setPlacement] = React.useState<'Before' | 'After' | 'At cursor'>('After');
+  const hasName = /[\p{L}\p{N}]/u.test(nameInput);
+  const preview = hasName ? nameInput.trim() : 'Name';
   const charCount = countCharacters(nameInput);
   const isOverLimit = selectedGame.maxChars !== null && charCount > selectedGame.maxChars;
   const isCloseToLimit = selectedGame.maxChars !== null && charCount >= selectedGame.maxChars - 2 && !isOverLimit;
@@ -61,13 +64,6 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
 
   const handleClear = () => {
     onReplaceName('');
-    inputRef.current?.focus();
-  };
-
-  const handleWrapWithWings = () => {
-    const text = nameInput.trim();
-    if (!text) return;
-    onReplaceName(`꧁༺${text}༻꧂`);
     inputRef.current?.focus();
   };
 
@@ -173,25 +169,56 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
 
       {/* Quick Insert Symbols & Action Buttons */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <div className="flex items-center gap-1.5 flex-wrap">
-          <span className="text-xs text-slate-400 font-bold uppercase mr-1 hidden sm:inline">
-            {cleanMode ? 'Clean output:' : '1-Click Glyphs:'}
-          </span>
+        <div className="flex w-full min-w-0 items-center gap-1.5 flex-wrap">
           {cleanMode ? (
-            <span className="rounded-lg border border-emerald-800/60 bg-emerald-950/30 px-3 py-1.5 text-xs font-semibold text-emerald-300">
-              Decorative glyphs are hidden for safer platform names
-            </span>
-          ) : POPULAR_QUICK_SYMBOLS.map((sym, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => onQuickSymbolClick(sym)}
-              className="px-2.5 py-1.5 rounded-lg bg-[#0e1628] hover:bg-amber-500 hover:text-black text-amber-300 border border-slate-800 hover:border-amber-400 text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-sm"
-              title={`Insert ${sym}`}
-            >
-              {sym}
+            <button type="button" onClick={() => setOnlyWorkingInGame(false)}
+              className="flex min-h-12 w-full flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-500/50 bg-amber-500/10 px-4 py-2 text-sm font-bold text-amber-300">
+              <span className="flex items-center gap-2"><Wand2 size={17} /> Add symbols</span>
+              <span className="max-w-full truncate">亗{preview}ツ</span>
             </button>
-          ))}
+          ) : (
+            <div className="w-full min-w-0 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-sm font-bold text-amber-300">Add symbols</h3>
+                <button type="button" onClick={onUndo} disabled={!canUndo}
+                  className="flex min-h-11 items-center gap-2 px-2 text-sm text-cyan-300 disabled:opacity-40">
+                  <Undo2 size={16} /> Undo
+                </button>
+              </div>
+              <p className="text-xs text-slate-300" role="status">
+                {hasName ? 'Tap a design to apply it.' : 'Type your name above, then tap a design.'} Some games reject symbols.
+              </p>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {[['亗','ツ'], ['꧁༺','༻꧂'], ['★','★'], ['『','』']].map(([left, right]) => (
+                  <button key={left} type="button" disabled={!hasName}
+                    onClick={() => onReplaceName(left + preview + right)}
+                    className="min-h-12 rounded-xl border border-amber-500/40 bg-amber-500/10 px-2 py-2 font-bold text-amber-200 [overflow-wrap:anywhere] disabled:opacity-60 hover:border-amber-400">
+                    {left}<bdi className="text-white">{preview}</bdi>{right}
+                  </button>
+                ))}
+              </div>
+              <p className="text-xs font-semibold text-slate-300">Or choose where to add a symbol</p>
+              <div className="grid grid-cols-3 gap-1 rounded-xl bg-slate-950 p-1">
+                {(['Before', 'After', 'At cursor'] as const).map(position => (
+                  <button key={position} type="button" aria-pressed={placement === position}
+                    onClick={() => setPlacement(position)}
+                    className="min-h-11 rounded-lg text-xs font-bold text-slate-300 aria-pressed:bg-amber-400 aria-pressed:text-black">
+                    {position}
+                  </button>
+                ))}
+              </div>
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(44px,1fr))] gap-1.5">
+                {POPULAR_QUICK_SYMBOLS.map(sym => (
+                  <button key={sym} type="button" title={`Insert ${sym}`}
+                    onClick={() => placement === 'At cursor' ? onQuickSymbolClick(sym)
+                      : onReplaceName(placement === 'Before' ? sym + nameInput : nameInput + sym)}
+                    className="min-h-11 rounded-lg border border-slate-700 bg-[#0e1628] text-amber-300 hover:border-amber-400">
+                    {sym}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* 1-Click Invisible Hangul Space for Free Fire / BGMI */}
           {!cleanMode && ['bgmi', 'pubg', 'freefire'].includes(selectedGame.id) && <button
@@ -209,18 +236,8 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
           </button>}
         </div>
 
-        {/* Action Tools: Wrap Wings & Random Idea */}
-        <div className="flex items-center gap-2 ml-auto">
-          {!cleanMode && <button
-            onClick={handleWrapWithWings}
-            className="px-3 py-1.5 rounded-lg bg-[#0f172a] hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
-            title="Wrap name with wings"
-          >
-            <Wand2 className="w-3.5 h-3.5 text-amber-400" />
-            <span>Wrap Wings</span>
-          </button>}
-
-            <button
+        <div className="flex flex-wrap items-center gap-2 ml-auto">
+            {cleanMode && <button
               type="button"
               onClick={onUndo}
               disabled={!canUndo}
@@ -229,7 +246,7 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
             >
               <Undo2 className="w-3.5 h-3.5 text-cyan-300" />
               <span>Undo</span>
-            </button>
+            </button>}
 
             <button
               onClick={handleRandomize}
