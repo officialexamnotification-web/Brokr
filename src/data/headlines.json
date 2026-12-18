@@ -1,5 +1,82 @@
 [
   {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "Take on the Horde in Arcade Slay-Em-Up Outbreak Vengeance, Available Now",
+    "url": "https://news.xbox.com/en-us/2026/12/18/take-on-the-horde-in-arcade-slay-em-up-outbreak-vengeance/",
+    "date": "2026-12-18T20:30:00.000Z"
+  },
+  {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "CarX Street Beyond the Limits Arrives with Elite Tournaments",
+    "url": "https://news.xbox.com/en-us/2026/12/18/carx-street-beyond-the-limits-arrives-with-elite-tournaments/",
+    "date": "2026-12-18T20:00:00.000Z"
+  },
+  {
+    "gameId": "psn",
+    "source": "PlayStation Blog",
+    "title": "Official PlayStation Podcast Episode 555: GOTY and Holiday Cheer",
+    "url": "https://blog.playstation.com/2026/12/18/official-playstation-podcast-episode-555-goty-and-holiday-cheer/",
+    "date": "2026-12-18T19:32:21.000Z"
+  },
+  {
+    "gameId": "psn",
+    "source": "PlayStation Blog",
+    "title": "Share of the Week: Grand Theft Auto VI &#8211; Jason and Lucia",
+    "url": "https://blog.playstation.com/2026/12/18/share-of-the-week-grand-theft-auto-vi-jason-and-lucia/",
+    "date": "2026-12-18T18:00:35.000Z"
+  },
+  {
+    "gameId": "cod",
+    "source": "Call of Duty",
+    "title": "CALL OF DUTY®: MODERN WARFARE® 4 - Free Trial",
+    "url": "https://store.steampowered.com/news/app/1938090/view/672888707941925417",
+    "date": "2026-12-18T17:00:36.000Z"
+  },
+  {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "3.5 Ounces of Fun: The Making of the XBOX Nano Controller",
+    "url": "https://news.xbox.com/en-us/2026/12/18/xbox-nano-controller-making-of/",
+    "date": "2026-12-18T17:00:00.000Z"
+  },
+  {
+    "gameId": "league",
+    "source": "League of Legends",
+    "title": "/dev: Ranked Rush",
+    "url": "https://www.leagueoflegends.com/en-us/news/dev/dev-ranked-rush",
+    "date": "2026-12-18T16:00:00.000Z"
+  },
+  {
+    "gameId": "valorant",
+    "source": "VALORANT",
+    "title": "Closing Out the 2026 VCT Season: Our Community, Our Growth, Our Future",
+    "url": "https://valorantesports.com/en-us/news/closing-out-the-2026-vct-season-our-community-our-growth-our-future",
+    "date": "2026-12-18T16:00:00.000Z"
+  },
+  {
+    "gameId": "psn",
+    "source": "PlayStation Blog",
+    "title": "Fate/Extra Record demo launches on PS5 today",
+    "url": "https://blog.playstation.com/2026/12/18/fate-extra-record-demo-launches-on-ps5-today/",
+    "date": "2026-12-18T15:01:06.000Z"
+  },
+  {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "Next Week on XBOX: New Games for December 21 to 25",
+    "url": "https://news.xbox.com/en-us/2026/12/18/next-week-on-xbox-new-games-for-december-21-to-25/",
+    "date": "2026-12-18T15:00:00.000Z"
+  },
+  {
+    "gameId": "psn",
+    "source": "PlayStation Blog",
+    "title": "Final Fantasy X: 25th Anniversary Interview",
+    "url": "https://blog.playstation.com/2026/12/18/final-fantasy-x-25th-anniversary-interview/",
+    "date": "2026-12-18T14:01:40.000Z"
+  },
+  {
     "gameId": "psn",
     "source": "PlayStation Blog",
     "title": "PS Blog Game of the Year 2026: The Winners",
@@ -70,20 +147,6 @@
     "date": "2026-12-17T16:00:00.000Z"
   },
   {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "Free Play Days – Call of Duty: Modern Warfare 4, NBA 2K27, Palworld, Mega Man Legacy Collection 2, and More",
-    "url": "https://news.xbox.com/en-us/2026/12/17/free-play-days-12-16-2026/",
-    "date": "2026-12-17T16:00:00.000Z"
-  },
-  {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "How to Buy a Digital Game as a Gift This Holiday",
-    "url": "https://news.xbox.com/en-us/2026/12/17/xbox-digital-game-gift-gifting-holiday-2026/",
-    "date": "2026-12-17T15:00:00.000Z"
-  },
-  {
     "gameId": "psn",
     "source": "PlayStation Blog",
     "title": "An inside look at how PS5 is tested for quality and reliability",
@@ -119,13 +182,6 @@
     "date": "2026-12-17T07:53:34.000Z"
   },
   {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "Mega Man: Dual Override Launches April 23, 2027, for XBOX Series X&#124;S",
-    "url": "https://news.xbox.com/en-us/2026/12/16/mega-man-dual-override-launches-april-23-2027-for-xbox/",
-    "date": "2026-12-17T00:30:00.000Z"
-  },
-  {
     "gameId": "cs2",
     "source": "Counter-Strike 2",
     "title": "Counter-Strike 2 Update",
@@ -159,13 +215,6 @@
     "title": "Anti-Cheat Enforcement Update - 12/16/2026",
     "url": "https://store.steampowered.com/news/app/1172470/view/675140507765047876",
     "date": "2026-12-16T18:08:31.000Z"
-  },
-  {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "Achievement Unlocked: The Story Behind Fiesta Online on XBOX",
-    "url": "https://news.xbox.com/en-us/2026/12/16/achievement-unlocked-the-story-behind-fiesta-online/",
-    "date": "2026-12-16T17:30:00.000Z"
   },
   {
     "gameId": "roblox",
@@ -217,13 +266,6 @@
     "url": "https://apps.apple.com/us/app/id1300146617"
   },
   {
-    "gameId": "psn",
-    "source": "PlayStation Blog",
-    "title": "(Philippines Only) Level Up Your Holidays! PlayStation Holiday Sale 2026 Brings Savings on PlayStation 5 Peripherals and Games",
-    "url": "https://blog.playstation.com/2026/12/15/20261216-sale/",
-    "date": "2026-12-16T02:00:00.000Z"
-  },
-  {
     "gameId": "steam",
     "source": "Steam",
     "title": "December fun on Steam: Your Steam Replay, and more!",
@@ -266,13 +308,6 @@
     "date": "2026-12-15T18:00:00.000Z"
   },
   {
-    "gameId": "psn",
-    "source": "PlayStation Blog",
-    "title": "Seasons greetings 2026 from PlayStation Blog and friends",
-    "url": "https://blog.playstation.com/2026/12/15/seasons-greetings-2026-from-playstation-blog-and-friends/",
-    "date": "2026-12-15T17:00:24.000Z"
-  },
-  {
     "gameId": "rocket_league",
     "source": "Rocket League",
     "title": "Rocket League S25 Patch Notes v2.80",
@@ -292,20 +327,6 @@
     "title": "Freeze For All Is Back",
     "url": "https://store.steampowered.com/news/app/359550/view/684147185623762521",
     "date": "2026-12-15T15:00:56.000Z"
-  },
-  {
-    "gameId": "psn",
-    "source": "PlayStation Blog",
-    "title": "Cast n Chill brings laid-back fishing to PS5 on December 21",
-    "url": "https://blog.playstation.com/2026/12/15/cast-n-chill-brings-laid-back-fishing-to-ps5-on-december-21/",
-    "date": "2026-12-15T13:00:10.000Z"
-  },
-  {
-    "gameId": "psn",
-    "source": "PlayStation Blog",
-    "title": "Astro Bot joins the Game Catalog today as we look back at PlayStation Plus in 2026",
-    "url": "https://blog.playstation.com/2026/12/15/astro-bot-joins-the-game-catalog-today-as-we-look-back-at-playstation-plus-in-2026/",
-    "date": "2026-12-15T12:00:35.000Z"
   },
   {
     "gameId": "valorant",
@@ -523,13 +544,6 @@
     "title": "PGC 2026: Grand Finals Participants Revealed!",
     "url": "https://store.steampowered.com/news/app/578080/view/719049336226318775",
     "date": "2026-12-07T16:02:42.000Z"
-  },
-  {
-    "gameId": "valorant",
-    "source": "VALORANT",
-    "title": "VALORANT Champions Tour: Season Awards!",
-    "url": "https://valorantesports.com/en-us/news/valorant-champions-tour-season-awards-2026",
-    "date": "2026-12-07T14:00:00.000Z"
   },
   {
     "gameId": "pubg_battlegrounds",
@@ -777,13 +791,6 @@
     "date": "2026-11-16T18:11:31.000Z"
   },
   {
-    "gameId": "league",
-    "source": "League of Legends",
-    "title": "TL;DW: Season 1 2027 Dev Update",
-    "url": "https://www.leagueoflegends.com/en-us/news/dev/tldw-season-1-2027-dev-update---lol-website-article-lollol27-s1225r001",
-    "date": "2026-11-16T16:00:00.000Z"
-  },
-  {
     "gameId": "rainbow_six",
     "source": "Rainbow Six Siege",
     "title": "Operation Vital Signal Revealed",
@@ -866,13 +873,6 @@
     "title": "Excavation Initiative",
     "url": "https://store.steampowered.com/news/app/2357570/view/717919626870135448",
     "date": "2026-11-03T20:00:44.000Z"
-  },
-  {
-    "gameId": "cod",
-    "source": "Call of Duty",
-    "title": "Call of Duty: Warzone Season 1: Everything You Need to Know",
-    "url": "https://store.steampowered.com/news/app/1938090/view/717920261052041976",
-    "date": "2026-11-02T18:04:54.000Z"
   },
   {
     "gameId": "rainbow_six",
