@@ -12,14 +12,12 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {
-    // Check localStorage or system preference
-    const saved = localStorage.getItem('theme') as Theme | null;
-    if (saved) return saved;
-    // Check system preference
-    if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-      return 'light';
+    // The legacy key also contained automatically detected device preferences.
+    try {
+      return localStorage.getItem('tradivex:manual-theme') === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
     }
-    return 'dark';
   });
 
   useEffect(() => {
@@ -32,12 +30,17 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       root.classList.add('dark');
       root.classList.remove('light');
     }
-    // Save to localStorage
-    localStorage.setItem('theme', theme);
+    root.style.colorScheme = theme;
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try {
+      localStorage.setItem('tradivex:manual-theme', next);
+    } catch {
+      // Keep the selected theme for this session when storage is unavailable.
+    }
   };
 
   return (

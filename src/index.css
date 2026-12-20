@@ -173,6 +173,14 @@ body { top: 0 !important; }
   color: #1e293b;
 }
 
+/* The header and name editor retain their dark surfaces in either theme. */
+.light header,
+.light header .text-white,
+.light #nickname-input {
+  color: #f1f5f9;
+  color-scheme: dark;
+}
+
 .light .border-slate-800 {
   border-color: #e2e8f0;
 }
