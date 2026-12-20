@@ -1,18 +1,16 @@
 import React, { useRef } from 'react';
 import { GameProfile } from '../types';
-import { Shuffle, X, Wand2, AlertTriangle, CheckCircle2, ShieldCheck, Copy, Check, Undo2 } from 'lucide-react';
-import { countCharacters } from '../lib/character-count';
+import { Shuffle, X, Wand2, AlertTriangle, CheckCircle2, ShieldCheck, Copy, Undo2 } from 'lucide-react';
 import { NAME_LANGUAGES } from '../data/languages';
 import { getLanguageUi } from '../data/language-ui';
-import { copyTextToClipboard } from '../lib/clipboard';
-import { plainBgmiName } from '../lib/paste-safe';
+import { compactNames, nameLength, reviewName } from '../lib/paste-safe';
 
 interface NameInputStylerProps {
   nameInput: string;
   setNameInput: (val: string) => void;
   selectedGame: GameProfile;
   onQuickSymbolClick: (symbol: string) => void;
-  onCopyPlain: (name: string) => Promise<boolean>;
+  onCopyPreview: (name: string) => Promise<boolean>;
   onReplaceName: (value: string) => void;
   onUndo: () => void;
   canUndo: boolean;
@@ -38,7 +36,7 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
   setNameInput,
   selectedGame,
   onQuickSymbolClick,
-  onCopyPlain,
+  onCopyPreview,
   onReplaceName,
   onUndo,
   canUndo,
@@ -48,13 +46,14 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
   setLanguage,
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [copiedSpace, setCopiedSpace] = React.useState(false);
 
   const [placement, setPlacement] = React.useState<'Before' | 'After' | 'At cursor'>('After');
   const hasName = /[\p{L}\p{N}]/u.test(nameInput);
   const preview = hasName ? nameInput.trim() : 'Name';
-  const charCount = countCharacters(nameInput);
-  const bgmiPlain = selectedGame.id === 'bgmi' ? plainBgmiName(nameInput, selectedGame.maxChars) : '';
+  const charCount = nameLength(nameInput, selectedGame);
+  const isBgmi = selectedGame.id === 'bgmi';
+  const compact = !onlyWorkingInGame ? compactNames(nameInput, selectedGame) : [];
+  const {plain, block: inputIssue} = reviewName(nameInput, selectedGame);
   const isOverLimit = selectedGame.maxChars !== null && charCount > selectedGame.maxChars;
   const isCloseToLimit = selectedGame.maxChars !== null && charCount >= selectedGame.maxChars - 2 && !isOverLimit;
   const cleanMode = onlyWorkingInGame;
@@ -69,13 +68,6 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
   const handleClear = () => {
     onReplaceName('');
     inputRef.current?.focus();
-  };
-
-  const handleCopyHangulSpace = () => {
-    void copyTextToClipboard('ㅤ').then((copied) => {
-      setCopiedSpace(copied);
-      setTimeout(() => setCopiedSpace(false), 2000);
-    });
   };
 
   return (
@@ -161,15 +153,28 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
         )}
       </div>
 
-      {selectedGame.id === 'bgmi' && nameInput.trim() && (
+      {nameInput.trim() && (
         <div className="space-y-2">
-          {bgmiPlain && <button type="button" onClick={() => onCopyPlain(bgmiPlain)}
+          {compact.length > 0 && <>
+            <p className="text-sm font-bold text-white">Tap to copy with one symbol</p>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {compact.map(name => <button key={name} type="button" aria-label={'Copy ' + name}
+                onClick={() => onCopyPreview(name)}
+                className="min-h-12 rounded-xl border border-cyan-700 bg-cyan-950/40 px-2 py-2 text-cyan-100 [overflow-wrap:anywhere]">
+                <bdi>{name}</bdi> <Copy className="inline h-4 w-4" />
+              </button>)}
+            </div>
+          </>}
+          {inputIssue && !isOverLimit && <p className="text-sm text-amber-300">{inputIssue}</p>}
+          {plain && <button type="button" onClick={() => onCopyPreview(plain)}
             className="min-h-12 w-full break-all rounded-xl bg-amber-400 px-3 py-2 text-sm font-bold text-black">
-            Copy plain name · {bgmiPlain}
+            Copy plain name · {plain}
           </button>}
-          <p className="text-xs leading-5 text-slate-300">{bgmiPlain
-            ? 'Blank on iPhone? Try this version without symbols. Paste into Notes first to check the spelling.'
-            : 'For a plain copy, type your name using A–Z or 0–9.'}</p>
+          <p className="text-xs leading-5 text-slate-300">{!plain
+            ? 'For a plain copy, enter an English spelling with letters or digits.'
+            : !onlyWorkingInGame && selectedGame.maxChars !== null && plain.length >= selectedGame.maxChars
+              ? 'Shorten your name to leave room for a symbol.'
+              : 'Check the spelling before confirming in game. If symbols look broken on iPhone, try the plain name.'}</p>
         </div>
       )}
 
@@ -178,7 +183,7 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
         <div className="p-3 rounded-xl bg-red-950/60 border border-red-800 text-red-300 text-xs flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 text-red-400 shrink-0" />
           <span>
-            <strong>Warning:</strong> {charCount} characters exceeds the {selectedGame.shortName} working limit of {selectedGame.maxChars} characters!
+            <strong>Shorten your name.</strong> The counter shows {charCount} of {selectedGame.maxChars} allowed for {selectedGame.shortName}.
           </span>
         </div>
       )}
@@ -206,7 +211,7 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
               </p>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {[['亗','ツ'], ['꧁༺','༻꧂'], ['★','★'], ['『','』']].map(([left, right]) => (
-                  <button key={left} type="button" disabled={!hasName}
+                  <button key={left} type="button" disabled={!hasName || !!reviewName(left + preview + right, selectedGame).block}
                     onClick={() => onReplaceName(left + preview + right)}
                     className="min-h-12 rounded-xl border border-amber-500/40 bg-amber-500/10 px-2 py-2 font-bold text-amber-200 [overflow-wrap:anywhere] disabled:opacity-60 hover:border-amber-400">
                     {left}<bdi className="text-white">{preview}</bdi>{right}
@@ -224,8 +229,9 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
                 ))}
               </div>
               <div className="grid grid-cols-[repeat(auto-fit,minmax(44px,1fr))] gap-1.5">
-                {POPULAR_QUICK_SYMBOLS.map(sym => (
+                {(isBgmi ? ['_', '.', ...POPULAR_QUICK_SYMBOLS] : POPULAR_QUICK_SYMBOLS).map(sym => (
                   <button key={sym} type="button" title={`Insert ${sym}`}
+                    disabled={placement !== 'At cursor' && selectedGame.maxChars !== null && nameLength(nameInput + sym, selectedGame) > selectedGame.maxChars}
                     onClick={() => placement === 'At cursor' ? onQuickSymbolClick(sym)
                       : onReplaceName(placement === 'Before' ? sym + nameInput : nameInput + sym)}
                     className="min-h-11 rounded-lg border border-slate-700 bg-[#0e1628] text-amber-300 hover:border-amber-400">
@@ -236,19 +242,7 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
             </div>
           )}
 
-          {!cleanMode && ['pubg', 'freefire'].includes(selectedGame.id) && <button
-            type="button"
-            onClick={handleCopyHangulSpace}
-            className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer border ${
-              copiedSpace
-                ? 'bg-emerald-500 text-black border-emerald-400 font-bold'
-                : 'bg-cyan-950/60 hover:bg-cyan-500 hover:text-black text-cyan-300 border-cyan-800'
-            }`}
-            title="Copy an invisible Hangul filler (U+3164)"
-          >
-            {copiedSpace ? <Check className="w-3 h-3 stroke-[3]" /> : <Copy className="w-3 h-3" />}
-            <span>[ㅤ] {copiedSpace ? 'Space Copied!' : 'Copy FF Space'}</span>
-          </button>}
+
         </div>
 
         <div className="flex flex-wrap items-center gap-2 ml-auto">

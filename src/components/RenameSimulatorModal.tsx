@@ -2,7 +2,7 @@ import { reviewName } from '../lib/paste-safe';
 import React, { useState } from 'react';
 import { GameProfile } from '../types';
 import { X, Check, AlertTriangle, Sparkles, Copy, CheckCircle2 } from 'lucide-react';
-import { countCharacters } from '../lib/character-count';
+import { nameLength } from '../lib/paste-safe';
 
 interface RenameSimulatorModalProps {
   isOpen: boolean;
@@ -24,7 +24,7 @@ export const RenameSimulatorModal: React.FC<RenameSimulatorModalProps> = ({
 
   if (!isOpen) return null;
 
-  const charCount = countCharacters(testedName);
+  const charCount = nameLength(testedName, selectedGame);
   const isOverCharLimit = selectedGame.maxChars !== null && charCount > selectedGame.maxChars;
 
   // Informational UTF-8 byte count; no publisher byte limit is checked here.

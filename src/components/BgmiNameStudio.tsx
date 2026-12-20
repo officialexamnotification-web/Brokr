@@ -49,11 +49,13 @@ function createCandidates(input: string, style: BgmiStyle, game: GameProfile) {
   if (!/[\p{L}\p{N}]/u.test(base)) return [];
   const bold = base.replace(/[a-zA-Z]/g, char =>
     String.fromCodePoint((char <= 'Z' ? 0x1d400 : 0x1d41a) + char.toUpperCase().charCodeAt(0) - 65));
-  const variants = style === 'minimal' ? [base, base.toUpperCase()] : [smallCaps(base), bold, base.toUpperCase(), base];
+  const variants = style === 'minimal' || game.id === 'bgmi'
+    ? [base, base.toUpperCase()] : [smallCaps(base), bold, base.toUpperCase(), base];
   const names = variants.flatMap((_, round) => frames[style].map((frame, index) =>
     frame.replace('#', () => variants[(index + round) % variants.length])));
   return [...new Set(names)].map(name => ({ name, ...reviewName(name, game) }))
-    .sort((a, b) => Number(Boolean(a.block)) - Number(Boolean(b.block))).slice(0, 12);
+    .sort((a, b) => Number(Boolean(a.block)) - Number(Boolean(b.block)) ||
+      (game.id === 'bgmi' ? a.size - b.size : 0)).slice(0, 12);
 }
 
 export const BgmiNameStudio: React.FC<BgmiNameStudioProps> = ({

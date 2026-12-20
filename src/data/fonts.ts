@@ -2,8 +2,7 @@ import { FontTransformation } from '../types';
 
 // Helper for Unicode range mapping
 function mapChars(text: string, mapObj: Record<string, string>): string {
-  return text
-    .split('')
+  return Array.from(text)
     .map(char => mapObj[char] || char)
     .join('');
 }
@@ -129,19 +128,19 @@ const upsideDownMap: Record<string, string> = {
 };
 
 function strikeThrough(text: string): string {
-  return text.split('').join('\u0336') + '\u0336';
+  return Array.from(text).join('\u0336') + '\u0336';
 }
 function slashThrough(text: string): string {
-  return text.split('').join('\u0337') + '\u0337';
+  return Array.from(text).join('\u0337') + '\u0337';
 }
 function underlineText(text: string): string {
-  return text.split('').join('\u0332') + '\u0332';
+  return Array.from(text).join('\u0332') + '\u0332';
 }
 function spacedText(text: string): string {
-  return text.split('').join(' ');
+  return Array.from(text).join(' ');
 }
 function invertedUpsideDown(text: string): string {
-  return text.split('').reverse().map(c => upsideDownMap[c] || c).join('');
+  return Array.from(text).reverse().map(c => upsideDownMap[c] || c).join('');
 }
 
 export const FONT_TRANSFORMATIONS: FontTransformation[] = [

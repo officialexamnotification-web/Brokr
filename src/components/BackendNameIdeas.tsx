@@ -197,7 +197,7 @@ export const BackendNameIdeas: React.FC<BackendNameIdeasProps> = ({
         <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-3">
           {names.map((item) => {
             const isCopied = copiedId === item.id;
-            const pasteReadyName = reviewName(item.name, selectedGame).plain;
+            const {plain: pasteReadyName, size, block} = reviewName(item.name, selectedGame);
             const isSafeCopied = copiedId === `safe-${item.id}`;
             const statusColor = item.compatibility === 'likely' ? 'text-emerald-300 border-emerald-800/60 bg-emerald-950/30' : item.compatibility === 'avoid' ? 'text-red-300 border-red-800/60 bg-red-950/30' : 'text-amber-300 border-amber-800/60 bg-amber-950/30';
             return (
@@ -207,15 +207,16 @@ export const BackendNameIdeas: React.FC<BackendNameIdeasProps> = ({
                     {item.compatibility === 'likely' ? <ShieldCheck className="h-3 w-3" /> : <AlertTriangle className="h-3 w-3" />}
                     {compatibilityLabel[item.compatibility]}
                   </span>
-                  <span className="font-mono text-[10px] text-slate-500">{item.characters}c</span>
+                  <span className="font-mono text-[10px] text-slate-500">{size}c</span>
                 </div>
+                {block && <p className="text-xs text-amber-300">{block}</p>}
                 <div className="mt-3 overflow-x-auto rounded-lg border border-slate-800/80 bg-[#080d1a] px-3 py-3 no-scrollbar">
                   <p className="whitespace-nowrap text-base font-bold tracking-wide text-white">{item.name}</p>
                 </div>
                 <div className="mt-2 flex items-center justify-between gap-2">
                   <span className="truncate text-[10px] text-slate-500">{item.vibe} · {item.meaning}</span>
                   <div className="flex min-w-0 flex-wrap items-center gap-1">
-                    <button onClick={() => onSaveName(item.name)} className="rounded-md border border-slate-800 px-2 py-1 text-[10px] font-bold text-slate-400 transition hover:border-slate-600 hover:text-white">Save</button>
+                    <button disabled={!!block} onClick={() => onSaveName(item.name)} className="rounded-md border border-slate-800 px-2 py-1 text-[10px] font-bold text-slate-400 transition hover:border-slate-600 hover:text-white disabled:opacity-40">Save</button>
                     {pasteReadyName && pasteReadyName !== item.name && <button onClick={() => copyName({ ...item, id: `safe-${item.id}`, name: pasteReadyName })} title="Copy a clean version for easier in-game paste" className={`max-w-full break-all rounded-md border px-2 py-1 text-[10px] font-bold ${isSafeCopied ? 'border-emerald-400 bg-emerald-500 text-black' : 'border-emerald-800/60 bg-emerald-950/30 text-emerald-300 hover:bg-emerald-500 hover:text-black'}`}>{isSafeCopied ? 'Copied' : 'Copy ' + pasteReadyName}</button>}
                     <button onClick={() => copyName(item)} className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-bold ${isCopied ? 'bg-emerald-500 text-black' : 'bg-cyan-500 text-black hover:bg-cyan-400'}`}>
                       {isCopied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}

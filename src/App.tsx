@@ -1,5 +1,5 @@
 import { recipeFor } from './data/name-recipes';
-import { reviewName } from './lib/paste-safe';
+import { nameLength, reviewName } from './lib/paste-safe';
 import { HandleVariants } from './components/HandleVariants';
 import { NAME_EXAMPLES } from './data/name-examples';
 import React, { lazy, Suspense, useState, useEffect } from 'react';
@@ -143,6 +143,11 @@ export default function App() {
 
   const handleSaveName = (name: string) => {
     if (!name.trim()) return;
+    const issue = reviewName(name, selectedGame).block;
+    if (issue && !savedNames.some(item => item.game === selectedGame.id && item.name === name)) {
+      showToast(issue);
+      return;
+    }
     setSavedNames((prev) => {
       const exists = prev.find(
         (item) =>
@@ -201,6 +206,10 @@ export default function App() {
     const start = input?.selectionStart ?? currentValue.length;
     const end = input?.selectionEnd ?? currentValue.length;
     const nextValue = currentValue.slice(0, start) + symbol + currentValue.slice(end);
+    if (selectedGame.maxChars !== null && nameLength(nextValue, selectedGame) > selectedGame.maxChars) {
+      showToast('Shorten the name before inserting this symbol.');
+      return;
+    }
     replaceNameInput(nextValue);
     window.requestAnimationFrame(() => {
       const activeInput = document.getElementById('nickname-input') as HTMLInputElement | null;
@@ -282,7 +291,7 @@ export default function App() {
               setNameInput={setNameInput}
               selectedGame={selectedGame}
               onQuickSymbolClick={(sym) => handleInsertSymbol(sym)}
-              onCopyPlain={handleCopyText}
+              onCopyPreview={handleCopyText}
               onReplaceName={replaceNameInput}
               onUndo={handleUndoName}
               canUndo={nameHistory.length > 0}

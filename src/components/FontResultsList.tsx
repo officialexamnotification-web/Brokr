@@ -2,7 +2,6 @@ import React, { useState, useMemo } from 'react';
 import { FONT_TRANSFORMATIONS } from '../data/fonts';
 import { FontTransformation, GameProfile, SavedNameItem } from '../types';
 import { Copy, Check, Heart, ExternalLink, ShieldCheck, AlertCircle, Sparkles, CreditCard, Search } from 'lucide-react';
-import { countCharacters } from '../lib/character-count';
 import { reviewName } from '../lib/paste-safe';
 
 const CLEAN_NAME_CARD: FontTransformation = {
@@ -59,6 +58,7 @@ export const FontResultsList: React.FC<FontResultsListProps> = ({
   const filteredFonts = useMemo(() => {
     if (cleanMode) return [CLEAN_NAME_CARD];
     return FONT_TRANSFORMATIONS.filter((font) => {
+      if (['strikethrough', 'slashed', 'underline'].includes(font.id)) return false;
       if (selectedCategory !== 'all' && font.category !== selectedCategory) {
         return false;
       }
@@ -145,9 +145,8 @@ export const FontResultsList: React.FC<FontResultsListProps> = ({
           if (!transformedName.trim()) return null;
           const isCopied = copiedId === font.id;
           const saved = isSaved(transformedName);
-          const charLength = countCharacters(transformedName);
+          const {reason, block, size: charLength} = reviewName(transformedName, selectedGame);
           const exceedsLimit = selectedGame.maxChars !== null && charLength > selectedGame.maxChars;
-          const {reason, block} = reviewName(transformedName, selectedGame);
           const pasteReadyName = reviewName(displayText, selectedGame).plain;
           const isGameCompatible = !reason;
 
