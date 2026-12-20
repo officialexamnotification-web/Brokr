@@ -5,12 +5,14 @@ import { countCharacters } from '../lib/character-count';
 import { NAME_LANGUAGES } from '../data/languages';
 import { getLanguageUi } from '../data/language-ui';
 import { copyTextToClipboard } from '../lib/clipboard';
+import { plainBgmiName } from '../lib/paste-safe';
 
 interface NameInputStylerProps {
   nameInput: string;
   setNameInput: (val: string) => void;
   selectedGame: GameProfile;
   onQuickSymbolClick: (symbol: string) => void;
+  onCopyPlain: (name: string) => Promise<boolean>;
   onReplaceName: (value: string) => void;
   onUndo: () => void;
   canUndo: boolean;
@@ -36,6 +38,7 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
   setNameInput,
   selectedGame,
   onQuickSymbolClick,
+  onCopyPlain,
   onReplaceName,
   onUndo,
   canUndo,
@@ -51,6 +54,7 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
   const hasName = /[\p{L}\p{N}]/u.test(nameInput);
   const preview = hasName ? nameInput.trim() : 'Name';
   const charCount = countCharacters(nameInput);
+  const bgmiPlain = selectedGame.id === 'bgmi' ? plainBgmiName(nameInput, selectedGame.maxChars) : '';
   const isOverLimit = selectedGame.maxChars !== null && charCount > selectedGame.maxChars;
   const isCloseToLimit = selectedGame.maxChars !== null && charCount >= selectedGame.maxChars - 2 && !isOverLimit;
   const cleanMode = onlyWorkingInGame;
@@ -157,6 +161,18 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
         )}
       </div>
 
+      {selectedGame.id === 'bgmi' && nameInput.trim() && (
+        <div className="space-y-2">
+          {bgmiPlain && <button type="button" onClick={() => onCopyPlain(bgmiPlain)}
+            className="min-h-12 w-full break-all rounded-xl bg-amber-400 px-3 py-2 text-sm font-bold text-black">
+            Copy plain name · {bgmiPlain}
+          </button>}
+          <p className="text-xs leading-5 text-slate-300">{bgmiPlain
+            ? 'Blank on iPhone? Try this version without symbols. Paste into Notes first to check the spelling.'
+            : 'For a plain copy, type your name using A–Z or 0–9.'}</p>
+        </div>
+      )}
+
       {/* Over limit alert */}
       {isOverLimit && (
         <div className="p-3 rounded-xl bg-red-950/60 border border-red-800 text-red-300 text-xs flex items-center gap-2">
@@ -220,8 +236,7 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
             </div>
           )}
 
-          {/* 1-Click Invisible Hangul Space for Free Fire / BGMI */}
-          {!cleanMode && ['bgmi', 'pubg', 'freefire'].includes(selectedGame.id) && <button
+          {!cleanMode && ['pubg', 'freefire'].includes(selectedGame.id) && <button
             type="button"
             onClick={handleCopyHangulSpace}
             className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer border ${
@@ -229,7 +244,7 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
                 ? 'bg-emerald-500 text-black border-emerald-400 font-bold'
                 : 'bg-cyan-950/60 hover:bg-cyan-500 hover:text-black text-cyan-300 border-cyan-800'
             }`}
-            title="Copy Free Fire & BGMI Invisible Hangul Filler (U+3164)"
+            title="Copy an invisible Hangul filler (U+3164)"
           >
             {copiedSpace ? <Check className="w-3 h-3 stroke-[3]" /> : <Copy className="w-3 h-3" />}
             <span>[ㅤ] {copiedSpace ? 'Space Copied!' : 'Copy FF Space'}</span>

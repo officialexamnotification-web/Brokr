@@ -282,6 +282,7 @@ export default function App() {
               setNameInput={setNameInput}
               selectedGame={selectedGame}
               onQuickSymbolClick={(sym) => handleInsertSymbol(sym)}
+              onCopyPlain={handleCopyText}
               onReplaceName={replaceNameInput}
               onUndo={handleUndoName}
               canUndo={nameHistory.length > 0}
@@ -500,7 +501,8 @@ export default function App() {
         <h2 id="review-title" className="font-bold">{review.game.shortName} name check</h2>
         <p className="my-3 break-all text-lg" dir="auto">{review.text}</p>
         <p className="text-sm text-amber-200">{check.reason}</p>
-        {check.plain && check.plain !== review.text && <button className="mt-4 min-h-12 w-full rounded-xl bg-amber-400 p-3 font-bold text-black break-all" onClick={() => confirmCopy(check.plain)}>Copy simpler name · {check.plain}</button>}
+        {review.game.id === 'bgmi' && <p className="mt-2 text-sm text-slate-300">{check.plain ? 'If BGMI pastes a blank name, try the plain spelling below.' : 'For a plain copy, go back and enter English letters or digits.'}</p>}
+        {check.plain && check.plain !== review.text && <button className="mt-4 min-h-12 w-full rounded-xl bg-amber-400 p-3 font-bold text-black break-all" onClick={() => confirmCopy(check.plain)}>{review.game.id === 'bgmi' ? 'Copy plain name' : 'Copy simpler name'} · {check.plain}</button>}
         {!check.block && <button className="mt-3 min-h-12 w-full rounded-xl border border-slate-600" onClick={() => confirmCopy(review.text)}>Copy original for testing</button>}
         <button className="mt-2 min-h-11 w-full text-cyan-200" onClick={() => setReview(null)}>Go back</button>
       </dialog>}

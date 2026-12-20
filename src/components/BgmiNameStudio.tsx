@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Check, Copy, ExternalLink, Heart, Search, ShieldCheck, Sparkles } from 'lucide-react';
 import { SYMBOL_CATEGORIES } from '../data/symbols';
 
-import { reviewName } from '../lib/paste-safe';
+import { reviewName, smallCapsAlphabet } from '../lib/paste-safe';
 import type { GameProfile } from '../types';
 
 interface BgmiNameStudioProps {
@@ -26,16 +26,12 @@ const STYLE_TABS: Array<{ id: BgmiStyle; label: string; description: string }> =
   { id: 'duo', label: 'Duo', description: 'Matching-style names for teammates' },
 ];
 
-const SMALL_CAPS: Record<string, string> = {
-  a: 'ᴀ', b: 'ʙ', c: 'ᴄ', d: 'ᴅ', e: 'ᴇ', f: 'ғ', g: 'ɢ', h: 'ʜ', i: 'ɪ', j: 'ᴊ', k: 'ᴋ', l: 'ʟ', m: 'ᴍ', n: 'ɴ', o: 'ᴏ', p: 'ᴘ', q: 'ǫ', r: 'ʀ', s: 's', t: 'ᴛ', u: 'ᴜ', v: 'ᴠ', w: 'ᴡ', x: 'x', y: 'ʏ', z: 'ᴢ',
-};
-
 const BGMI_SYMBOL_GROUPS = SYMBOL_CATEGORIES.filter((category) =>
   ['crowns', 'wings', 'stars', 'clan', 'kanji', 'aesthetic'].includes(category.id),
 );
 
 function smallCaps(value: string): string {
-  return Array.from(value.toLowerCase()).map((char) => SMALL_CAPS[char] || char).join('');
+  return value.toLowerCase().replace(/[a-z]/g, char => smallCapsAlphabet[char.charCodeAt(0) - 97]);
 }
 
 const frames: Record<BgmiStyle, string[]> = {

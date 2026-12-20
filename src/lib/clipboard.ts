@@ -9,20 +9,26 @@ export async function copyTextToClipboard(value: string): Promise<boolean> {
     // browsers, embedded previews and pages without clipboard permission.
   }
 
+  const textarea = document.createElement('textarea');
+  const previous = document.activeElement;
   try {
-    const textarea = document.createElement('textarea');
     textarea.value = value;
     textarea.setAttribute('readonly', '');
     textarea.style.position = 'fixed';
-    textarea.style.top = '-9999px';
+    textarea.style.top = '0';
+    textarea.style.fontSize = '16px';
     textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
-    textarea.focus();
+    // Outside an open modal the document is inert, so selection can silently fail.
+    (document.querySelector('dialog[open]') ?? document.body).appendChild(textarea);
+    textarea.focus({ preventScroll: true });
     textarea.select();
-    const copied = document.execCommand('copy');
-    textarea.remove();
-    return copied;
+    textarea.setSelectionRange(0, value.length);
+    return document.activeElement === textarea && textarea.selectionEnd === value.length &&
+      textarea.selectionStart === 0 && document.execCommand('copy');
   } catch {
     return false;
+  } finally {
+    textarea.remove();
+    if (previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true });
   }
 }
