@@ -1,5 +1,33 @@
 [
   {
+    "gameId": "psn",
+    "source": "PlayStation Blog",
+    "title": "S.T.A.L.K.E.R. 2 mods arrive on PS5, ready to install today",
+    "url": "https://blog.playstation.com/2026/12/21/s-t-a-l-k-e-r-2-mods-arrive-on-ps5-ready-to-install-today/",
+    "date": "2026-12-21T15:00:28.000Z"
+  },
+  {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "Four Generations of XBOX, One Game Pass Subscription, and Countless Ways to Play This Holiday",
+    "url": "https://news.xbox.com/en-us/2026/12/21/four-generations-xbox-game-pass-holiday/",
+    "date": "2026-12-21T14:00:00.000Z"
+  },
+  {
+    "gameId": "psn",
+    "source": "PlayStation Blog",
+    "title": "PlayStation Store’s Holiday Sale promotion starts December 21",
+    "url": "https://blog.playstation.com/2026/12/21/playstation-stores-holiday-sale-promotion-starts-december-21/",
+    "date": "2026-12-21T13:00:13.000Z"
+  },
+  {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "Gear Up For The Holidays With XBOX Accessories",
+    "url": "https://news.xbox.com/en-us/2026/12/21/designed-for-xbox-holiday-gift-guide-2026/",
+    "date": "2026-12-21T13:00:00.000Z"
+  },
+  {
     "gameId": "xbox",
     "source": "Xbox Wire",
     "title": "Expanding the Worlds of Halo and Warcraft with Skydance",
@@ -105,20 +133,6 @@
     "date": "2026-12-17T22:43:53.000Z"
   },
   {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "PBA Pro Bowling 2027 is Here &#8211; These are the Biggest Changes Since 2026",
-    "url": "https://news.xbox.com/en-us/2026/12/17/pba-pro-bowling-2027-is-here/",
-    "date": "2026-12-17T21:00:00.000Z"
-  },
-  {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "Fell &#038; Sell’s Console Release Brings Player-Driven Updates and More",
-    "url": "https://news.xbox.com/en-us/2026/12/17/fell-sells-console-release/",
-    "date": "2026-12-17T19:30:00.000Z"
-  },
-  {
     "gameId": "steam",
     "source": "Steam",
     "title": "The Steam Winter Sale is here!",
@@ -154,13 +168,6 @@
     "date": "2026-12-17T13:00:05.000Z"
   },
   {
-    "gameId": "psn",
-    "source": "PlayStation Blog",
-    "title": "Escape the Backrooms invites you to the Afterparty Update, live today",
-    "url": "https://blog.playstation.com/2026/12/17/escape-the-backrooms-invites-you-to-the-afterparty-update-live-today/",
-    "date": "2026-12-17T12:00:55.000Z"
-  },
-  {
     "gameId": "stumble_guys",
     "source": "App Store · US",
     "date": "2026-12-17T10:55:13.000Z",
@@ -194,13 +201,6 @@
     "title": "FURIA, Champions of Singapore",
     "url": "https://store.steampowered.com/news/app/730/view/687524885344290673",
     "date": "2026-12-16T23:09:34.000Z"
-  },
-  {
-    "gameId": "psn",
-    "source": "PlayStation Blog",
-    "title": "Mega Man: Dual Override launches April 23 on PS5 &#038; PS4",
-    "url": "https://blog.playstation.com/2026/12/16/mega-man-dual-override-launches-april-23-on-ps5-ps4/",
-    "date": "2026-12-16T22:31:16.000Z"
   },
   {
     "gameId": "steam",
