@@ -170,19 +170,11 @@
     "date": "2026-12-19"
   },
   "tournaments": {
-    "hash": "6edf226ddc6f228b8445dd13d13cc8958c43d1faeed11f5cf54d178fb5ae8411",
-    "date": "2026-12-20"
+    "hash": "f5325a128bfeea44a850237bcc4a7e4647171b3ef916063cb76a921f0d88fc0f",
+    "date": "2026-12-21"
   },
   "tournaments/valorant-vlr-3128": {
     "hash": "088ab79fa23f020b81dc1c88bc492ba9c59359c67718c19bbd491a63620e6fd9",
-    "date": "2026-12-15"
-  },
-  "tournaments/valorant-vlr-3122": {
-    "hash": "77bb356da477c8f050237d99b892fd63395058e57d10ef98b06b78750c7fb329",
-    "date": "2026-12-15"
-  },
-  "tournaments/valorant-vlr-3126": {
-    "hash": "e37c27b7e8dd62b286462d8a4dcf3767e275837ff452c2f2db3a3430432ad724",
     "date": "2026-12-15"
   },
   "tournaments/valorant-vlr-3132": {
@@ -193,33 +185,9 @@
     "hash": "4eb4cb0577b500437fcbb45951425ca54a73af1847fcdb9489e934f6410a9b5b",
     "date": "2026-12-15"
   },
-  "tournaments/valorant-vlr-3219": {
-    "hash": "4e2241449875d7b802075d21a41f2f424f259f8fed8426259f5b3ae616415aec",
-    "date": "2026-12-15"
-  },
   "tournaments/valorant-vlr-3247": {
     "hash": "b86b10b6c0b1e91e816255716552531ceda0cd52cd48c0019a1ee87a32e48a9f",
     "date": "2026-12-15"
-  },
-  "tournaments/valorant-vlr-3257": {
-    "hash": "95f9e2f4491982cfffa8da17b64d6de85b100b8b771a76e2f7281bcc3e7f1d75",
-    "date": "2026-12-15"
-  },
-  "tournaments/valorant-vlr-3255": {
-    "hash": "7b1c002dd48830a0a5ae77c5c430927d6aab97b4e83c2525303adceadb7319ad",
-    "date": "2026-12-15"
-  },
-  "tournaments/valorant-vlr-3264": {
-    "hash": "3214f9c44bba6514a306267f33516ddd2a695f762003253159deb32555b71e9a",
-    "date": "2026-12-18"
-  },
-  "tournaments/valorant-vlr-3236": {
-    "hash": "053b8481d65beeb425f2eb678d5416a0268072a45197fcdd354091af48f9d062",
-    "date": "2026-12-17"
-  },
-  "tournaments/valorant-vlr-3263": {
-    "hash": "aa20e217e8c5c92bdfe69ccaef213c20dfafb25f6c8ab4353ac3841b7579efcc",
-    "date": "2026-12-19"
   },
   "tournaments/valorant-vlr-3182": {
     "hash": "d01d924ed48a19ebd185da5b7718f84f913a343b3cc542f38a8ce1737ec5ee33",
