@@ -1,5 +1,26 @@
 [
   {
+    "gameId": "honor_of_kings",
+    "source": "App Store · US",
+    "date": "2026-12-21T23:33:48.000Z",
+    "title": "Honor of Kings · iOS version 12.2.1.1",
+    "url": "https://apps.apple.com/us/app/id1619254071"
+  },
+  {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "2026 XBOX Console Experience Wrap Up &#124; Official XBOX Podcast",
+    "url": "https://news.xbox.com/en-us/2026/12/21/2026-xbox-console-experience-wrap-up-official-xbox-podcast/",
+    "date": "2026-12-21T18:05:00.000Z"
+  },
+  {
+    "gameId": "psn",
+    "source": "PlayStation Blog",
+    "title": "Tagah Joins Avatar Legends: The Fighting Game on PS5",
+    "url": "https://blog.playstation.com/2026/12/21/tagah-joins-avatar-legends-the-fighting-game-on-ps5/",
+    "date": "2026-12-21T17:00:40.000Z"
+  },
+  {
     "gameId": "psn",
     "source": "PlayStation Blog",
     "title": "S.T.A.L.K.E.R. 2 mods arrive on PS5, ready to install today",
@@ -105,13 +126,6 @@
     "date": "2026-12-18T15:01:06.000Z"
   },
   {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "Next Week on XBOX: New Games for December 21 to 25",
-    "url": "https://news.xbox.com/en-us/2026/12/18/next-week-on-xbox-new-games-for-december-21-to-25/",
-    "date": "2026-12-18T15:00:00.000Z"
-  },
-  {
     "gameId": "psn",
     "source": "PlayStation Blog",
     "title": "Final Fantasy X: 25th Anniversary Interview",
@@ -159,13 +173,6 @@
     "title": "TFT Pro Circuit - Prismatic Tour: Everything You Need to Know",
     "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/esports/tft-pro-circuit-prismatic-tour-everything-you-need-to-know",
     "date": "2026-12-17T16:00:00.000Z"
-  },
-  {
-    "gameId": "psn",
-    "source": "PlayStation Blog",
-    "title": "An inside look at how PS5 is tested for quality and reliability",
-    "url": "https://blog.playstation.com/2026/12/17/an-inside-look-at-how-ps5-is-tested-for-quality-and-reliability/",
-    "date": "2026-12-17T13:00:05.000Z"
   },
   {
     "gameId": "stumble_guys",
@@ -936,13 +943,6 @@
     "title": "EA SPORTS FC™ 27 is available now",
     "url": "https://store.steampowered.com/news/app/3405690/view/708909893000627702",
     "date": "2026-09-25T10:34:23.000Z"
-  },
-  {
-    "gameId": "honor_of_kings",
-    "source": "App Store · US",
-    "date": "2026-09-22T23:33:21.000Z",
-    "title": "Honor of Kings · iOS version 12.1.1.1",
-    "url": "https://apps.apple.com/us/app/id1619254071"
   },
   {
     "gameId": "rocket_league",
