@@ -1,5 +1,19 @@
 [
   {
+    "gameId": "apex",
+    "source": "Apex Legends",
+    "title": "Apex Legends™ End of Year Sale",
+    "url": "https://store.steampowered.com/news/app/1172470/view/448834719639930894",
+    "date": "2026-12-23T00:24:59.000Z"
+  },
+  {
+    "gameId": "psn",
+    "source": "PlayStation Blog",
+    "title": "Inside Echoes of Spencer with Resident Evil Requiem’s producer, pre-orders live today",
+    "url": "https://blog.playstation.com/2026/12/22/inside-echoes-of-spencer-with-resident-evil-requiems-producer-pre-orders-live-today/",
+    "date": "2026-12-23T00:00:00.000Z"
+  },
+  {
     "gameId": "steam",
     "source": "Steam",
     "title": "Steam Client Update - December 22nd",
@@ -145,13 +159,6 @@
     "title": "Fate/Extra Record demo launches on PS5 today",
     "url": "https://blog.playstation.com/2026/12/18/fate-extra-record-demo-launches-on-ps5-today/",
     "date": "2026-12-18T15:01:06.000Z"
-  },
-  {
-    "gameId": "psn",
-    "source": "PlayStation Blog",
-    "title": "Final Fantasy X: 25th Anniversary Interview",
-    "url": "https://blog.playstation.com/2026/12/18/final-fantasy-x-25th-anniversary-interview/",
-    "date": "2026-12-18T14:01:40.000Z"
   },
   {
     "gameId": "cod",
@@ -551,13 +558,6 @@
     "title": "Dota 2 Update - 12/7/2026",
     "url": "https://store.steampowered.com/news/app/570/view/689775938650507805",
     "date": "2026-12-07T23:52:43.000Z"
-  },
-  {
-    "gameId": "apex",
-    "source": "Apex Legends",
-    "title": "Drop into the cold zone in style",
-    "url": "https://store.steampowered.com/news/app/1172470/view/680768739393669874",
-    "date": "2026-12-07T19:13:15.000Z"
   },
   {
     "gameId": "pubg_battlegrounds",
