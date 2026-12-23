@@ -1,5 +1,12 @@
 [
   {
+    "gameId": "pubg_battlegrounds",
+    "source": "PUBG: Battlegrounds",
+    "title": "PUBG: BATTLEGROUNDS Weekly Bans Notice (12/14~12/20)",
+    "url": "https://store.steampowered.com/news/app/578080/view/759583093144160147",
+    "date": "2026-12-23T07:00:14.000Z"
+  },
+  {
     "gameId": "apex",
     "source": "Apex Legends",
     "title": "Apex Legends™ End of Year Sale",
@@ -572,13 +579,6 @@
     "title": "PGC 2026: Survival Stage Day 5 is LIVE!",
     "url": "https://store.steampowered.com/news/app/578080/view/719049336226318132",
     "date": "2026-12-06T10:09:16.000Z"
-  },
-  {
-    "gameId": "pubg_battlegrounds",
-    "source": "PUBG: Battlegrounds",
-    "title": "PGC 2026: Survival Stage Day 4 is LIVE!",
-    "url": "https://store.steampowered.com/news/app/578080/view/719049336226317972",
-    "date": "2026-12-05T08:00:17.000Z"
   },
   {
     "gameId": "gta_online",
