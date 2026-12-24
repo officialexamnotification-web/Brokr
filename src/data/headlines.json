@@ -1,5 +1,12 @@
 [
   {
+    "gameId": "marvel_rivals",
+    "source": "Marvel Rivals",
+    "title": "Marvel Rivals Version 20261224 Patch Notes",
+    "url": "https://store.steampowered.com/news/app/2767030/view/204514440888977660",
+    "date": "2026-12-24T08:41:42.000Z"
+  },
+  {
     "gameId": "pubg_battlegrounds",
     "source": "PUBG: Battlegrounds",
     "title": "PUBG: BATTLEGROUNDS Weekly Bans Notice (12/14~12/20)",
@@ -817,13 +824,6 @@
     "title": "Operation Vital Signal Revealed",
     "url": "https://store.steampowered.com/news/app/359550/view/684144535690805611",
     "date": "2026-11-15T16:00:28.000Z"
-  },
-  {
-    "gameId": "marvel_rivals",
-    "source": "Marvel Rivals",
-    "title": "Marvel Rivals Version 20261113 Patch Notes - Season 11 Arrives",
-    "url": "https://store.steampowered.com/news/app/2767030/view/703284306606293379",
-    "date": "2026-11-12T09:44:14.000Z"
   },
   {
     "gameId": "pubg",
