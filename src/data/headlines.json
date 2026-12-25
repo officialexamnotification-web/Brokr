@@ -1,5 +1,12 @@
 [
   {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "Mysterious Mages Join Starward and Nanoha EXGV Collaboration Begins Today",
+    "url": "https://news.xbox.com/en-us/2026/12/24/mysterious-mages-join-starward/",
+    "date": "2026-12-24T21:00:00.000Z"
+  },
+  {
     "gameId": "marvel_rivals",
     "source": "Marvel Rivals",
     "title": "Marvel Rivals Version 20261224 Patch Notes",
@@ -124,13 +131,6 @@
     "title": "Dumpster Gang on PC: “Trash Talking” With Creators of the Viral Raccoon Game",
     "url": "https://news.xbox.com/en-us/2026/12/18/dumpster-gang-on-pc/",
     "date": "2026-12-18T23:00:00.000Z"
-  },
-  {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "Take on the Horde in Arcade Slay-Em-Up Outbreak Vengeance, Available Now",
-    "url": "https://news.xbox.com/en-us/2026/12/18/take-on-the-horde-in-arcade-slay-em-up-outbreak-vengeance/",
-    "date": "2026-12-18T20:30:00.000Z"
   },
   {
     "gameId": "psn",
