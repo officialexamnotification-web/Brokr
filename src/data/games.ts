@@ -472,6 +472,8 @@ export const FEATURED_GAMES = featuredIds.map(id => {
   if (!game) throw new Error(`Unknown featured game: ${id}`);
   return game;
 });
+export const PRIORITY_GENERATOR_LINKS = [...FEATURED_GAMES.slice(0, 5),
+  ...['bgmi', 'cs2', 'pubg', 'cod'].map(id => POPULAR_GAMES.find(game => game.id === id)!)];
 export const GAME_DIRECTORY = [
   ...FEATURED_GAMES,
   ...POPULAR_GAMES.filter(game => !featuredIds.includes(game.id)),

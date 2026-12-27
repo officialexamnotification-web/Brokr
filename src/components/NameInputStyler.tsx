@@ -3,7 +3,7 @@ import { GameProfile } from '../types';
 import { Shuffle, X, Wand2, AlertTriangle, CheckCircle2, ShieldCheck, Copy, Undo2 } from 'lucide-react';
 import { NAME_LANGUAGES } from '../data/languages';
 import { getLanguageUi } from '../data/language-ui';
-import { compactNames, nameLength, reviewName } from '../lib/paste-safe';
+import { bgmiLetterAndNumberIdeas, compactNames, nameLength, reviewName } from '../lib/paste-safe';
 
 interface NameInputStylerProps {
   nameInput: string;
@@ -52,7 +52,9 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
   const preview = hasName ? nameInput.trim() : 'Name';
   const charCount = nameLength(nameInput, selectedGame);
   const isBgmi = selectedGame.id === 'bgmi';
-  const compact = !onlyWorkingInGame ? compactNames(nameInput, selectedGame) : [];
+  const compact = onlyWorkingInGame
+    ? (isBgmi ? bgmiLetterAndNumberIdeas(nameInput, selectedGame.maxChars ?? 14) : [])
+    : compactNames(nameInput, selectedGame);
   const {plain, block: inputIssue} = reviewName(nameInput, selectedGame);
   const isOverLimit = selectedGame.maxChars !== null && charCount > selectedGame.maxChars;
   const isCloseToLimit = selectedGame.maxChars !== null && charCount >= selectedGame.maxChars - 2 && !isOverLimit;
@@ -125,7 +127,7 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
-            <span>{cleanMode ? '✓ Clean Gamertag Mode' : onlyWorkingInGame ? `✓ ${selectedGame.shortName} Conservative Candidates` : 'All Fonts'}</span>
+            <span>{isBgmi ? (cleanMode ? 'Letters & numbers' : 'Decorative symbols') : (cleanMode ? '✓ Clean Gamertag Mode' : 'All Fonts')}</span>
           </button>
         </div>
       </div>
@@ -156,7 +158,7 @@ export const NameInputStyler: React.FC<NameInputStylerProps> = ({
       {nameInput.trim() && (
         <div className="space-y-2">
           {compact.length > 0 && <>
-            <p className="text-sm font-bold text-white">Tap to copy with one symbol</p>
+            <p className="text-sm font-bold text-white">{cleanMode ? 'Letter and number ideas' : 'Tap to copy with one symbol'}</p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {compact.map(name => <button key={name} type="button" aria-label={'Copy ' + name}
                 onClick={() => onCopyPreview(name)}

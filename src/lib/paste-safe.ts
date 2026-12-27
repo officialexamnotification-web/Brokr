@@ -22,6 +22,19 @@ export function nameLength(text: string, game: GameProfile) {
   return game.id === 'bgmi' ? text.length : countCharacters(text);
 }
 
+export function bgmiLetterAndNumberIdeas(value: string, limit: number) {
+  const stem = toPasteReadyName(value, null);
+  if (!stem || stem.length > limit) return [];
+  const alternatives = [
+    stem.toUpperCase().replace(/[AEIO]/g, letter => ({ A: '4', E: '3', I: '1', O: '0' })[letter] ?? letter),
+    stem.toUpperCase(),
+    stem + '7',
+    'x' + stem + 'x',
+    stem + 'OP',
+  ];
+  return [...new Set(alternatives)].filter(name => name !== stem && name.length <= limit);
+}
+
 export function compactNames(value: string, game: GameProfile) {
   if (riot.has(game.id)) return [];
   const stem = toPasteReadyName(value, null);

@@ -246,6 +246,10 @@ export function getGameSeo(game: GameProfile): GameSeoContent {
     features: [],
     faqs: [
       ...guide.faqs,
+      ...(game.id === 'bgmi' ? [{
+        question: 'Why does my BGMI name paste blank on iPhone?',
+        answer: 'If your rename field strips an underscore or goes blank with a symbol, start with letters and numbers. For example, replace Devil★ with D3V1L or xDevilx. Keep the name within 14 characters and check the pasted spelling before using a Rename Card. A preview cannot verify which symbols your game accepts.',
+      }] : []),
       { question: `Will every symbol work in ${game.shortName}?`, answer: `${game.compatibilityNote} Test the copied result in the current client.` },
     ],
   };

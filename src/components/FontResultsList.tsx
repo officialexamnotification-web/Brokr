@@ -53,7 +53,9 @@ export const FontResultsList: React.FC<FontResultsListProps> = ({
   ];
 
   const cleanMode = onlyWorkingInGame;
-  const cleanDisplayText = displayText.normalize('NFKC').replace(/[^\p{L}\p{N}\p{M}]/gu, '');
+  const cleanDisplayText = selectedGame.id === 'bgmi'
+    ? reviewName(displayText, selectedGame).plain
+    : displayText.normalize('NFKC').replace(/[^\p{L}\p{N}\p{M}]/gu, '');
 
   const filteredFonts = useMemo(() => {
     if (cleanMode) return [CLEAN_NAME_CARD];

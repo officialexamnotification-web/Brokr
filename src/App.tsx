@@ -4,10 +4,11 @@ import { HandleVariants } from './components/HandleVariants';
 import { NAME_EXAMPLES } from './data/name-examples';
 import React, { lazy, Suspense, useState, useEffect } from 'react';
 import { GameProfile, SavedNameItem } from './types';
-import { FEATURED_GAMES } from './data/games';
+import { FEATURED_GAMES, PRIORITY_GENERATOR_LINKS } from './data/games';
 import { getGameBySlug, getGameSeo, HOME_SEO, SITE_DISPLAY_NAME, SITE_NAME, SITE_SUFFIX } from './data/game-seo';
 import { applySeo } from './lib/seo';
 import { getGameNameMode } from './lib/game-mode';
+
 import { copyTextToClipboard } from './lib/clipboard';
 import { Header } from './components/Header';
 import { ContentLanguagePicker } from './components/ContentLanguagePicker';
@@ -22,6 +23,11 @@ import {
   Gamepad2, Sparkles, Shield, Trophy, Flame, 
   HelpCircle, CheckCircle, Info, Star, Crosshair
 } from 'lucide-react';
+
+function defaultCleanMode(gameId: string) {
+  return getGameNameMode(gameId) === 'clean' ||
+    (gameId === 'bgmi' && typeof navigator !== 'undefined' && /iPhone|iPod/i.test(navigator.userAgent));
+}
 
 const BgmiNameStudio = lazy(() => import('./components/BgmiNameStudio').then((module) => ({ default: module.BgmiNameStudio })));
 const InvisibleSpaceGenerator = lazy(() => import('./components/InvisibleSpaceGenerator').then((module) => ({ default: module.InvisibleSpaceGenerator })));
@@ -51,7 +57,7 @@ export default function App() {
   });
   const [selectedGame, setSelectedGame] = useState<GameProfile>(initialRouteGame || FEATURED_GAMES[0]);
   const [routeGameId, setRouteGameId] = useState<string | null>(initialRouteGame?.id || null);
-  const [onlyWorkingInGame, setOnlyWorkingInGame] = useState<boolean>(getGameNameMode((initialRouteGame ?? FEATURED_GAMES[0]).id) === 'clean');
+  const [onlyWorkingInGame, setOnlyWorkingInGame] = useState(() => defaultCleanMode((initialRouteGame ?? FEATURED_GAMES[0]).id));
   const [savedNames, setSavedNames] = useState<SavedNameItem[]>(() => {
     try {
       const saved = localStorage.getItem('nickzone_saved_names');
@@ -77,7 +83,7 @@ export default function App() {
       const nextGame = gameFromCurrentPath();
       setSelectedGame(nextGame || FEATURED_GAMES[0]);
       setRouteGameId(nextGame?.id || null);
-      setOnlyWorkingInGame(getGameNameMode((nextGame ?? FEATURED_GAMES[0]).id) === 'clean');
+      setOnlyWorkingInGame(defaultCleanMode((nextGame ?? FEATURED_GAMES[0]).id));
       setActiveTab('generator');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -238,7 +244,7 @@ export default function App() {
     if (window.location.pathname !== '/') window.history.pushState({}, '', '/');
     setSelectedGame(FEATURED_GAMES[0]);
     setRouteGameId(null);
-    setOnlyWorkingInGame(getGameNameMode(FEATURED_GAMES[0].id) === 'clean');
+    setOnlyWorkingInGame(defaultCleanMode(FEATURED_GAMES[0].id));
     setActiveTab('generator');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -247,7 +253,7 @@ export default function App() {
     window.history.pushState({}, '', `/${game.slug}`);
     setSelectedGame(game);
     setRouteGameId(game.id);
-    setOnlyWorkingInGame(getGameNameMode(game.id) === 'clean');
+    setOnlyWorkingInGame(defaultCleanMode(game.id));
     setActiveTab('generator');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -281,6 +287,14 @@ export default function App() {
         <h1 className="font-gaming text-xl font-black text-white sm:text-3xl">
           {routeGameId ? getGameSeo(selectedGame).h1 : HOME_SEO.h1}
         </h1>
+
+        {!routeGameId && <nav aria-label="Popular game generators" className="flex flex-wrap gap-2">
+          {PRIORITY_GENERATOR_LINKS.map(game => (
+            <a key={game.id} href={`/${game.slug}`} className="inline-flex min-h-11 items-center rounded-lg border border-slate-700 px-3 text-xs font-bold text-cyan-200 hover:border-cyan-400">
+              {game.shortName} name generator
+            </a>
+          ))}
+        </nav>}
 
         {/* Tab 1: Font Generator */}
         {activeTab === 'generator' && (
@@ -345,7 +359,7 @@ export default function App() {
               <HandleVariants key={selectedGame.id} name={nameInput} maxChars={selectedGame.maxChars} onUse={replaceNameInput} />}
 
             {/* Shared backend generator: language pools, decorations and game rules */}
-            {!invalidCleanName && selectedGame.id !== 'pubg' && (
+            {!invalidCleanName && selectedGame.id !== 'pubg' && !(selectedGame.id === 'bgmi' && onlyWorkingInGame) && (
               <BackendNameIdeas
                 keyword={nameInput}
                 selectedGame={selectedGame}
