@@ -199,6 +199,21 @@ body { top: 0 !important; }
 #seo-content nav a { display: inline-block; margin: .5rem 1rem .5rem 0; }
 #seo-content ul { list-style: disc; padding-left: 1.5rem; }
 
+.static-generator .static-generator-brand {
+  color: #f8fafc;
+  text-decoration: none;
+  font-weight: 800;
+}
+.static-generator details {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #334155;
+  border-radius: 0.75rem;
+  background: #080d1a;
+}
+.static-generator summary { cursor: pointer; font-weight: 700; }
+.static-generator p { margin-block: 0.5rem; }
+
 @media (max-width: 640px) {
   #seo-content { padding: 1rem; }
   #seo-content nav a { min-height: 44px; padding-block: 9px; }

@@ -2,15 +2,15 @@ import { POPULAR_GAMES } from './games.js';
 
 type Recipe = [example: string, advice: string, related: string];
 const recipes: Record<string, Recipe> = {
-  bgmi: ['Rai7', 'Try AX〆Rai for a squad tag. If the separator disappears, use AXRai. Keep Rai at the end so teammates can distinguish you from other AX players.', 'pubg freefire cod'],
+  bgmi: ['Rai7', 'On iPhone, try a letter-and-number name such as Rai7 or AXRai when a symbol pastes blank. Keep the full spelling within 14 characters and preview it before confirming the rename.', 'pubg freefire cod'],
   pubg: ['EchoDrop', 'Compare EchoDrop with Echo〆Drop on the team list. If the symbol appears as a box, keep the capital D to separate the words.', 'bgmi pubg_battlegrounds freefire'],
   pubg_battlegrounds: ['PanRidge', 'For a duo, pair PanRidge with PanCreek. Keep the location word distinct so a teammate can call one player without reading a number.', 'pubg steam apex'],
   dota2: ['LotusFive', 'LotusFive hints at a support role. If you switch positions, use LotusRune so the number does not imply a fixed role.', 'steam league teamfight_tactics'],
   freefire: ['AceGloo', 'Try Ace亗Gloo with one middle emblem. If it fails, paste AceGloo first, then try a shorter variation like AceG7 before adding decoration.', 'bgmi pubg brawl_stars'],
   valorant: ['MintPeek', 'For MintPeek#K7X, put MintPeek in the Riot game name field and K7X in the tagline field. Use 3 to 16 alphanumeric characters for the game name.', 'league teamfight_tactics cs2'],
   cod: ['PatrolSix', 'If your squad uses a separate clan field, keep the handle PatrolSix and enter the tag there. Avoid copying the same clan prefix into both fields.', 'rainbow_six cs2 bgmi'],
-  cs2: ['KiteMid', 'A scoreboard can put a team label next to your alias. Try KiteMid instead of a bracketed team tag and compare it with Kite on a narrow display.', 'steam valorant rainbow_six'],
-  fortnite: ['SkyTweak', 'An Epic display name needs 3 to 16 characters. SkyTweak leaves room for a duo suffix like SkyTweak7. Avoid putting your real name or birthday in the suffix.', 'xbox psn apex'],
+  cs2: ['KiteMid', 'Copy KiteMid as a Steam profile name idea and preview it on the CS2 scoreboard. Your Steam profile name is editable. Your Steam account login name stays the same.', 'steam valorant rainbow_six'],
+  fortnite: ['SkyTweak', 'An Epic display name needs 3 to 16 characters. SkyTweak leaves room for a duo suffix like SkyTweak7. On PlayStation or Xbox, check the console name friends see before you rename your Epic profile.', 'xbox psn apex'],
   apex: ['ZipEcho', 'A trio could use ZipEcho, ZipLark and ZipRune. Call out Echo, Lark and Rune in voice chat before committing to the shared prefix.', 'fortnite pubg_battlegrounds xbox'],
   minecraft: ['Moss_Owl', 'For a Java profile try Moss_Owl. For a shared Java and Bedrock identity, try MossOwl first and check the Xbox gamertag separately.', 'xbox roblox steam'],
   roblox: ['ObbyMint', 'Decide whether you are editing the username or display name. Try ObbyMint for the handle and keep a shorter Mint for friends to recognize in experiences.', 'minecraft xbox stumble_guys'],

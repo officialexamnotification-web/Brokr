@@ -111,7 +111,14 @@ function landingMarkup(route: { slug: string; title: string; description: string
   const gameGuide = route.gameName && route.guide
     ? `<section><h2>${escapeHtml(route.guide.heading)}</h2><ul>${route.guide.directions.map((direction) => `<li>${escapeHtml(direction)}</li>`).join('')}</ul><p><strong>Naming tip:</strong> ${escapeHtml(route.guide.tip)}</p></section>`
     : '';
-  return `<main id="seo-content"><nav aria-label="Breadcrumb"><a href="/">Home</a>${route.gameName ? ` / <span>${escapeHtml(route.heading)}</span>` : ''}</nav><article><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.intro)}</p>${samples}${game ? `<p>${escapeHtml(recipeFor(game.id).advice)}</p><p>Check availability in the game before confirming a rename. A character count alone cannot confirm acceptance.</p>` : `<ul>${featureList}</ul>`}${route.gameName ? '' : howTo}${gameGuide}${trustNote}${faqList}<nav aria-label="Related game generators"><h2>Explore more game name generators</h2>${links}</nav></article></main>`;
+  const guideContent = `<p>${escapeHtml(route.intro)}</p>${game ? `<p>${escapeHtml(recipeFor(game.id).advice)}</p><p>Check availability in the game before confirming a rename.</p>` : `<ul>${featureList}</ul>${howTo}`}${gameGuide}${trustNote}${faqList}`;
+  return `<main id="seo-content"><article class="static-generator">
+    <a class="static-generator-brand" href="/" aria-label="Tradivex home">Tradivex</a>
+    <h1 class="font-gaming">${escapeHtml(route.heading)}</h1>
+    ${samples}
+    <details><summary>Naming guide</summary>${guideContent}</details>
+    <nav aria-label="Related game generators"><h2>Explore more game name generators</h2>${links}</nav>
+  </article></main>`;
 }
 
 function staticPageMarkup(page: typeof SITE_PAGES[number]) {
