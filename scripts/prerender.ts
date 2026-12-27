@@ -103,9 +103,12 @@ function landingMarkup(route: { slug: string; title: string; description: string
   const samples = game
     ? `<p>Try a ${escapeHtml(game.shortName)} name: ${NAME_EXAMPLES[game.id].map(escapeHtml).join(', ')}</p>`
     : '';
-  const homepageGames = [...new Set([...PRIORITY_GENERATOR_LINKS, ...GAME_DIRECTORY])];
-  const links = (game ? recipeFor(game.id).related : homepageGames)
-    .map((game) => `<a href="/${game.slug}">${escapeHtml(game.shortName)} name generator</a>`).join('');
+  const gameLinks = (games: typeof GAME_DIRECTORY) => games.map((item) =>
+    `<a href="/${item.slug}">${escapeHtml(item.shortName)} name generator</a>`).join('');
+  const related = game
+    ? `<nav aria-label="Related game generators"><h2>Explore more game name generators</h2>${gameLinks(recipeFor(game.id).related)}</nav>`
+    : `<nav aria-label="Popular game generators" class="static-priority-links">${gameLinks(PRIORITY_GENERATOR_LINKS)}</nav>
+       <details><summary>All game generators</summary><nav aria-label="More game generators">${gameLinks(GAME_DIRECTORY.filter(item => !PRIORITY_GENERATOR_LINKS.includes(item)))}</nav></details>`;
   const howTo = `<section><h2>How to create a name</h2><ol><li>Enter a word, nickname or clan handle.</li><li>Choose a language and style that match your identity.</li><li>Copy the result and test it in the current game or platform client.</li></ol></section>`;
   const trustNote = route.gameName ? '' : `<section><h2>Built for real gaming profiles</h2><p>Tradivex GamingNameHub is a local name-idea tool. It does not check live username availability, access game accounts or claim affiliation with game publishers.</p></section>`;
   const gameGuide = route.gameName && route.guide
@@ -116,8 +119,8 @@ function landingMarkup(route: { slug: string; title: string; description: string
     <a class="static-generator-brand" href="/" aria-label="Tradivex home">Tradivex</a>
     <h1 class="font-gaming">${escapeHtml(route.heading)}</h1>
     ${samples}
+    ${related}
     <details><summary>Naming guide</summary>${guideContent}</details>
-    <nav aria-label="Related game generators"><h2>Explore more game name generators</h2>${links}</nav>
   </article></main>`;
 }
 
@@ -242,8 +245,9 @@ function writeRoute(slug: string, html: string) {
           ...SITE_PAGES.map(page => `<a href="/${page.slug}">${escapeHtml(page.heading)}</a>`),
         ]
       : GAME_DIRECTORY.map(game => `<a href="/${game.slug}">${escapeHtml(game.shortName)} name generator</a>`);
-    html = html.replace('</main>', () =>
-      `<nav><h2>${slug ? 'All generators' : 'News, tournaments and site information'}</h2>${links.join('')}</nav></main>`);
+    html = html.replace('</main>', () => slug
+      ? `<nav><h2>All generators</h2>${links.join('')}</nav></main>`
+      : `<details class="static-site-links"><summary>News, tournaments and site information</summary><nav>${links.join('')}</nav></details></main>`);
   }
   const body = html.match(/<main id="seo-content">[\s\S]*?<\/main>/)?.[0];
   if (!body) throw new Error('Missing page content: ' + slug);
