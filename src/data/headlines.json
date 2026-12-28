@@ -1,5 +1,26 @@
 [
   {
+    "gameId": "among_us",
+    "source": "Among Us",
+    "title": "Happy Bean Year 2026!",
+    "url": "https://store.steampowered.com/news/app/945360/view/706665159038337032",
+    "date": "2026-12-28T18:00:38.000Z"
+  },
+  {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "The Elder Scrolls: A Legacy of Innovation",
+    "url": "https://news.xbox.com/en-us/2026/12/28/the-elder-scrolls-a-legacy-of-innovation/",
+    "date": "2026-12-28T17:00:00.000Z"
+  },
+  {
+    "gameId": "psn",
+    "source": "PlayStation Blog",
+    "title": "How modern indie games are channeling the original PlayStation era",
+    "url": "https://blog.playstation.com/2026/12/28/how-modern-indie-games-are-channeling-the-original-playstation-era/",
+    "date": "2026-12-28T16:00:00.000Z"
+  },
+  {
     "gameId": "xbox",
     "source": "Xbox Wire",
     "title": "Mysterious Mages Join Starward and Nanoha EXGV Collaboration Begins Today",
@@ -126,13 +147,6 @@
     "date": "2026-12-19T01:42:00.000Z"
   },
   {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "Dumpster Gang on PC: “Trash Talking” With Creators of the Viral Raccoon Game",
-    "url": "https://news.xbox.com/en-us/2026/12/18/dumpster-gang-on-pc/",
-    "date": "2026-12-18T23:00:00.000Z"
-  },
-  {
     "gameId": "psn",
     "source": "PlayStation Blog",
     "title": "Official PlayStation Podcast Episode 555: GOTY and Holiday Cheer",
@@ -166,13 +180,6 @@
     "title": "Closing Out the 2026 VCT Season: Our Community, Our Growth, Our Future",
     "url": "https://valorantesports.com/en-us/news/closing-out-the-2026-vct-season-our-community-our-growth-our-future",
     "date": "2026-12-18T16:00:00.000Z"
-  },
-  {
-    "gameId": "psn",
-    "source": "PlayStation Blog",
-    "title": "Fate/Extra Record demo launches on PS5 today",
-    "url": "https://blog.playstation.com/2026/12/18/fate-extra-record-demo-launches-on-ps5-today/",
-    "date": "2026-12-18T15:01:06.000Z"
   },
   {
     "gameId": "cod",
@@ -1034,13 +1041,6 @@
     "title": "The International 2026 Grand Champions",
     "url": "https://store.steampowered.com/news/app/570/view/680759856779493378",
     "date": "2026-08-27T01:07:42.000Z"
-  },
-  {
-    "gameId": "among_us",
-    "source": "Among Us",
-    "title": "New Crewmate Role: The Judge! | Emergency Meeting #43",
-    "url": "https://store.steampowered.com/news/app/945360/view/672875385849908553",
-    "date": "2026-08-18T17:05:40.000Z"
   },
   {
     "gameId": "gta_online",
