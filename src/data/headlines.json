@@ -1,5 +1,26 @@
 [
   {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "Introducing the Lunar New Year Special Edition Controller",
+    "url": "https://news.xbox.com/en-us/2026/12/29/xbox-lunar-new-year-special-edition-controller/",
+    "date": "2026-12-29T17:05:00.000Z"
+  },
+  {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "Behind Closed Doors: The Unique Personalities of XBOX Studios",
+    "url": "https://news.xbox.com/en-us/2026/12/29/behind-closed-doors-the-unique-personalities-of-xbox-studios/",
+    "date": "2026-12-29T16:00:00.000Z"
+  },
+  {
+    "gameId": "clash_royale",
+    "source": "App Store · US",
+    "date": "2026-12-29T10:30:11.000Z",
+    "title": "Clash Royale · iOS version 17.456.270102",
+    "url": "https://apps.apple.com/us/app/id1053012308"
+  },
+  {
     "gameId": "among_us",
     "source": "Among Us",
     "title": "Happy Bean Year 2026!",
@@ -131,20 +152,6 @@
     "title": "PlayStation Store’s Holiday Sale promotion starts December 21",
     "url": "https://blog.playstation.com/2026/12/21/playstation-stores-holiday-sale-promotion-starts-december-21/",
     "date": "2026-12-21T13:00:13.000Z"
-  },
-  {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "Gear Up For The Holidays With XBOX Accessories",
-    "url": "https://news.xbox.com/en-us/2026/12/21/designed-for-xbox-holiday-gift-guide-2026/",
-    "date": "2026-12-21T13:00:00.000Z"
-  },
-  {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "Expanding the Worlds of Halo and Warcraft with Skydance",
-    "url": "https://news.xbox.com/en-us/2026/12/18/expanding-the-worlds-of-halo-and-warcraft-with-skydance/",
-    "date": "2026-12-19T01:42:00.000Z"
   },
   {
     "gameId": "psn",
@@ -684,13 +691,6 @@
     "title": "Operation Vital Signal Is Live",
     "url": "https://store.steampowered.com/news/app/359550/view/678515671123887649",
     "date": "2026-12-01T16:00:33.000Z"
-  },
-  {
-    "gameId": "clash_royale",
-    "source": "App Store · US",
-    "date": "2026-12-01T08:05:31.000Z",
-    "title": "Clash Royale · iOS version 17.456.261206",
-    "url": "https://apps.apple.com/us/app/id1053012308"
   },
   {
     "gameId": "steam",

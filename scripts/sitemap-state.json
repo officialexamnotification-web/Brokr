@@ -166,11 +166,11 @@
     "hash": "eee5cca3ed430255c374526e9af141428c733d0238265f0a6c080f0c5e8adaa5"
   },
   "esports-news": {
-    "hash": "37e442009b69a402c828d0451a2638a460aa0c4d3c2587fda4dec0a106665432",
-    "date": "2026-12-28"
+    "hash": "b6fde70efaf82fd580936f645de2537d0064486b853ac94e6d3ef68b220fbdeb",
+    "date": "2026-12-29"
   },
   "tournaments": {
-    "hash": "e1acc7866d890f2ebaffe9283f863a159dd9b93da3423ac77e44da63a304be7a",
+    "hash": "13ac3b4854bdeaf858592018d4ec14bd413a30664c1201047d6fdc9986832a02",
     "date": "2026-12-29"
   },
   "tournaments/valorant-vlr-3128": {
@@ -186,7 +186,11 @@
     "date": "2026-12-27"
   },
   "tournaments/valorant-vlr-3181": {
-    "hash": "fbd272679e8b0df32d9db80aa7e95485ec52dca02dc2ee6db460c22e0ea5bcab",
+    "hash": "a601f8a74085bf1f967994754c7e29c06b96dfbbcaacd574909ad8fa5917bb62",
+    "date": "2026-12-29"
+  },
+  "tournaments/valorant-vlr-3182": {
+    "hash": "415e7d70dddb507f2007649aab561a77e9b25de4a6ae040907e34526a39d96d7",
     "date": "2026-12-29"
   },
   "tournaments/valorant-vlr-3176": {
@@ -197,17 +201,13 @@
     "hash": "defacdde995f7adc765f3d2e19770c100da1fe2f6309aadd23edd5323f996983",
     "date": "2026-12-27"
   },
-  "tournaments/valorant-vlr-3182": {
-    "hash": "5df66bf814aaf67314efd99bb6975cba76bdde6a70361de95d2535317e1ea838",
-    "date": "2026-12-27"
-  },
   "tournaments/valorant-vlr-3161": {
     "hash": "f61e1aa6d02399ac09bb313605d504cb8e5db8a65052f85848d0a8b7977b5531",
     "date": "2026-12-27"
   },
   "tournaments/valorant-vlr-3192": {
-    "hash": "8a74b192d1542461bcf8efa719a14fac31002f4020976cb3e9b45b5db62e19df",
-    "date": "2026-12-15"
+    "hash": "4f58632ce098594e1e1939aecd059860bd33a7d810aa46fe15b6eaacc84235fd",
+    "date": "2026-12-29"
   },
   "tournaments/valorant-vlr-3162": {
     "hash": "53a228e8c2800905d471e16098ee611ce45547830d054c355e071625d2bc647b",
