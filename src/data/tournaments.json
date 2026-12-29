@@ -56,15 +56,15 @@
     "gameId": "valorant",
     "gameName": "VALORANT",
     "name": "VCT 2027: Pacific Kickoff",
-    "startDate": "2027-01-11",
+    "startDate": "2027-01-12",
     "endDate": "2027-01-31",
-    "dateLabel": "11 – 31 Jan 2027",
+    "dateLabel": "12 – 31 Jan 2027",
     "region": "Thailand",
     "status": "upcoming",
     "sourceUrl": "https://www.vlr.gg/event/3181/",
     "sourceName": "VLR.gg",
-    "summary": "VCT 2027: Pacific Kickoff runs on the Thailand VALORANT calendar (11 – 31 Jan 2027).",
-    "updatedAt": "2026-12-28"
+    "summary": "VCT 2027: Pacific Kickoff runs on the Thailand VALORANT calendar (12 – 31 Jan 2027).",
+    "updatedAt": "2026-12-29"
   },
   {
     "id": "valorant-vlr-3176",
