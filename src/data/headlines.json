@@ -1,5 +1,26 @@
 [
   {
+    "gameId": "xbox",
+    "source": "Xbox Wire",
+    "title": "Does This Man Have the Strangest Job at an XBOX Studio?",
+    "url": "https://news.xbox.com/en-us/2026/12/30/blizzard-historian-interview-xbox/",
+    "date": "2026-12-30T17:00:00.000Z"
+  },
+  {
+    "gameId": "psn",
+    "source": "PlayStation Blog",
+    "title": "PlayStation Plus Monthly Games for January: Ghost of Yōtei Legends, Kena: Bridge of Spirits, Party Animals, Tails of Iron 2: Whiskers of Winter",
+    "url": "https://blog.playstation.com/2026/12/30/playstation-plus-monthly-games-for-january-ghost-of-yotei-legends-kena-bridge-of-spirits-party-animals-tails-of-iron-2-whiskers-of-winter/",
+    "date": "2026-12-30T16:30:05.000Z"
+  },
+  {
+    "gameId": "pubg_battlegrounds",
+    "source": "PUBG: Battlegrounds",
+    "title": "PUBG: BATTLEGROUNDS Weekly Bans Notice (12/21~12/27)",
+    "url": "https://store.steampowered.com/news/app/578080/view/759583093144161823",
+    "date": "2026-12-30T07:00:30.000Z"
+  },
+  {
     "gameId": "roblox",
     "source": "App Store · US",
     "date": "2026-12-30T01:57:23.000Z",
@@ -147,13 +168,6 @@
     "date": "2026-12-21T15:00:28.000Z"
   },
   {
-    "gameId": "xbox",
-    "source": "Xbox Wire",
-    "title": "Four Generations of XBOX, One Game Pass Subscription, and Countless Ways to Play This Holiday",
-    "url": "https://news.xbox.com/en-us/2026/12/21/four-generations-xbox-game-pass-holiday/",
-    "date": "2026-12-21T14:00:00.000Z"
-  },
-  {
     "gameId": "psn",
     "source": "PlayStation Blog",
     "title": "PlayStation Store’s Holiday Sale promotion starts December 21",
@@ -166,13 +180,6 @@
     "title": "Official PlayStation Podcast Episode 555: GOTY and Holiday Cheer",
     "url": "https://blog.playstation.com/2026/12/18/official-playstation-podcast-episode-555-goty-and-holiday-cheer/",
     "date": "2026-12-18T19:32:21.000Z"
-  },
-  {
-    "gameId": "psn",
-    "source": "PlayStation Blog",
-    "title": "Share of the Week: Grand Theft Auto VI &#8211; Jason and Lucia",
-    "url": "https://blog.playstation.com/2026/12/18/share-of-the-week-grand-theft-auto-vi-jason-and-lucia/",
-    "date": "2026-12-18T18:00:35.000Z"
   },
   {
     "gameId": "cod",
@@ -593,13 +600,6 @@
     "title": "PGC 2026: Grand Finals Participants Revealed!",
     "url": "https://store.steampowered.com/news/app/578080/view/719049336226318775",
     "date": "2026-12-07T16:02:42.000Z"
-  },
-  {
-    "gameId": "pubg_battlegrounds",
-    "source": "PUBG: Battlegrounds",
-    "title": "PGC 2026: Survival Stage Day 5 is LIVE!",
-    "url": "https://store.steampowered.com/news/app/578080/view/719049336226318132",
-    "date": "2026-12-06T10:09:16.000Z"
   },
   {
     "gameId": "gta_online",
