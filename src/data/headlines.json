@@ -1,5 +1,12 @@
 [
   {
+    "gameId": "roblox",
+    "source": "App Store · US",
+    "date": "2026-12-30T01:57:23.000Z",
+    "title": "Roblox · iOS version 2.751.1608",
+    "url": "https://apps.apple.com/us/app/id431946152"
+  },
+  {
     "gameId": "xbox",
     "source": "Xbox Wire",
     "title": "Introducing the Lunar New Year Special Edition Controller",
@@ -271,13 +278,6 @@
     "title": "Anti-Cheat Enforcement Update - 12/16/2026",
     "url": "https://store.steampowered.com/news/app/1172470/view/675140507765047876",
     "date": "2026-12-16T18:08:31.000Z"
-  },
-  {
-    "gameId": "roblox",
-    "source": "App Store · US",
-    "date": "2026-12-16T17:00:11.000Z",
-    "title": "Roblox · iOS version 2.751.1587",
-    "url": "https://apps.apple.com/us/app/id431946152"
   },
   {
     "gameId": "valorant",
