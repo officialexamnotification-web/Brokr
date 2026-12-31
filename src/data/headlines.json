@@ -1,5 +1,19 @@
 [
   {
+    "gameId": "marvel_rivals",
+    "source": "Marvel Rivals",
+    "title": "Marvel Rivals Version 20261231 Patch Notes",
+    "url": "https://store.steampowered.com/news/app/2767030/view/204514440888979069",
+    "date": "2026-12-31T06:09:00.000Z"
+  },
+  {
+    "gameId": "pubg_battlegrounds",
+    "source": "PUBG: Battlegrounds",
+    "title": "Curtain Call 2026",
+    "url": "https://store.steampowered.com/news/app/578080/view/759584383806996483",
+    "date": "2026-12-31T06:00:39.000Z"
+  },
+  {
     "gameId": "xbox",
     "source": "Xbox Wire",
     "title": "Does This Man Have the Strangest Job at an XBOX Studio?",
@@ -595,13 +609,6 @@
     "date": "2026-12-07T23:52:43.000Z"
   },
   {
-    "gameId": "pubg_battlegrounds",
-    "source": "PUBG: Battlegrounds",
-    "title": "PGC 2026: Grand Finals Participants Revealed!",
-    "url": "https://store.steampowered.com/news/app/578080/view/719049336226318775",
-    "date": "2026-12-07T16:02:42.000Z"
-  },
-  {
     "gameId": "gta_online",
     "source": "GTA Online",
     "title": "Enjoy the Holidays in GTA Online with a Free Maibatsu MonstroCiti",
@@ -761,13 +768,6 @@
     "title": "Junkrat's Lootbox Hunt",
     "url": "https://store.steampowered.com/news/app/2357570/view/717919626870135450",
     "date": "2026-11-19T19:00:32.000Z"
-  },
-  {
-    "gameId": "marvel_rivals",
-    "source": "Marvel Rivals",
-    "title": "Marvel Rivals Version 20261119 Patch Notes",
-    "url": "https://store.steampowered.com/news/app/2767030/view/703285469074424209",
-    "date": "2026-11-19T09:20:25.000Z"
   },
   {
     "gameId": "cs2",
