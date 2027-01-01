@@ -1,5 +1,12 @@
 [
   {
+    "gameId": "psn",
+    "source": "PlayStation Blog",
+    "title": "14 most-wanted PS5 games of early 2027",
+    "url": "https://blog.playstation.com/2027/01/01/14-most-wanted-ps5-games-of-early-2027/",
+    "date": "2027-01-01T16:00:00.000Z"
+  },
+  {
     "gameId": "marvel_rivals",
     "source": "Marvel Rivals",
     "title": "Marvel Rivals Version 20261231 Patch Notes",
@@ -187,13 +194,6 @@
     "title": "PlayStation Store’s Holiday Sale promotion starts December 21",
     "url": "https://blog.playstation.com/2026/12/21/playstation-stores-holiday-sale-promotion-starts-december-21/",
     "date": "2026-12-21T13:00:13.000Z"
-  },
-  {
-    "gameId": "psn",
-    "source": "PlayStation Blog",
-    "title": "Official PlayStation Podcast Episode 555: GOTY and Holiday Cheer",
-    "url": "https://blog.playstation.com/2026/12/18/official-playstation-podcast-episode-555-goty-and-holiday-cheer/",
-    "date": "2026-12-18T19:32:21.000Z"
   },
   {
     "gameId": "cod",

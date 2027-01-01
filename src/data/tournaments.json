@@ -67,6 +67,22 @@
     "updatedAt": "2026-12-31"
   },
   {
+    "id": "valorant-vlr-3182",
+    "slug": "valorant-vlr-3182",
+    "gameId": "valorant",
+    "gameName": "VALORANT",
+    "name": "VCT 2027: China Kickoff",
+    "startDate": "2027-01-13",
+    "endDate": "2027-01-31",
+    "dateLabel": "13 – 31 Jan 2027",
+    "region": "China",
+    "status": "upcoming",
+    "sourceUrl": "https://www.vlr.gg/event/3182/",
+    "sourceName": "VLR.gg",
+    "summary": "VCT 2027: China Kickoff runs on the China VALORANT calendar (13 – 31 Jan 2027).",
+    "updatedAt": "2027-01-01"
+  },
+  {
     "id": "valorant-vlr-3176",
     "slug": "valorant-vlr-3176",
     "gameId": "valorant",
@@ -99,22 +115,6 @@
     "updatedAt": "2026-12-27"
   },
   {
-    "id": "valorant-vlr-3182",
-    "slug": "valorant-vlr-3182",
-    "gameId": "valorant",
-    "gameName": "VALORANT",
-    "name": "VCT 2027: China Kickoff",
-    "startDate": "2027-01-14",
-    "endDate": "2027-01-31",
-    "dateLabel": "14 – 31 Jan 2027",
-    "region": "China",
-    "status": "upcoming",
-    "sourceUrl": "https://www.vlr.gg/event/3182/",
-    "sourceName": "VLR.gg",
-    "summary": "VCT 2027: China Kickoff runs on the China VALORANT calendar (14 – 31 Jan 2027).",
-    "updatedAt": "2027-01-01"
-  },
-  {
     "id": "valorant-vlr-3161",
     "slug": "valorant-vlr-3161",
     "gameId": "valorant",
@@ -136,14 +136,14 @@
     "gameId": "valorant",
     "gameName": "VALORANT",
     "name": "VCT 2027: Pacific Cups 1",
-    "startDate": "2027-05-06",
+    "startDate": "2027-05-05",
     "endDate": "2027-05-23",
-    "dateLabel": "6 – 23 May 2027",
+    "dateLabel": "5 – 23 May 2027",
     "region": "Philippines",
     "status": "upcoming",
     "sourceUrl": "https://www.vlr.gg/event/3192/",
     "sourceName": "VLR.gg",
-    "summary": "VCT 2027: Pacific Cups 1 runs on the Philippines VALORANT calendar (6 – 23 May 2027).",
+    "summary": "VCT 2027: Pacific Cups 1 runs on the Philippines VALORANT calendar (5 – 23 May 2027).",
     "updatedAt": "2027-01-01"
   },
   {
